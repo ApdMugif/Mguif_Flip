@@ -1,0 +1,232 @@
+{% extends 'index_header_footer.html' %}
+{% load static %}
+
+{% block inner_page %}
+
+<link rel="stylesheet" type="text/css" href="https://cdn.datatables.net/v/dt/jqc-1.12.3/dt-1.10.12/r-2.1.0/datatables.min.css">
+<style>
+    .background-image {
+        background-image: url(../../static/images/bg-image/tender_banner.png); /* Replace 'path/to/your/image.jpg' with the actual path to your image */
+        background-size: cover; /* Adjust as needed */
+        background-position: center; /* Adjust as needed */
+        padding: 20px;
+        height: 425px;
+    }
+
+    .background-overlay {
+        top: 0;
+        left: 0;
+        width: 100%;
+        margin-bottom: 100px;
+        background: rgba(255, 255, 255, 0.7); /* Transparent white background */
+        z-index: 1; /* Set a higher z-index value */
+        margin-top: -425px;
+    }
+
+    .white-overlay {
+        padding-top: 100px;
+        text-align: center;
+        z-index: 1; /* Set a higher z-index value */
+    }
+
+    .icon {
+        font-size: 50px; /* Adjust the font size of the icon */
+        margin-bottom: 17px; /* Add space between the icon and the title */
+    }
+
+    .rounded-div {
+        width: 100%;
+        background-color: #ffffff;
+        border-radius: 15px;
+        margin-top: 75px;
+        left: 0;
+        box-shadow: 0px 0px 10px 5px rgb(207, 207, 207);
+        z-index: 2; /* Set a higher z-index value */
+        padding: 35px;
+        position: relative;
+    }
+    .text {
+        color: black; /* Set the text color to your preference */
+        padding-left: 20px;
+    }
+
+    .data_column{
+        position: relative;
+        z-index: 2;
+    }
+
+    .title-column {
+        display: flex;
+        align-items: center;
+    }
+
+    .download-column {
+        display: flex;
+        align-items: center;
+        justify-content: flex-end;
+        color: #ffffff;
+    }
+
+    .download-button {
+        margin-left: 10px; /* Adjust spacing as needed */
+    }
+    table{
+        text-align: center;
+    }
+    table td {
+        min-width: 100px;
+        word-break: break-word;
+        vertical-align: top;
+        white-space: normal !important;
+        text-align: center;
+    }
+</style>
+
+
+<div class="background-image">
+</div>
+
+<div class="background-overlay">
+    <div class="container ">
+        <div class="white-overlay">
+            <div class="row">
+                <!-- Title Column -->
+                <div class="col-md-6 title-column">
+                    <i class="icon fa fa-file"></i>
+                    <h2 class="text">TENDERS</h2>
+                </div>
+                <!-- Download Column -->
+                <div class="col-md-6 download-column">
+                    <a class="btn btn-info download-button" href="{% static 'pdf/mguif_eoi_tenderform.pdf' %}" target="_blank">
+                        EOI - Download
+                        <span class="download-icon"><i class="fa fa-download"></i></span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="container data_column">
+        <div class="row">
+            <div class="col">
+                <div class="rounded-div">
+                    <div >
+                        <table id="tender_table" class="display nowrap responsive" style="font-size: 1rem;" cellspacing="0" width="100%">
+                            <thead>
+                                <tr>
+                                    <th>Title</th>
+                                    <th>Type</th>
+                                    <th>Start Date</th>
+                                    <th>End Date</th>
+                                    <th>Notification</th>
+                                    <th>Status</th>
+                                    <th>Ref-Number</th>
+                                    <th>Discription</th>
+                                </tr>
+                            </thead>
+                            <tfoot>
+                                <tr>
+                                    <th>Title</th>
+                                    <th>Type</th>
+                                    <th>Start Date</th>
+                                    <th>End Date</th>
+                                    <th>Notification</th>
+                                    <th>Status</th>
+                                    <th>Ref-Number</th>
+                                    <th>Discription</th>
+                                </tr>
+                            </tfoot>
+                            <tbody>
+
+                                {% for i in all_tenders %}
+                                <tr>
+                                    <td>{{i.tender_tittle}}</td>
+                                    <td>{{i.tender_type}}</td>
+                                    <td>{{i.tender_start_date}}</td>
+                                    <td>{{i.tender_end_date}}</td>
+                                    <td><span class="badge badge-secondary" ><a href="../{{i.tender_notification_file}}" target="_blank" style="color: #ffffff;">View</a></span></td>
+                                    <td><span class="badge badge-pill badge-{% if i.tender_status == 'Open' %}success{% else %}danger{% endif %}">{{i.tender_status}}</span></td>
+                                    <td>{{i.tender_ref_number}}</td>
+                                    <td>{{i.tender_brief}}</td>
+                                    
+                                    
+                                </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+    </div>
+</div>
+<!-- Include DataTables scripts after jQuery -->
+<script src="https://cdn.datatables.net/v/dt/jqc-1.12.3/dt-1.10.12/r-2.1.0/datatables.min.js"></script>
+<script>
+    $(document).ready(function() {
+        var table = $('#tender_table').DataTable({
+            responsive: {
+                details: {
+                    renderer: function(api, rowIdx, columns) {
+                        var data = $.map(columns, function(col, i) {
+                            return col.hidden ?
+                                '<tr data-dt-row="' + col.rowIndex + '" data-dt-column="' + col.columnIndex + '">' +
+                                '<td data-dt-column="' + col.columnIndex + '">' + col.title + ':' + '</td> ' +
+                                '<td data-dt-column="' + col.columnIndex + '">' + col.data + '</td>' +
+                                '</tr>' :
+                                '';
+                        }).join('');
+                        return data ? $('<table/>').append(data) : false;
+                    }
+                }
+            },
+            columnDefs: [{
+                    className: 'none',
+                    targets: [6, 7] // Indexes of columns to be hidden
+                },
+                {
+                    targets: [0, 1, 2, 3, 4, 5], // Indexes of columns to apply the style
+                    render: function(data, type, row, meta) {
+                        if (type === 'display') {
+                            return '<div style="max-width: 500px; word-wrap: break-word;">' + data + '</div>';
+                        } else {
+                            return data;
+                        }
+                    }
+                }
+            ],
+            order: [] // Remove default sorting
+        }); // end of DataTable
+    });
+</script>
+{% endblock %}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

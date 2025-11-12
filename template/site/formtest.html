@@ -1,0 +1,178 @@
+{% extends 'index.html' %}
+{% load static %}
+{% block careers %}
+
+<div>
+    <h2 class="test">Hello World</h2>
+    <ul>
+        <li class="si"></li>
+        <li class="si"></li>
+        <li class="si"></li>
+        <li class="si"></li>
+    </ul>
+    
+    <div class="col-lg-6">
+        <label>
+            <select id="selPosition">
+                <option value="Position">Position</option>
+                {% for results in courses %}
+                <option value="{{results.id}}">{{results.mguif_career_postion_name}}</option>
+                {% endfor %}
+            </select>
+        </label>
+    </div>
+
+    <div class="col-lg-6">
+        <label>
+            <select id="testPos">
+                <option value="Position">Position</option>
+                <option value="1">Test</option>
+                <option value="2">Test1</option>
+                <option value="3">Test1</option>
+            </select>
+        </label>
+    </div>
+
+
+
+
+    <div id="navbar">
+        <ul id="liList" class="liList">
+            <li>Text1</li>
+            <li>Text2</li>
+            <li>Text3</li>
+            <li>Text4</li>
+        </ul>
+    </div>
+    
+</div>
+
+
+<div class="container">
+    <h2 class="kitchen-title">Welcome to our kitchen</h2>
+    <div class="kitchen-header col-lg-6">
+      <input type="text" placeholder="Enter kitchen items here" id="kitchen-input"/>
+        <form method="POST">
+          {% csrf_token %}  
+          <button class="ttm-btn ttm-btn-size-xs ttm-btn-shape-square ttm-btn-style-fill ttm-icon-btn-right ttm-btn-color-dark" id="add-btn">Add now</button>
+        </form>
+    </div>
+
+    <ul id="kitchen-items-list" class="kitchen-items-list">
+        
+    </ul>
+
+  </div>
+<select id="select-meal-type" multiple="multiple">
+    <option value="1">Breakfast</option>
+    <option value="2">Lunch</option>
+    <option value="3">Dinner</option>
+    <option value="4">Snacks</option>
+    <option value="5">Dessert</option>
+</select>
+
+<script>
+    // let textInput = document.getElementById('kitchen-input');
+    // let displyul    = document.getElementById('kitchen-items-list');
+
+    // let selectMeal    = document.getElementById('select-meal-type');
+    let addBtn    = document.getElementById('add-btn');
+    function addKictenItems(){
+        var result = [];
+        var opt;
+        var options = document.getElementById('select-meal-type').selectedOptions;
+        for (var i=0, iLen=options.length; i<iLen; i++) {
+            opt = options[i];
+            if (opt.selected) {
+            result.push(opt.text);
+            // result.push(opt.value || opt.text);
+            }
+        }
+        // var myArray = [1,2,3,45]
+        $.ajax({
+            type: "POST",
+            url: "{% url 'formtest' %}",
+            data: {
+                'my_array': JSON.stringify(result),
+                'csrfmiddlewaretoken': '{{ csrf_token }}'
+            },
+            // success: function(response) {
+            //     console.log(response);
+            //     console.log(myArray); 
+            //     alert('Test')
+            // }
+        });
+
+        console.log(myArray);  
+        // alert('Test')
+    }
+    addBtn.addEventListener("click",addKictenItems);
+   
+    
+
+//---------------------------------------------------------------------------    
+    // let navbar = document.getElementById("navbar").querySelectorAll('li');
+    // let listArray = [];
+    // var liListItems = document.getElementById("navbar").querySelectorAll("li");
+    //     liListItems.forEach(function(listItem,index){
+    //         listArray.push(listItem.innerText)
+            
+    //         // console.log(listItem.innerText);
+    //         // console.log(listItem);
+    //         console.log(index);
+    //     })
+    //     console.log(listArray);
+//---------------------------------------------------------------------------    
+
+
+//-------------------------METHOD 1--------------------------------------------------
+    // let liListItems = ["Sino","Varghese","Thomas","Manu"];
+    // let liList = document.getElementById("liList");
+    
+    // for (let liListItemsNew of liListItems)
+    //     {
+    //         let li = document.createElement("li");
+    //         li.innerText = liListItemsNew;
+    //         liList.appendChild(li);
+    //         console.log(li)
+    //     }
+//---------------------------------------------------------------------------
+
+//-------------------------METHOD 2--------------------------------------------------
+    // let liListItems = ["Sino","Varghese","Thomas","Manu"];
+    // let liList = document.getElementById("liList");
+
+    // liListItems.forEach(function(name){
+    //     let li = document.createElement("li");
+    //         li.innerText = name;
+    //         liList.appendChild(li);
+    //     console.log(name)
+
+    // })
+//---------------------------------------------------------------------------
+
+
+    // let $sino = "Sino Varghese";
+    // let $h2Test = document.querySelector(".test");
+    
+    // $h2Test.innerHTML = "Ennodu Kalikaalle"
+    
+    // let liText = document.querySelectorAll(".si")
+
+    // let liTextNew = ["Sino","Varghese","Thomas","Manu"]
+    // liText[0].innerText = liTextNew[0]
+    // liText[1].innerText = liTextNew[1]
+    // liText[2].innerText = liTextNew[2]
+    // liText[3].innerText = liTextNew[3]
+    // console.log(liText)
+
+    // let arrayTest = ["Text1","Text2",555,true] 
+    // arrayTest[2] = 600
+    // console.log(arrayTest)
+
+    // console.log(typeof(arrayTest));
+    // console.log(`The Name = ${$sino}`);
+
+</script>
+
+{% endblock %}

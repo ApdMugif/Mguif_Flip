@@ -1,0 +1,67 @@
+{% extends 'index.html' %}
+{% load static %}
+
+{% block inner_page %}
+<!-- page-title -->
+<div class="ttm-page-title-row">
+    <div class="ttm-page-title-row-inner">
+        <div class="container">
+            <div class="row d-flex flex-row align-items-center justify-content-between">
+                <div class="page-title-heading">
+                    <h2 class="title">News & Events</h2>
+                </div>
+                <div class="breadcrumb-wrapper">
+                    <span>
+                        <a title="Homepage" href="{% url 'home' %}">Home</a>
+                    </span>
+                    <span>
+                        <a title="News & Events" href="{% url 'news_events' %}"> News & Events -</a>
+                    </span>
+                    <span>Panlys Nanotech</span>
+                </div>
+            </div>
+        </div>
+    </div>                    
+</div><!-- page-title end-->
+
+<!--site-main start-->
+<div class="site-main">
+    <div class="ttm-row sidebar ttm-sidebar-right clearfix">
+        <div class="container">
+            <!-- row -->
+            <div class="row">
+                <div class="col-lg-12 content-area">
+                    <!-- post -->
+                    <article class="post ttm-blog-single clearfix">
+                        <!-- post-featured-wrapper -->
+                        <div class="ttm-post-featured-wrapper ttm-featured-wrapper">
+                            <div class="ttm-post-featured text-center">
+                                <img class="img-fluid" src="..//../static/images/news_events/bdd_panlysnanotech.jpg" alt="">
+                            </div>
+                        </div><!-- post-featured-wrapper end -->
+                        <!-- ttm-blog-classic-content -->
+                        <div class="ttm-blog-single-content">
+                            <div class="ttm-post-entry-header">
+                                <div class="post-meta">
+                                    <span class="ttm-meta-line byline"><i class="fa fa-user"></i>By MGUIF</span>
+                                    <span class="ttm-meta-line entry-date"><i class="fa fa-calendar"></i><time class="entry-date published" >Feb 29, 2024</time></span>
+                                </div>
+                            </div>
+                            <div class="entry-content">
+                                <div class="ttm-box-desc-text text-justify">
+                                    <p>We extend our hearty congratulations to Panlys Nanotech for getting selected to be part of the 11th Big Demo Day organized by the Kerala start-up mission.</p>
+                                    <p>Panlys Nanotech is a pioneer in developing solutions to combat hospital-acquired infections. They have two flagship product lines: the Aerolyz air sterilizers and the Nanoblitz sustained surface disinfectant nanocoating. They envision biosecure hospitals for patients and healthcare workers.</p>
+                                    <p>Panlys website : <a href="https://www.panlys.com/" target="_blank">www.panlys.com</a></p>
+                                </div>
+                            </div>
+                        </div><!-- ttm-blog-classic-content end -->
+                    </article>
+                    <!-- post end -->
+                </div>
+            </div><!-- row end -->
+        </div>
+    </div>
+</div><!--site-main end-->
+
+
+{% endblock %}

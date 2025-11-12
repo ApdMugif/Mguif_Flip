@@ -1,0 +1,1564 @@
+
+{% extends 'index.html' %}
+{% load static %}
+
+{% block homepg %}
+<!-- Add Slick slider CSS -->
+<link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/npm/slick-carousel@1.8.1/slick/slick.css"/>
+<!-- Add Slick slider theme CSS -->
+<link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/npm/slick-carousel@1.8.1/slick/slick-theme.css"/>
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css" integrity="sha512-xw9yp3QJgk+q6fikNi01JUghqwK1KOI2QeeShug6LPjEjfJ0LrD3GzYuvJkC6a6e9/3J3J6rX2czGhOyu68XXg==" crossorigin="anonymous" />
+
+<style>
+    .bg_color{
+        background-color: #ffffff;
+        /* border: 2px solid red; */
+        background-image: url(../static/images/bg-image/bg_image.jpg);
+
+    }
+    /* .left_pannel{
+        border: 2px solid red;
+    }
+    .right_pannel{
+        border: 2px solid red;
+    } */
+    .border_s1{
+        margin-top: 30px;
+        margin-bottom: 10px;
+        height: auto;
+    }
+    .caption_box{
+        margin-top: 30px;
+    }
+    .slider_box{
+        height: auto;
+
+        
+    }
+
+
+    /* Add margin to the Slick slider arrows */
+/* .slick-prev,
+.slick-next {
+    margin-top: 20px; 
+} */
+
+/* Optionally, you can adjust the position of the arrows */
+.slick-prev {
+    left: 94%; 
+    background-color: rgb(148, 148, 148);
+    z-index: 1;
+    top: 90%;
+}
+
+.slick-next {
+    right: 10px; /* Adjust the right position as needed */
+    background-color: rgb(148, 148, 148);
+    z-index: 1;
+    top: 90%;
+}
+
+
+/* Make the slider container responsive */
+.slider {
+    max-width: 100%;
+    margin: 0 auto;
+}
+
+/* Make images within the slider responsive */
+.slider img {
+    max-width: 100%;
+    height: auto;
+}
+
+.slick-dots{
+    bottom: 25px;
+}
+.slick-dotted.slick-slider{
+    margin-bottom: 0px;
+}
+
+.slider-container {
+      position: relative;
+    }
+
+/* Style for the overlay */
+.slider-overlay {
+    position: absolute;
+    bottom: 43px;
+    margin-left: 0px;
+    height: 15%;
+    background-color: rgba(0, 0, 0, 0.3);
+    max-width: 100%;
+    padding: 5px 15px 5px 10px;
+}
+
+/* Style for the text on the overlay */
+.slider-text {
+    color: white;
+    font-size: 14px;
+}
+
+
+
+
+.circle1 {
+    width: 100px; /* Adjust the size of the circle as needed */
+    height: 100px; /* Adjust the size of the circle as needed */
+    /* background-color: white; */
+    border-radius: 50%;
+    position: absolute;
+    box-shadow: 3px 10px 10px rgba(0, 0, 0, 0.2);
+    top: 60px; /* Adjust the position of the circle as needed */
+    left: 10px; /* Adjust the position of the circle as needed */
+    transition: transform 0.3s ease; /* Add a smooth transition effect for transform */
+}
+
+.circle2 {
+    width: 70px; /* Adjust the size of the circle as needed */
+    height: 70px; /* Adjust the size of the circle as needed */
+    /* background-color: white; */
+    border-radius: 50%;
+    position: absolute;
+    box-shadow: 3px 10px 10px rgba(0, 0, 0, 0.2);
+    top: 200px; /* Adjust the position of the circle as needed */
+    left: 0px; /* Adjust the position of the circle as needed */
+    transition: transform 0.3s ease; /* Add a smooth transition effect for transform */
+}
+
+.circle3 {
+    width: 120px; /* Adjust the size of the circle as needed */
+    height: 120px; /* Adjust the size of the circle as needed */
+    /* background-color: white; */
+    border-radius: 50%;
+    position: absolute;
+    box-shadow: 3px 10px 10px rgba(0, 0, 0, 0.2);
+    top: 320px; /* Adjust the position of the circle as needed */
+    left: -270px; /* Adjust the position of the circle as needed */
+    transition: transform 0.3s ease; /* Add a smooth transition effect for transform */
+}
+
+.circle4 {
+    width: 100px; /* Adjust the size of the circle as needed */
+    height: 100px; /* Adjust the size of the circle as needed */
+    /* background-color: white; */
+    border-radius: 50%;
+    position: absolute;
+    box-shadow: 3px 10px 10px rgba(0, 0, 0, 0.2);
+    top: 25px; /* Adjust the position of the circle as needed */
+    left: 65px; /* Adjust the position of the circle as needed */
+    transition: transform 0.3s ease; /* Add a smooth transition effect for transform */
+}
+
+.circle5 {
+    width: 80px; /* Adjust the size of the circle as needed */
+    height: 80px; /* Adjust the size of the circle as needed */
+    /* background-color: white; */
+    border-radius: 50%;
+    position: absolute;
+    box-shadow: 3px 10px 10px rgba(0, 0, 0, 0.2);
+    top: 110px; /* Adjust the position of the circle as needed */
+    left: 80px; /* Adjust the position of the circle as needed */
+    transition: transform 0.3s ease; /* Add a smooth transition effect for transform */
+}
+
+.circle6 {
+    width: 120px; /* Adjust the size of the circle as needed */
+    height: 120px; /* Adjust the size of the circle as needed */
+    /* background-color: white; */
+    border-radius: 50%;
+    position: absolute;
+    box-shadow: 3px 10px 10px rgba(0, 0, 0, 0.2);
+    top: 300px; /* Adjust the position of the circle as needed */
+    left: -210px; /* Adjust the position of the circle as needed */
+    transition: transform 0.3s ease; /* Add a smooth transition effect for transform */
+}
+
+.circle_i1 {
+    font-size: 50px;
+    color: #ffffff;
+    padding: 25%;
+    transition: transform 0.1s ease; /* Add a smooth transition effect for transform */
+}
+.circle_i2 {
+    font-size: 30px;
+    color: #2b3990;
+    padding: 25%;
+    transition: transform 0.2s ease; /* Add a smooth transition effect for transform */
+}
+.circle_i3 {
+    font-size: 60px;
+    color: #004b8d;
+    padding: 22%;
+    transition: transform 0.1s ease; /* Add a smooth transition effect for transform */
+}
+.circle_i4 {
+    font-size: 50px;
+    color: #004b8d;
+    padding: 25%;
+    transition: transform 0.1s ease; /* Add a smooth transition effect for transform */
+}
+.circle_i5 {
+    font-size: 40px;
+    color: #004b8d;
+    padding: 25%;
+    transition: transform 0.1s ease; /* Add a smooth transition effect for transform */
+}
+.circle_i6 {
+    font-size: 60px;
+    color: #004b8d;
+    padding: 24%;
+    transition: transform 0.2s ease; /* Add a smooth transition effect for transform */
+}
+
+
+
+.circle_right_corner {
+    width: 200px; /* Adjust the size of the circle as needed */
+    height: 200px; /* Adjust the size of the circle as needed */
+    /* background-color: rgba(255, 255, 255, 0.507); */
+    border-radius: 50%;
+    position: absolute;
+    margin-left: 245px;
+    top: 40px;
+}
+.circle_left_corner {
+    width: 200px; /* Adjust the size of the circle as needed */
+    height: 200px; /* Adjust the size of the circle as needed */
+    /* background-color: rgba(255, 255, 255, 0.507); */
+    border-radius: 50%;
+    position: absolute;
+    margin-left: 250px;
+    top: 195px;
+}
+
+
+
+
+/* ========================================particles-js=================================================== */
+
+#particles-js {
+  position: absolute;
+  height: 100%;
+  width: 100%;
+}
+#particles-js1 {
+  position: absolute;
+  height: 100%;
+  width: 100%;
+}
+.text {
+  position: absolute;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 200px;
+  width: 300px;
+  top: calc(50% - 100px);
+  left: calc(50% - 150px);
+}
+/* ============================================particles-js=============================================== */
+
+
+
+
+
+    
+
+
+    /* Media query for mobile view */
+    @media only screen and (max-width: 600px) {
+        .caption_box h3 {
+            font-size: 16px; /* Adjust the font size for mobile */
+        }
+
+        .caption_box h4 {
+            font-size: 14px; /* Adjust the font size for mobile */
+        }
+
+        .slick-prev {
+        left: 85%; 
+        background-color: aqua;
+        z-index: 1;
+        top: 85%;
+        }
+
+        .slick-next {
+        right: 10px; /* Adjust the right position as needed */
+        background-color: aqua;
+        top: 85%;
+        }
+
+        .slick-dots{
+            bottom: 10px;
+        }
+        .slider-overlay {
+            position: absolute;
+            bottom: 27px;
+            margin-left: 0px;
+            height: 25%;
+            background-color: rgba(0, 0, 0, 0.3);
+            max-width: 100%;
+            padding: 2px 15px 5px 10px;
+        }
+        .right_pannel{
+            /* border: 2px solid red;
+            height: 110px; */
+            display: none;
+        }
+        .left_pannel{
+            /* border: 2px solid red;
+            height: 110px; */
+            display: none;
+        }
+
+
+        .circle1 {
+        top: 5px; /* Adjust the position of the circle as needed */
+        left: 0px; /* Adjust the position of the circle as needed */
+        }
+
+        .circle2 {
+            top: 5px; /* Adjust the position of the circle as needed */
+            left: 0px; /* Adjust the position of the circle as needed */
+        }
+
+        .circle3 {
+            top: 5px; /* Adjust the position of the circle as needed */
+            left: 0px; /* Adjust the position of the circle as needed */
+        }
+
+
+        
+
+
+    }
+
+</style>
+
+<div class="bg_color">
+    <div class="row">
+        <div class="col-md-3 left_pannel">
+
+            <div class="container">
+                <div class="row">
+                  <div class="col align-self-start">
+                    <div class="circle4"><i class="fa fa-microchip circle_i4"></i></div>
+                  </div>
+                  <div class="col align-self-center">
+                    <div class="circle5"><i class="fa fa-code circle_i5"></i></div>
+                  </div>
+                  <div class="col align-self-end">
+                    <div class="circle6"><i class="fa fa-industry circle_i6"></i></div>
+                  </div>
+                </div>
+              </div>
+              <div class="circle_left_corner">
+                <!-- <img src="{% static 'images/slides/BG_AI.png' %}"> -->
+                <div class="text">
+                    <div id="particles-js1">
+                    </div>
+                </div>
+                
+              </div>
+            
+
+        </div>
+        <div class="col-md-6 slider_box">
+            <!-- <div class="caption_box text-center">
+                <h3>Inspiring by Innovations...</h3>
+                <h4>"We encourage your creativity"</h4>
+            </div> -->
+            <div class="border_s1 slider-container">
+                <div class="slider">
+
+                    <div>
+                        <div>
+                            <img src="{% static 'images/slides/slider1.jpg' %}" alt="Image 1">
+                        </div>
+                        <!-- <div class="slider-overlay">
+                            <div class="slider-text">Your White Text Here</div>
+                        </div> -->
+                    </div>
+                    <div>
+                        <img src="{% static 'images/slides/slider2.jpg' %}" alt="Image 1">
+                    </div>
+                    <div>
+                        <img src="{% static 'images/slides/slider3.jpg' %}" alt="Image 1">
+                    </div>
+                    <!-- Add more slides as needed -->
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3 right_pannel">
+            <div class="container">
+                <div class="row">
+                  <div class="col align-self-start">
+                    <div class="circle1"><i class="fa fa-rocket circle_i1"></i></div>
+                  </div>
+                  <div class="col align-self-center">
+                    <div class="circle2"><i class="fa fa-line-chart circle_i2"></i></div>
+                  </div>
+                  <div class="col align-self-end">
+                    <div class="circle3"><i class="fa fa-cogs circle_i3"></i></div>
+                  </div>
+                </div>
+              </div>
+              <div class="circle_right_corner">
+                <!-- <img src="{% static 'images/slides/BG_AI.png' %}"> -->
+                <div class="text">
+                  <div id="particles-js">
+                  </div>
+                </div>
+              </div>
+        </div>
+    </div>
+</div>
+
+
+    
+    
+
+
+
+
+<!-- ===============================HOME Page Notification =========================================== -->
+<div class="announcement_box">
+	<div class="close_btn">X</div>
+    
+	<div class="announcement_box_title">
+		<h5>Notifications</h5>
+	</div>
+	
+	<div class="announcement_box_content">
+        <div class="neon1"></div>
+      <div class="card">
+       
+        <div class="card-body ">
+            
+          <div class="news_slide">
+            <ul style="margin-top: -100px; top: 0px;">
+                <!-- <li>
+                    <div class="clearfix ">
+                    <h6><a href="{% url 'tenders' %}">INTEREST (EOI)</a></h6>
+                    <p>Providing Architectural, Structural Design Consultancy...<a href="{% url 'tenders' %}">Read More.... </a></p>
+                    </div>
+                </li> -->
+                <li>
+                    <div class="clearfix ">
+                    <h6><a href="{% url 'tenders' %}">INVITING QUOTATION</a></h6>
+                    <p>Supply, Fixing of MGUIF Entrance Name Board...<a href="{% url 'tenders' %}">Read More.... </a></p>
+                    </div>
+                </li>
+                <li>
+                    <div class="clearfix ">
+                    <h6><a href="{% url 'tenders' %}">INVITING E-TENDER'S</a></h6>
+                    <p>Supply and setting up of Multipurpose Chair...<a href="{% url 'tenders' %}">Read More.... </a></p>
+                    </div>
+                </li>
+                <!-- <li>
+                    <div class="clearfix ">
+                    <h6><a href="{% url 'careers' %}">CAREER</a></h6>
+                    <p>Hiring Accounting Assistant...<a href="{% url 'careers' %}">Read More.... </a></p>
+                    </div>
+                </li> -->
+            </ul>
+          </div>
+        </div>
+      </div>
+	</div>
+</div>
+<!-- ===============================HOME Page Notification=========================================== -->
+
+<!-- ===============================HOME Page News & Events=========================================== -->
+
+
+<div class="news_event_box">
+	<div class="close_btn1">X</div>
+    
+	<div class="news_event_box_title">
+		<h5>NEWS & EVENTS</h5>
+	</div>
+	
+	<div class="announcement_box_content">
+        <div class="neon_border"></div>
+      <div class="news_event_box_card">
+        <div class="card-body ">
+            
+          <div class="news_event_slide">
+            
+            <ul style="margin-top: -100px; top: 0px;">
+                <!-- <li>
+                    <div class="clearfix ">
+                    <h6><a href="{% url 'news_events' %}">NEW INCUBATION</a></h6>
+                    <p>MGUIF incubating Panlys Nanotech India Pvt Ltd...<a href="{% url 'news_events' %}">Read More.... </a></p>
+                    </div>
+                </li> -->
+                <li>
+                    <div class="clearfix ">
+                    <h6><a href="{% url 'news_events' %}">TECH NEWS</a></h6>
+                    <p>Paramastra hybrid HPC Inaugurartion..<a href="{% url 'news_events' %}">Read More...</a></p>
+                    </div>
+                </li>
+                <li>
+                    <div class="clearfix ">
+                    <h6><a href="{% url 'news_events' %}">TECH NEWS</a></h6>
+                    <p>Paramastra hybrid HPC Inaugurartion..<a href="{% url 'news_events' %}">Read More...</a></p>
+                    </div>
+                </li>
+                <!-- <li>
+                    <div class="clearfix ">
+                    <h6><a href="{% url 'news_events' %}">TECH NEWS</a></h6>
+                    <p>AWS PUBLIC SECTOR SYMPOSIUM 2023...<a href="{% url 'news_events' %}">Read More...</a></p>
+                    </div>
+                </li> -->
+                <!-- <li>
+                    <div class="clearfix ">
+                    <h6><a href="{% url 'news_events' %}">MGUIF NEWS</a></h6>
+                    <p>Dr.Rajan Varghese visited MGUIF...<a href="{% url 'news_events' %}">Read More...</a></p>
+                    </div>
+                </li> -->
+                <!-- <li>
+                    <div class="clearfix ">
+                    <h6><a href="{% url 'news_events' %}">MGUIF NEWS</a></h6>
+                    <p>Panlys Nanotech Won Nidhi Prayas Grant...<a href="{% url 'news_events' %}">Read More...</a></p>
+                    </div>
+                </li> -->
+                <!-- <li>
+                    <div class="clearfix ">
+                    <h6><a href="{% url 'news_events' %}">MGUIF NEWS</a></h6>
+                    <p>Dr.Rajan Varghese visited MGUIF...<a href="{% url 'news_events' %}">Read More...</a></p>
+                    </div>
+                </li> -->
+            </ul>
+          </div>
+        </div>
+      </div>
+	</div>
+</div>
+<!-- ===============================HOME Page News & Events=========================================== -->
+
+
+
+
+
+
+
+
+
+
+
+
+
+    <section class="ttm-row introduction-section clearfix">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-6 col-sm-7 m-auto">
+                    <!-- ttm_single_image-wrapper -->
+                    <div class="ttm_single_image-wrapper position-relative">
+                        <img class="img-fluid" src="{% static 'images/single-img-three.jpg' %}" alt="">
+                    </div>
+                </div>
+                <div class="col-lg-6 col-xs-12">
+                    <div class="pt-30">
+                        <!-- section title -->
+                        <div class="section-title">
+                            <div class="title-header">
+                                <h5>About Us</h5>
+                                <h2 class="title">Mahatma Gandhi University <br> Innovation Foundation(MGUIF)</h2>
+                            </div>
+                            <div class="title-desc text-justify">MGU Innovation Foundation is a nonprofit Section 8 company under the Companies Act, 2013 (A Special Purpose Vehicle) incorporated on 19 December 2019 with the aim of functioning as a business innovation ecosystem of Mahatma Gandhi University. The organisation is functioning under the guidance of the RUSA 2.0 project of Ministry of Education.</div>
+                            <div><a class="ttm-btn ttm-btn-size-md ttm-btn-shape-rounded ttm-btn-style-border ttm-btn-color-skincolor mt-15" href="/site/about">Read More</a></div>
+                        </div><!-- section title end -->
+                    </div>
+                </div>
+            </div><!-- row end -->
+        </div>
+    </section>
+
+       
+    <!--features-section-->
+    <section class="ttm-row features-section ttm-bgcolor-skincolor bg-img4 ttm-bg ttm-bgimage-yes z-index-1 clearfix">
+        <div class="ttm-row-wrapper-bg-layer ttm-bg-layer"></div>
+        <div class="container">
+            <!-- row -->
+            <div class="row">
+                <div class="col-lg-6">
+                    <!-- featured-imagebox -->
+                    <div class="featured-icon-box icon-align-top-content text-center style2 active">
+                        <div class="featured-icon">
+                            <div class="ttm-icon ttm-icon_element-border ttm-icon_element-color-white ttm-icon_element-size-md ttm-icon_element-style-round">
+                                <i class="flaticon-vision-3"></i>
+                            </div>
+                        </div>
+                        <div class="featured-content">
+                            <div class="featured-title">
+                                <h5>Our Vision</h5>
+                            </div>
+                            <div class="featured-desc">
+                                <p>To facilitate entrepreneurship development and transformation of innovative ideas into <a href="{% url 'about' %}">Read More</a></p>
+                                
+                            </div>
+                        </div>
+                        <div class="ttm-di_links">
+                            <a href="{% url 'about' %}" class="di_link">
+                                <i class="ti ti-arrow-right"></i>
+                            </a>
+                        </div>
+                    </div><!-- featured-imagebox end-->
+                </div>
+
+                <div class="col-lg-6">
+                    <!-- featured-imagebox -->
+                    <div class="featured-icon-box icon-align-top-content text-center style2 active">
+                        <div class="featured-icon">
+                            <div class="ttm-icon ttm-icon_element-border ttm-icon_element-color-white ttm-icon_element-size-md ttm-icon_element-style-round">
+                                <i class="flaticon-accuracy"></i>
+                            </div>
+                        </div>
+                        <div class="featured-content">
+                            <div class="featured-title">
+                                <h5>Our Mission</h5>
+                            </div>
+                            <div class="featured-desc">
+                                <p>Entrepreneurship development with emphasis on promoting young entrepreneurs.<a href="{% url 'about' %}">Read More</a></p>
+                            </div>
+                        </div>
+                        <div class="ttm-di_links">
+                            <a href="{% url 'about' %}" class="di_link">
+                                <i class="ti ti-arrow-right"></i>
+                            </a>
+                        </div>
+                    </div><!-- featured-imagebox end-->
+                </div>
+
+                
+            </div><!-- row end -->
+        </div>
+    </section>
+    <!--features-section end-->
+
+
+    <!--services-section-->
+    <section class="ttm-row services-section ttm-bgcolor-grey bg-img5 ttm-bg ttm-bgimage-yes clearfix">
+        <div class="ttm-row-wrapper-bg-layer ttm-bg-layer"></div>
+        <div class="container">
+            <!-- row -->
+            <div class="row">
+                <div class="col-lg-6 col-md-8 col-sm-9 m-auto">
+                    <!-- section-title -->
+                    <div class="section-title with-sep title-style-center_text">
+                        <div class="title-header">
+                            <h5>OUR SERVICES</h5>
+                            <h2 class="title">Explore Our Main Services</h2>
+                        </div>
+                        <div class="title-desc">Our excellent team is ready to be part of your team to work into the different areas of innovation.</div>
+                    </div><!-- section-title end -->
+                </div>
+            </div>
+            <!-- row end -->
+            <!-- row -->
+            <div class="row ttm-boxes-spacing-15px">
+                <div class="col-lg-4 col-md-6 col-sm-6 ttm-box-col-wrapper">
+                    <!--featured-icon-box-->
+                    <div class="featured-icon-box icon-align-top-content style3">
+                        <div class="hover_icon"><i class="flaticon-iot"></i></div>
+                        <div class="featured-icon">
+                            <div class="ttm-icon ttm-icon_element-fill ttm-icon_element-color-skincolor ttm-icon_element-size-sm ttm-icon_element-style-round">
+                                <i class="flaticon-iot"></i>
+                            </div>
+                        </div>
+                        <div class="featured-content">
+                            <div class="featured-title">
+                                <h5>IOT</h5>
+                            </div>
+                            <div class="featured-desc text-justify">
+                                <p>MGUIF deals with various Internet of Things related projects and recently collaborated with department of bio science MG university in "Real time assisted Biofloc Aquafarming"</p>
+                            </div>
+                            <a class="ttm-btn ttm-btn-size-md ttm-icon-btn-right ttm-btn-color-dark btn-inline mt-15" href="#" tabindex="0">Read More!<i class="ti ti-angle-double-right"></i></a>
+                        </div>
+                    </div><!-- featured-icon-box end-->
+                </div>
+                <div class="col-lg-4 col-md-6 col-sm-6 ttm-box-col-wrapper">
+                    <!--featured-icon-box-->
+                    <div class="featured-icon-box icon-align-top-content style3">
+                        <div class="hover_icon"><i class="flaticon-camcorder"></i></div>
+                        <div class="featured-icon">
+                            <div class="ttm-icon ttm-icon_element-fill ttm-icon_element-color-skincolor ttm-icon_element-size-sm ttm-icon_element-style-round">
+                                <i class="flaticon-camcorder"></i>
+                            </div>
+                        </div>
+                        <div class="featured-content">
+                            <div class="featured-title">
+                                <h5>Audio & Visual Studio</h5>
+                            </div>
+                            <div class="featured-desc text-justify">
+                                <p>The MGU Innovation Foundation is equipped with Video & Audio Recording and Editing, Graphic Designing, VFX, 3D...</p>
+                            </div>
+                            <a class="ttm-btn ttm-btn-size-md ttm-icon-btn-right ttm-btn-color-dark btn-inline mt-15" href="/site/avs" tabindex="0">Read More!<i class="ti ti-angle-double-right"></i></a>
+                        </div>
+                    </div><!-- featured-icon-box end-->
+                </div>
+                <div class="col-lg-4 col-md-6 col-sm-6 ttm-box-col-wrapper">
+                    <!--featured-icon-box-->
+                    <div class="featured-icon-box icon-align-top-content style3">
+                        <div class="hover_icon"><i class="flaticon-take-medicines"></i></div>
+                        <div class="featured-icon">
+                            <div class="ttm-icon ttm-icon_element-fill ttm-icon_element-color-skincolor ttm-icon_element-size-sm ttm-icon_element-style-round">
+                                <i class="flaticon-take-medicines"></i>
+                            </div>
+                        </div>
+                        <div class="featured-content">
+                            <div class="featured-title">
+                                <h5>Neutraceuticals</h5>
+                            </div>
+                            <div class="featured-desc text-justify">
+                                <p>Spray drying is considered a powerful technological process since it brings feasibility to the production of free-flowing</p>
+                            </div>
+                            <a class="ttm-btn ttm-btn-size-md ttm-icon-btn-right ttm-btn-color-dark btn-inline mt-15" href="{% url 'neutraceuticals' %}" tabindex="0">Read More!<i class="ti ti-angle-double-right"></i></a>
+                        </div>
+                    </div><!-- featured-icon-box end-->
+                </div>
+                <div class="col-lg-4 col-md-6 col-sm-6 ttm-box-col-wrapper">
+                    <!--featured-icon-box-->
+                    <div class="featured-icon-box icon-align-top-content style3">
+                        <div class="hover_icon"><i class="flaticon-cloud-service"></i></div>
+                            <div class="featured-icon">
+                            <div class="ttm-icon ttm-icon_element-fill ttm-icon_element-color-skincolor ttm-icon_element-size-sm ttm-icon_element-style-round">
+                                <i class="flaticon-cloud-service"></i>
+                            </div>
+                        </div>
+                        <div class="featured-content">
+                            <div class="featured-title">
+                                <h5>HPC</h5>
+                            </div>
+                            <div class="featured-desc text-justify">
+                                <p>Paramastra is a high performance computing solutions provided by MGUIF for performing Academic and Industry related R&D projects.</p>
+                            </div>
+                            <a class="ttm-btn ttm-btn-size-md ttm-icon-btn-right ttm-btn-color-dark btn-inline mt-15" href="{% url 'hpc' %}" tabindex="0">Read More!<i class="ti ti-angle-double-right"></i></a>
+                        </div>
+                    </div><!-- featured-icon-box end-->
+                </div>
+                <div class="col-lg-4 col-md-6 col-sm-6 ttm-box-col-wrapper">
+                    <!--featured-icon-box-->
+                    <div class="featured-icon-box icon-align-top-content style3">
+                        <div class="hover_icon"><i class="flaticon-application"></i></div>
+                        <div class="featured-icon">
+                            <div class="ttm-icon ttm-icon_element-fill ttm-icon_element-color-skincolor ttm-icon_element-size-sm ttm-icon_element-style-round">
+                                <i class="flaticon-application"></i>
+                            </div>
+                        </div>
+                        <div class="featured-content">
+                            <div class="featured-title">
+                                <h5>Mobile & Web App</h5>
+                            </div>
+                            <div class="featured-desc text-justify">
+                                <p>MGUIF in-houses a team of expertise in Mobile and Web App development across various platforms and devices to meet your specific business</p>
+                            </div>
+                            <a class="ttm-btn ttm-btn-size-md ttm-icon-btn-right ttm-btn-color-dark btn-inline mt-15" href="{% url 'mobweb' %}" tabindex="0">Read More!<i class="ti ti-angle-double-right"></i></a>
+                        </div>
+                    </div><!-- featured-icon-box end-->
+                </div>
+                <div class="col-md-4 col-sm-6 ttm-box-col-wrapper">
+                    <!--featured-icon-box-->
+                    <div class="featured-icon-box">
+                        <!-- ttm-box-view-overlay -->
+                        <div class="col-bg-img-nine ttm-col-bgimage-yes ttm-col-bgcolor-yes ttm-bgcolor-darkgrey ttm-bg pb-15 pl-30 pr-30 res-991-pl-15 res-991-pr-15">
+                            <div class="ttm-col-wrapper-bg-layer ttm-bg-layer">
+                                <div class="ttm-col-wrapper-bg-layer-inner"></div>
+                            </div>
+                            <div class="layer-content">
+                                <div class="featured-icon pt-30 pb-90 mb-50 res-991-pb-50 text-right">
+                                    <a class="ttm_prettyphoto" href="https://youtu.be/ZXLwDUgtpjg" target="_self">
+                                        <div class="ttm-icon ttm-icon_element-onlytxt ttm-icon_element-color-white ttm-icon_element-size-sm">
+                                            <i class="ti ti-arrow-circle-right"></i>
+                                        </div>
+                                    </a>
+                                </div>
+                                <h5>MGU Innovation Foundation</h5>
+                            </div>
+                        </div>
+                    </div><!-- ttm-box-view-overlay end -->
+                </div>
+            </div>
+            <!-- row end -->
+        </div>
+    </section>
+    <!--services-section-->
+
+    <!--Team-section-->
+    <section class="ttm-row team-section clearfix">
+
+
+        <div class="ttm-team-member-single-content-wrapper ttm-team-member-view-default">
+            <div class="container">
+                <div class="ttm-team-member-single-content row">
+                    <div class="col-lg-5 col-md-5">
+                        <!-- featured-team-item -->
+                        <div class="featured-item featured-team-item ttm-item-view-leftimage"> 
+                            <div class="featured-thumbnail">
+                                <img class="img-fluid" src="{% static 'images/team/img01.jpg' %}" alt="image">
+                            </div> 
+                            <div class="featured-team-data">
+                                <h5>Chairman & Managing Director</h5>
+                            </div>
+                        </div><!-- featured-team-item end--> 
+                    </div>
+                    <div class="ttm-team-member-single-content-area col-xs-12 col-sm-12 col-md-7 col-lg-7">
+                        <div class="ttm-team-member-content shadow-box">
+                            <div class="ttm-team-member-single-list">
+                                
+                                
+                                <div class="ttm-team-details-wrapper">
+                                    <ul class="ttm-team-details-list clearfix">
+                                        <li>
+                                            <div class="ttm-team-list-title"><h4>Chairman's Message</h4>
+                                            <p class="text-justify" style="font-style: italic;"><strong>"Mahatma Gandhi University Innovation Foundation is established for creating an environment
+                                                which will promote entrepreneurship and employability for the youth. In very short time since its
+                                                inception, MGUIF has created excellent infrastructure and talent pool that will help them in
+                                                achieving its objective. MGUIF will leverage the expertise of the faculty from the University, take
+                                                support from Industry and other external agencies to promote startups in modern technology
+                                                areas."</strong> </p>
+                                            </div>
+                                        </li>
+                                    </ul>
+                                </div>
+                                <div class="sep_holder_box width-100 mt-20 mb-35">
+                                    <span class="sep_holder"><span class="sep_line"></span></span>
+                                </div>
+                                <h1 class="ttm-team-member-single-title">Prof.(Dr).C T Aravindakumar</h1>
+                                <div class="ttm-team-list-title"><h5>Chairman & Managing Director</h5></div>
+                                <div class="sep_holder_box width-100 mt-20 mb-30">
+                                    <span class="sep_holder"><span class="sep_line"></span></span>
+                                </div>
+
+
+
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-lg-12">
+                        <div class="ttm-team-member-single-content">
+                            <div class="ttm-team-member-content mt-40">
+                                <div class="section-title">
+                                    <div class="title-header">
+                                        <!-- <h4>OUR TEAM</h4> -->
+                                        <h3 class="title">Led by Passionate Experts</h3>
+                                    </div>
+                                </div>
+                                <div class="row slick_slider" data-slick='{"slidesToShow": 4, "slidesToScroll": 1, "arrows":true, "autoplay":true, "infinite":true, "responsive": [{"breakpoint":991,"settings":{"slidesToShow": 3}}, {"breakpoint":678,"settings":{"slidesToShow": 2}}, {"breakpoint":460,"settings":{"slidesToShow": 1}}]}'>
+                                    <!-- =============================1======================= -->
+                                    <div class="ttm-box-col-wrapper col-lg-4">
+                                        <!-- featured-imagebox-team -->
+                                        <div class="featured-imagebox featured-imagebox-team">
+                                            <div class="ttm-team-box-view-overlay">
+                                                <div class="featured-iconbox ttm-media-link">
+                                                    <div class="media-block">
+                                                        <a href="{% url 'team' %}" class="media-btn"><i class="ti ti-plus"></i></a>
+                                                        <ul class="social-icons list-inline">
+                                                            <li class="social-facebook"><a href="#"><i class="ti ti-facebook"></i></a></li>
+                                                            <li class="social-twitter"><a href="#"><i class="ti ti-twitter-alt"></i></a></li>
+                                                            <li class="social-instagram"><a href="#"><i class="ti ti-instagram"></i></a></li>
+                                                        </ul>
+                                                    </div>
+                                                </div>
+                                                <div class="featured-thumbnail">
+                                                    <img class="img-fluid" src="{% static 'images/team/img02.png' %}" alt="image">
+                                                </div>
+                                            </div>
+                                            <div class="featured-content featured-content-team">
+                                                <div class="featured-title">
+                                                    <h6><a href="#">Prof.(Dr).Sabu Thomas</a></h6>
+                                                </div>
+                                                <div class="team-position">Director</div>
+                                            </div>
+                                        </div><!-- featured-imagebox-team end-->
+                                    </div>
+
+                                    <!-- =============================2======================= -->
+                                    <div class="ttm-box-col-wrapper col-lg-4">
+                                        <!-- featured-imagebox-team -->
+                                        <div class="featured-imagebox featured-imagebox-team">
+                                            <div class="ttm-team-box-view-overlay">
+                                                <div class="featured-iconbox ttm-media-link">
+                                                    <div class="media-block">
+                                                        <a href="{% url 'team' %}" class="media-btn"><i class="ti ti-plus"></i></a>
+                                                        <ul class="social-icons list-inline">
+                                                            <li class="social-facebook"><a href="#"><i class="ti ti-facebook"></i></a></li>
+                                                            <li class="social-twitter"><a href="#"><i class="ti ti-twitter-alt"></i></a></li>
+                                                            <li class="social-instagram"><a href="#"><i class="ti ti-instagram"></i></a></li>
+                                                        </ul>
+                                                    </div>
+                                                </div>
+                                                <div class="featured-thumbnail">
+                                                    <img class="img-fluid" src="{% static 'images/team/img03.png' %}" alt="image"> 
+                                                </div>
+                                            </div>
+                                            <div class="featured-content featured-content-team">
+                                                <div class="featured-title">
+                                                    <h6><a href="#">Prof.(Dr).Robinet Jacob</a></h6>
+                                                </div>
+                                                <div class="team-position">Director & RUSA Co-ordinator</div>
+                                            </div>
+                                        </div><!-- featured-imagebox-team end-->
+                                    </div>
+
+                                    <!-- =============================3======================= -->
+                                    <div class="ttm-box-col-wrapper col-lg-4">
+                                        <!-- featured-imagebox-team -->
+                                        <div class="featured-imagebox featured-imagebox-team">
+                                            <div class="ttm-team-box-view-overlay">
+                                                <div class="featured-iconbox ttm-media-link">
+                                                    <div class="media-block">
+                                                        <a href="#" class="media-btn"><i class="ti ti-plus"></i></a>
+                                                        <ul class="social-icons list-inline">
+                                                            <li class="social-facebook"><a href="#"><i class="ti ti-facebook"></i></a></li>
+                                                            <li class="social-twitter"><a href="#"><i class="ti ti-twitter-alt"></i></a></li>
+                                                            <li class="social-instagram"><a href="#"><i class="ti ti-instagram"></i></a></li>
+                                                        </ul>
+                                                    </div>
+                                                </div>
+                                                <div class="featured-thumbnail">
+                                                    <img class="img-fluid" src="{% static 'images/team/img06.png' %}" alt="image"> 
+                                                </div>
+                                            </div>
+                                            <div class="featured-content featured-content-team">
+                                                <div class="featured-title">
+                                                    <h6><a href="#">Dr.E.K.Radhakrishnan</a></h6>
+                                                </div>
+                                                <div class="team-position">Director</div>
+                                            </div>
+                                        </div>
+                                        <!-- featured-imagebox-team end-->
+                                    </div>
+
+                                    <div class="ttm-box-col-wrapper col-lg-4">
+                                        <!-- featured-imagebox-team -->
+                                        <div class="featured-imagebox featured-imagebox-team">
+                                            <div class="ttm-team-box-view-overlay">
+                                                <div class="featured-iconbox ttm-media-link">
+                                                    <div class="media-block">
+                                                        <a href="#" class="media-btn"><i class="ti ti-plus"></i></a>
+                                                        <ul class="social-icons list-inline">
+                                                            <li class="social-facebook"><a href="#"><i class="ti ti-facebook"></i></a></li>
+                                                            <li class="social-twitter"><a href="#"><i class="ti ti-twitter-alt"></i></a></li>
+                                                            <li class="social-instagram"><a href="#"><i class="ti ti-instagram"></i></a></li>
+                                                        </ul>
+                                                    </div>
+                                                </div>
+                                                <div class="featured-thumbnail">
+                                                    <img class="img-fluid" src="{% static 'images/team/img07.jpg' %}" alt="image"> 
+                                                </div>
+                                            </div>
+                                            <div class="featured-content featured-content-team">
+                                                <div class="featured-title">
+                                                    <h6><a href="#">Padmashree Prof.P.I John</a></h6>
+                                                </div>
+                                                <div class="team-position">Director</div>
+                                            </div>
+                                        </div>
+                                        <!-- featured-imagebox-team end-->
+                                    </div>
+                                    
+                                    
+                                    <div class="ttm-box-col-wrapper col-lg-4">
+                                        <!-- featured-imagebox-team -->
+                                        <div class="featured-imagebox featured-imagebox-team">
+                                            <div class="ttm-team-box-view-overlay">
+                                                <div class="featured-iconbox ttm-media-link">
+                                                    <div class="media-block">
+                                                        <a href="{% url 'team' %}" class="media-btn"><i class="ti ti-plus"></i></a>
+                                                        <ul class="social-icons list-inline">
+                                                            <li class="social-facebook"><a href="#"><i class="ti ti-facebook"></i></a></li>
+                                                            <li class="social-twitter"><a href="#"><i class="ti ti-twitter-alt"></i></a></li>
+                                                            <li class="social-instagram"><a href="#"><i class="ti ti-instagram"></i></a></li>
+                                                        </ul>
+                                                    </div>
+                                                </div>
+                                                <div class="featured-thumbnail">
+                                                    <img class="img-fluid" src="{% static 'images/team/img05.png' %}" alt="image"> 
+                                                </div>
+                                            </div>
+                                            <div class="featured-content featured-content-team">
+                                                <div class="featured-title">
+                                                    <h6><a href="#">Prof.(Dr).Sajimon Abraham</a></h6>
+                                                </div>
+                                                <div class="team-position">Director</div>
+                                            </div>
+                                        </div><!-- featured-imagebox-team end-->
+                                    </div>
+                                    <div class="ttm-box-col-wrapper col-lg-4">
+                                        <!-- featured-imagebox-team -->
+                                        <div class="featured-imagebox featured-imagebox-team">
+                                            <div class="ttm-team-box-view-overlay">
+                                                <div class="featured-iconbox ttm-media-link">
+                                                    <div class="media-block">
+                                                        <a href="#" class="media-btn"><i class="ti ti-plus"></i></a>
+                                                        <ul class="social-icons list-inline">
+                                                            <li class="social-facebook"><a href="#"><i class="ti ti-facebook"></i></a></li>
+                                                            <li class="social-twitter"><a href="#"><i class="ti ti-twitter-alt"></i></a></li>
+                                                            <li class="social-instagram"><a href="#"><i class="ti ti-instagram"></i></a></li>
+                                                        </ul>
+                                                    </div>
+                                                </div>
+                                                <div class="featured-thumbnail">
+                                                    <img class="img-fluid" src="{% static 'images/team/img04.jpg' %}" alt="image"> 
+                                                </div>
+                                            </div>
+                                            <div class="featured-content featured-content-team">
+                                                <div class="featured-title">
+                                                    <h6><a href="#">Er. Sanu Xavier</a></h6>
+                                                </div>
+                                                <div class="team-position">CTO</div>
+                                            </div>
+                                        </div><!-- featured-imagebox-team end-->
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+
+
+        
+    </section>
+    <!--Team-section-->
+
+    <!-- Clinet Section Tittle Start -->
+    <section class="ttm-row title-block-section p-0 mt_60 mb_60 clearfix">
+        <div class="container-fluid">
+            <div class="row">
+                <div class="col-xl-4 col-lg-5 mr-auto">
+                    <div class="ttm-bg ttm-col-bgcolor-yes ttm-left-span ttm-bgcolor-darkgrey z-index-1">
+                        <div class="ttm-col-wrapper-bg-layer ttm-bg-layer">
+                            <div class="ttm-col-wrapper-bg-layer-inner"></div>
+                        </div>
+                        <div class="layer-content">
+                            <!-- section-title -->
+                            <div class="section-title pl-60 pt-35 pb-10 m-0 res-1199-pl-0">
+                                <div class="title-header col-md-12">
+                                    <h4>TECHNOLOGY PARTNERS</h4>
+                                </div>
+                            </div><!-- section-title end -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- Clinet Section Tittle Ends -->
+
+    <!--client-section Logo Starts-->
+    <div class="ttm-row client-section ttm-bgcolor-grey bg-img5 ttm-bg ttm-bgimage-yes clearfix">
+        <div class="container">
+            <!-- row -->
+            <div class="row text-center">
+                <div class="col-md-12">
+                    <!-- slick_slider -->
+                    <div class="slick_slider" data-slick='{"slidesToShow": 6, "slidesToScroll": 1, "arrows":false, "autoplay":true, "infinite":true}'>
+                        <div class="client-box">
+                            <div class="ttm-client-logo-tooltip" data-tooltip="aws">
+                                <div class="ttm-client-logo-tooltip-inner">
+                                    <div class="client-thumbnail">
+                                        <img src="{% static 'images/client/client-02.png' %}" alt="image">
+                                    </div>
+                                    <div class="client-thumbnail_hover">
+                                        <img src="{% static 'images/client/hover-client-02.png' %}" alt="image">
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="client-box">
+                            <div class="ttm-client-logo-tooltip" data-tooltip="Altair">
+                                <div class="ttm-client-logo-tooltip-inner">
+                                    <div class="client-thumbnail">
+                                        <img src="{% static 'images/client/client-03.png' %}" alt="image">
+                                    </div>
+                                    <div class="client-thumbnail_hover">
+                                        <img src="{% static 'images/client/hover-client-03.png' %}" alt="image">
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="client-box">
+                            <div class="ttm-client-logo-tooltip" data-tooltip="Gaussian">
+                                <div class="ttm-client-logo-tooltip-inner">
+                                    <div class="client-thumbnail">
+                                        <img src="{% static 'images/client/client-06.png' %}" alt="image">
+                                    </div>
+                                    <div class="client-thumbnail_hover">
+                                        <img src="{% static 'images/client/hover-client-06.png' %}" alt="image">
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="client-box">
+                            <div class="ttm-client-logo-tooltip" data-tooltip="QuantumATK">
+                                <div class="ttm-client-logo-tooltip-inner">
+                                    <div class="client-thumbnail">
+                                        <img src="{% static 'images/client/client-05.png' %}" alt="image">
+                                    </div>
+                                    <div class="client-thumbnail_hover">
+                                        <img src="{% static 'images/client/hover-client-05.png' %}" alt="image">
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="client-box">
+                            <div class="ttm-client-logo-tooltip" data-tooltip="OpenFOAM">
+                                <div class="ttm-client-logo-tooltip-inner">
+                                    <div class="client-thumbnail">
+                                        <img src="{% static 'images/client/client-04.png' %}" alt="image">
+                                    </div>
+                                    <div class="client-thumbnail_hover">
+                                        <img src="{% static 'images/client/hover-client-04.png' %}" alt="image">
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="client-box">
+                            <div class="ttm-client-logo-tooltip" data-tooltip="VASP">
+                                <div class="ttm-client-logo-tooltip-inner">
+                                    <div class="client-thumbnail">
+                                        <img src="{% static 'images/client/client-07.png' %}" alt="image">
+                                    </div>
+                                    <div class="client-thumbnail_hover">
+                                        <img src="{% static 'images/client/hover-client-07.png' %}" alt="image">
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div><!-- ttm-client end -->      
+                </div>
+            </div><!-- row end -->
+        </div>
+    </div>
+    <!-- Clinet Section Logo Ends -->
+
+
+</div><!--site-main end-->
+
+<!-- ===============================HOME Page Notification / Announcenmet /News & Events=========================================== -->
+<!-- <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.4/jquery.min.js"></script> -->
+<!-- <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/2.1.3/jquery.min.js"></script> -->
+<script src="{% static 'js/jquery_NewsEvents.min.js' %}"></script>
+
+<!-- ==============================================NOTIFICATION STARTS==================================== -->
+<!-- ===============FOR Notification box close Button===================== -->
+<script>
+    $( document ).ready(function() {
+     $('.news_event_box').fadeIn(500); 
+     });
+    $(".close_btn1").click(function(){
+      $(".news_event_box").fadeOut(500);
+    }); 
+</script>
+<!-- ===============FOR Notification box close ButtonEND===================== -->
+<!-- ===============FOR SLIDER SLIDE One by one to top===================== -->
+    <!-- ----------With out pause animation on mouse over-------------- -->
+    <!-- <script>
+        $(function(){
+        var tickerLength = $('.news_slide ul li').length;
+        var tickerHeight = $('.news_slide ul li').outerHeight();
+        $('.news_slide ul li:last-child').prependTo('.news_slide ul');
+        $('.news_slide ul').css('marginTop',-tickerHeight);
+        function moveTop(){
+            $('.news_slide ul').animate({
+            top : -tickerHeight
+            },600, function(){
+            $('.news_slide ul li:first-child').appendTo('.news_slide ul');
+            $('.news_slide ul').css('top','');
+            });
+        }
+        setInterval( function(){
+            moveTop();
+        }, 3000);
+        });
+    </script> -->
+    <!-- ----------With out pause animation on mouse over END-------------- -->
+
+<!-- ----------Pause animation on mouse over Notification-------------- -->
+<script>
+    $(function() {
+  var tickerLength = $('.news_slide ul li').length;
+  var tickerHeight = $('.news_slide ul li').outerHeight();
+  var animationInterval;
+
+  $('.news_slide ul li:last-child').prependTo('.news_slide ul');
+  $('.news_slide ul').css('marginTop', -tickerHeight);
+
+  function moveTop() {
+    $('.news_slide ul').animate({
+      top: -tickerHeight
+    }, 600, function() {
+      $('.news_slide ul li:first-child').appendTo('.news_slide ul');
+      $('.news_slide ul').css('top', '');
+    });
+  }
+  function startAnimation() {
+    animationInterval = setInterval(moveTop, 4000);
+  }
+  function stopAnimation() {
+    clearInterval(animationInterval);
+  }
+  $('.news_slide').on('mouseenter', function() {
+    stopAnimation();
+  });
+  $('.news_slide').on('mouseleave', function() {
+    startAnimation();
+  });
+
+  startAnimation();
+});
+
+</script>
+<!-- ----------Pause animation on mouse over Notification END-------------- -->
+<!-- ==============================================NOTIFICATION END===================================== -->
+<!-- ====================================================================================================== -->
+<!-- ==============================================NEWS&EVENTS===================================== -->
+<!-- ================= News&Events box close Button STARTS========================= -->
+<script>
+    $( document ).ready(function() {
+     $('.announcement_box').fadeIn(500); 
+     });
+    $(".close_btn").click(function(){
+      $(".announcement_box").fadeOut(500);
+    }); 
+</script>
+<!-- ================= News&Events box close Button END========================= -->
+<!-- ----------Pause animation on mouse over on NEWS and EVENTS-------------- -->
+<!-- <script>
+    $(function() {
+  var tickerLength = $('.news_event_slide ul li').length;
+  var tickerHeight = $('.news_event_slide ul li').outerHeight();
+  var animationInterval;
+
+  $('.news_event_slide ul li:last-child').prependTo('.news_event_slide ul');
+  $('.news_event_slide ul').css('marginTop', -tickerHeight);
+
+  function moveTop() {
+    $('.news_event_slide ul').animate({
+      top: -tickerHeight
+    }, 600, function() {
+      $('.news_event_slide ul li:first-child').appendTo('.news_event_slide ul');
+      $('.news_event_slide ul').css('top', '');
+    });
+  }
+  function startAnimation() {
+    animationInterval = setInterval(moveTop, 3000);
+  }
+  function stopAnimation() {
+    clearInterval(animationInterval);
+  }
+  $('.news_event_slide').on('mouseenter', function() {
+    stopAnimation();
+  });
+  $('.news_event_slide').on('mouseleave', function() {
+    startAnimation();
+  });
+
+  startAnimation();
+});
+
+</script> -->
+<!-- ----------Pause animation on mouse over END-------------- -->
+<!-- ==============================================NEWS&EVENTS===================================== -->
+<!-- ====================================================================================================== -->
+
+
+<!-- Add jQuery (required for Slick) -->
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<!-- Add Slick slider JavaScript -->
+<script type="text/javascript" src="https://cdn.jsdelivr.net/npm/slick-carousel@1.8.1/slick/slick.min.js"></script>
+
+
+
+<script>
+    $(document).ready(function(){
+        $('.slider').slick({
+            // Slick slider options go here
+            dots: true,
+            autoplay: true,
+            autoplaySpeed: 2000, // Adjust the autoplay speed as needed
+        });
+    });
+</script>
+
+<script>
+    $(document).ready(function() {
+        $('.circle1,.circle2,.circle3,.circle4,.circle5,.circle6').on('mousemove', function(event) {
+            var offsetX = event.clientX - $(this).offset().left;
+            var offsetY = event.clientY - $(this).offset().top;
+
+            // Adjust the shadow properties based on the mouse position
+            var shadowX = offsetX / $(this).width() * 10; // You can adjust this factor
+            var shadowY = offsetY / $(this).height() * 10; // You can adjust this factor
+
+            // Update the box-shadow property
+            $(this).css('box-shadow', shadowX + 'px ' + shadowY + 'px 8px rgba(0, 0, 0, 0.2)');
+
+            // Adjust the position of the icon based on the mouse position
+            var iconX = offsetX / $(this).width() * 10; // You can adjust this factor
+            var iconY = offsetY / $(this).height() * 10; // You can adjust this factor
+
+            // Update the transform property of the icon
+            $(this).find('i').css('transform', 'translate(' + iconX + 'px, ' + iconY + 'px)');
+        });
+
+        // Reset the box-shadow and icon position when the mouse leaves the circle
+        $('.circle1,.circle2,.circle3,.circle4,.circle5,.circle6').on('mouseleave', function() {
+            $(this).css('box-shadow', '0px 4px 8px rgba(0, 0, 0, 0.3)');
+            $(this).find('i').css('transform', 'translate(0, 0)');
+        });
+    });
+</script>
+
+
+<!-- =========================================particles-js=================================== -->
+
+<script src="https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js"></script>
+<script src="https://threejs.org/examples/js/libs/stats.min.js"></script>
+<script>
+   
+/* ---- particles.js config ---- */
+
+particlesJS("particles-js", {
+  particles: {
+    number: {
+      value: 80,
+      density: {
+        enable: true,
+        value_area: 800
+      }
+    },
+    color: {
+      value: ["#004b8d","#2EB67D", "#ECB22E", "#E01E5B", "#36C5F0"]
+    },
+    shape: {
+      type: ["circle"],
+      stroke: {
+        width: 0,
+        color: "#fff"
+      },
+      polygon: {
+        nb_sides: 5
+      },
+      image: {
+        src: "https://cdn.freebiesupply.com/logos/large/2x/slack-logo-icon.png",
+        width: 100,
+        height: 100
+      }
+    },
+    opacity: {
+      value: 1,
+      random: false,
+      anim: {
+        enable: false,
+        speed: 1,
+        opacity_min: 0.1,
+        sync: false
+      }
+    },
+    size: {
+      value: 8,
+      random: true,
+      anim: {
+        enable: false,
+        speed: 10,
+        size_min: 10,
+        sync: false
+      }
+    },
+    line_linked: {
+      enable: true,
+      distance: 150,
+      color: "#808080",
+      opacity: 0.4,
+      width: 1
+    },
+    move: {
+      enable: true,
+      speed: 5,
+      direction: "none",
+      random: false,
+      straight: false,
+      out_mode: "out",
+      bounce: false,
+      attract: {
+        enable: false,
+        rotateX: 600,
+        rotateY: 1200
+      }
+    }
+  },
+  interactivity: {
+    detect_on: "canvas",
+    events: {
+      onhover: {
+        enable: true,
+        mode: "grab"
+      },
+      onclick: {
+        enable: true,
+        mode: "push"
+      },
+      resize: true
+    },
+    modes: {
+      grab: {
+        distance: 140,
+        line_linked: {
+          opacity: 1
+        }
+      },
+      bubble: {
+        distance: 400,
+        size: 40,
+        duration: 2,
+        opacity: 8,
+        speed: 3
+      },
+      repulse: {
+        distance: 200,
+        duration: 0.4
+      },
+      push: {
+        particles_nb: 4
+      },
+      remove: {
+        particles_nb: 2
+      }
+    }
+  },
+  retina_detect: true
+});
+
+
+
+particlesJS("particles-js1", {
+  particles: {
+    number: {
+      value: 80,
+      density: {
+        enable: true,
+        value_area: 800
+      }
+    },
+    color: {
+      value: ["#004b8d","#2EB67D", "#ECB22E", "#E01E5B", "#36C5F0"]
+    },
+    shape: {
+      type: ["circle"],
+      stroke: {
+        width: 0,
+        color: "#fff"
+      },
+      polygon: {
+        nb_sides: 5
+      },
+      image: {
+        src: "https://cdn.freebiesupply.com/logos/large/2x/slack-logo-icon.png",
+        width: 100,
+        height: 100
+      }
+    },
+    opacity: {
+      value: 1,
+      random: false,
+      anim: {
+        enable: false,
+        speed: 1,
+        opacity_min: 0.1,
+        sync: false
+      }
+    },
+    size: {
+      value: 8,
+      random: true,
+      anim: {
+        enable: false,
+        speed: 10,
+        size_min: 10,
+        sync: false
+      }
+    },
+    line_linked: {
+      enable: true,
+      distance: 150,
+      color: "#808080",
+      opacity: 0.4,
+      width: 1
+    },
+    move: {
+      enable: true,
+      speed: 5,
+      direction: "none",
+      random: false,
+      straight: false,
+      out_mode: "out",
+      bounce: false,
+      attract: {
+        enable: false,
+        rotateX: 600,
+        rotateY: 1200
+      }
+    }
+  },
+  interactivity: {
+    detect_on: "canvas",
+    events: {
+      onhover: {
+        enable: true,
+        mode: "grab"
+      },
+      onclick: {
+        enable: true,
+        mode: "push"
+      },
+      resize: true
+    },
+    modes: {
+      grab: {
+        distance: 140,
+        line_linked: {
+          opacity: 1
+        }
+      },
+      bubble: {
+        distance: 400,
+        size: 40,
+        duration: 2,
+        opacity: 8,
+        speed: 3
+      },
+      repulse: {
+        distance: 200,
+        duration: 0.4
+      },
+      push: {
+        particles_nb: 4
+      },
+      remove: {
+        particles_nb: 2
+      }
+    }
+  },
+  retina_detect: true
+});
+
+
+
+
+</script>
+<!-- =========================================particles-js=================================== -->
+
+
+
+
+{% endblock %}

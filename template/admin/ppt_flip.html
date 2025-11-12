@@ -1,0 +1,95 @@
+{% extends 'admin/mguif_admin_index.html' %}
+{% load static %}
+
+{% block admin_main_inner_page %}
+
+   <!-- dropzone css -->
+   <link rel="stylesheet" href="{% static 'admin_mguif/libs/dropzone/dropzone.css' %}" type="text/css" />
+
+   <!-- Filepond css -->
+   <link rel="stylesheet" href="{% static 'admin_mguif/libs/filepond/filepond.min.css' %}" type="text/css" />
+   <link rel="stylesheet" href="{% static 'admin_mguif/libs/filepond-plugin-image-preview/filepond-plugin-image-preview.min.css' %}">
+
+<div class="main-content">
+    <div id="removeNotificationModal" class="page-content">
+        <div class="container-fluid">
+            <div class="row">
+                <div class="col-12">
+                    <div class="page-title-box d-sm-flex align-items-center justify-content-between">
+                        <h4 class="mb-sm-0">PPT->FLIP</h4>
+
+                        <div class="page-title-right">
+                            <ol class="breadcrumb m-0">
+                                <li class="breadcrumb-item"><a href="#">Home</a></li>
+                                <li class="breadcrumb-item active">FLIP IMAGES</li>
+                            </ol>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+
+
+            <div class="row">
+                <div class="col-lg-12">
+                    <div class="card">
+                        <div class="card-header">
+                            <h5 class="card-title mb-0">FLIP IMAGES</h5>
+                        </div>
+                        <!-- ===========================Message Box In HTML============================= -->
+                        <div class="row">
+                            <div class="col-lg-12 d-flex justify-content-end">
+                                {% if messages %}
+                                    {% for message in messages %}
+                                    <div class="alert alert-{% if message.tags == 'error' %}danger{% else %}{{ message.tags }}{% endif %} alert-dismissible fade show collapse" role="alert">
+                                        {{ message|safe }}
+                                        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                                    </div>
+                                    {% endfor %}
+                                {% endif %}
+                            </div>
+                        </div>
+                        <!-- ========================Message Box End===================================== -->
+                        <div class="card-body">
+                            <form action="{% url 'pptflip' %}" method="post" enctype="multipart/form-data">
+                                {% csrf_token %}
+                                <!-- <input type="file" name="ppt_files[]" multiple> -->
+                                <div class="mb-3">
+                                    <label for="formFile" class="form-label">Upload Images in .jpg,.png format</label>
+                                    <input class="form-control" type="file" name="ppt_files[]" multiple>
+                                </div>
+                                <div class="d-flex flex-wrap gap-2 mt-2 justify-content-end">
+                                    <button type="submit" class="btn btn-primary waves-effect waves-light ms-auto">Flip Images</button>
+                                </div>
+                                
+                            </form>
+
+                        </div>
+                        <!-- end card body -->
+                    </div>
+                    <!-- end card -->
+                </div> <!-- end col -->
+            </div>
+            <!-- end row -->
+        </div>
+    </div>
+</div>
+
+
+
+<!-- ============================SHOWING THE MESSAGE BOX==================================== -->
+<!-- JAVASCRIPT -->
+<script src="{% static 'admin_mguif/js/jquery_3.6.3.min.js' %}"></script>
+<script>
+    window.setTimeout(function() {
+        $(".alert").fadeTo(500, 0).slideUp(500, function(){
+            $(this).remove(); 
+        });
+    }, 4000);
+</script>
+<!-- <script src="{% static 'admin_mguif/js/jquery_3.6.3.min.js' %}"></script> -->
+<!-- <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script> -->
+<!-- ============================SHOWING THE MESSAGE BOX END==================================== -->
+
+
+{% endblock %}

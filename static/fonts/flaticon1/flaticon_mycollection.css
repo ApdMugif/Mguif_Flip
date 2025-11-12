@@ -1,0 +1,69 @@
+@font-face {
+    font-family: "flaticon_mycollection";
+    src: url("../flaticon1/flaticon_mycollection.ttf") format("truetype"),
+url("../flaticon1/flaticon_mycollection.woff") format("woff"),
+url("../flaticon1/flaticon_mycollection.woff") format("woff2"),
+url("../flaticon1/flaticon_mycollection.eot") format("embedded-opentype"),
+url("../flaticon1/flaticon_mycollection.svg") format("svg");
+}
+
+i[class^="flaticon-"]:before, i[class*=" flaticon-"]:before {
+    font-family: flaticon_mycollection !important;
+    font-style: normal;
+    font-weight: normal !important;
+    font-variant: normal;
+    text-transform: none;
+    line-height: 1;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+
+.flaticon-high-performance:before {
+    content: "\f101";
+}
+.flaticon-high-performance-1:before {
+    content: "\f102";
+}
+.flaticon-high-performance-2:before {
+    content: "\f103";
+}
+.flaticon-high-performance-3:before {
+    content: "\f104";
+}
+.flaticon-high-performance-4:before {
+    content: "\f105";
+}
+.flaticon-cloud:before {
+    content: "\f106";
+}
+.flaticon-server:before {
+    content: "\f107";
+}
+.flaticon-servers:before {
+    content: "\f108";
+}
+.flaticon-computer:before {
+    content: "\f109";
+}
+.flaticon-computer-1:before {
+    content: "\f10a";
+}
+.flaticon-web-hosting:before {
+    content: "\f10b";
+}
+.flaticon-client-server:before {
+    content: "\f10c";
+}
+.flaticon-network:before {
+    content: "\f10d";
+}
+.flaticon-server-1:before {
+    content: "\f10e";
+}
+.flaticon-server-2:before {
+    content: "\f10f";
+}
+.flaticon-capsule:before {
+    content: "\f110a";
+}

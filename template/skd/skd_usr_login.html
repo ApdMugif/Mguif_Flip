@@ -1,0 +1,97 @@
+{% extends 'index.html' %}
+{% load static %}
+{% block skd_usr_login %}
+
+<!--site-main start-->
+<div class="site-main">
+    <section class="ttm-row cta-info-section ttm-bgcolor-grey bg-layer bg-layer-equal-height clearfix">
+        <div class="container">
+            <!-- row -->
+            <div class="row">
+                <div class="col-lg-6">
+                    <div class="ttm-col-bgcolor-yes ttm-bg ttm-bgcolor-grey z-index-1">
+                        <div class="ttm-col-wrapper-bg-layer ttm-bg-layer"></div>
+                        <div class="layer-content">
+                            <!-- testimonial-box -->
+                            <div class="pt-45 pl-50 pb-50 pr-50 res-991-pl-15 res-991-pr-15 res-991-pt-30">
+                            <!-- section-title -->
+                            <div class="section-title">
+                                <div class="title-header">
+                                    <h5>Login</h5>
+                                    <h2 class="title">Login Your Account</h2>
+                                </div>
+                            </div><!-- section-title end -->
+                            <form id="ttm-contactform-2" class="ttm-contactform-2 wrap-form clearfix" method="post" action="{% url 'acntlgn' %}">
+                                {% csrf_token %}
+                                <div class="row">
+                                    <div class="col-lg-12">
+                                        <label>
+                                            <span class="text-input"><input name="email" type="text" value="" placeholder="Your Registred Email" required="required"></span>
+                                        </label>
+                                    </div>
+                                    <div class="col-lg-12">
+                                        <label>
+                                            <span class="text-input"><input name="password" id="myInput" type="password" value="" placeholder="Password" required="required"><a onclick="myFunction()" class="float-right">Show</a></span>                                                                  
+                                        </label>
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="col-lg-12">
+                                        <p >Create your new account? <a href="{% url 'signup' %}">Signup</a></p>
+                                        <p><a href="{% url 'pswdreset' %}">Forgot Password?</a></p>
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="col-lg-12">
+                                    {% if messages %}
+                                        {% for message in messages %}
+                                        <div class="alert alert-{% if message.tags == 'error' %}danger{% else %}{{ message.tags }}{% endif %} alert-dismissible fade show collapse" id="myAlert" role="alert">
+                                            {{ message }}
+                                            <button type="button" class="close" data-dismiss="alert" aria-label="Close">
+                                              <span aria-hidden="true">&times;</span>
+                                            </button>
+                                        </div>
+                                        {% endfor %}
+                                    {% endif %}
+                                    </div>
+                                </div>
+
+                                <div class="row">
+                                    <div class="col-lg-12">
+                                        <button class="submit ttm-btn ttm-btn-size-md ttm-btn-shape-rounded ttm-btn-style-fill ttm-btn-color-dark" type="submit">Login</button>
+                                    </div>
+                                </div>
+                            </form>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                        <!-- ttm_single_image-wrapper -->
+                        <div class="ttm_single_image-wrapper">
+                            <img class="img-fluid" src="{% static 'images\skdimages\LoginSignUp.jpg' %}" alt="">
+                        </div>
+                </div>
+            </div>
+        </div>
+    </section>
+</div>
+<!--site-main end-->
+<script>
+    function myFunction() {
+      var x = document.getElementById("myInput");
+      if (x.type === "password") {
+        x.type = "text";
+      } else {
+        x.type = "password";
+      }
+    }
+</script>
+<script>
+    window.setTimeout(function() {
+        $(".alert").fadeTo(500, 0).slideUp(500, function(){
+            $(this).remove(); 
+        });
+    }, 3000);
+</script>
+{% endblock %}

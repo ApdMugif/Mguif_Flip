@@ -1,0 +1,96 @@
+{% extends 'index.html' %}
+{% load static %}
+
+{% block inner_page %}
+
+<!-- page-title -->
+<div class="ttm-page-title-row">
+    <div class="ttm-page-title-row-inner">
+        <div class="container">
+            <div class="row d-flex flex-row align-items-center justify-content-between">
+                <div class="page-title-heading">
+                    <h2 class="title">News & Events</h2>
+                </div>
+                <div class="breadcrumb-wrapper">
+                    <span>
+                        <a title="Homepage" href="{% url 'home' %}">Home</a>
+                    </span>
+                    <span>
+                        <a title="News & Events" href="{% url 'news_events' %}"> News & Events -</a>
+                    </span>
+                    <span>Panlys Nanotech</span>
+                </div>
+            </div>
+        </div>
+    </div>                    
+</div><!-- page-title end-->
+
+    <!--site-main start-->
+    <div class="site-main">
+
+
+        <div class="ttm-row sidebar ttm-sidebar-right clearfix">
+            <div class="container">
+                <!-- row -->
+                <div class="row">
+                    <div class="col-lg-12 content-area">
+                        <!-- post -->
+                        <article class="post ttm-blog-single clearfix">
+                             <!-- post-featured-wrapper -->
+                            <div class="ttm-post-featured-wrapper ttm-featured-wrapper">
+                                <div class="ttm-post-featured text-center">
+                                    <img class="img-fluid" src="..//../static/images/news_events/PanlysNanotech.jpg" alt="">
+                                </div>
+                            </div><!-- post-featured-wrapper end -->
+                            <!-- ttm-blog-classic-content -->
+                            <div class="ttm-blog-single-content">
+                                <div class="ttm-post-entry-header">
+                                    <div class="post-meta">
+                                        <span class="ttm-meta-line byline"><i class="fa fa-user"></i>By MGUIF</span>
+                                        <span class="ttm-meta-line entry-date"><i class="fa fa-calendar"></i><time class="entry-date published" >Sept 16, 2023</time></span>
+                                    </div>
+                                </div>
+                                <div class="entry-content">
+                                    <div class="ttm-box-desc-text text-justify">
+                                        <p>Mahatma Gandhi University Innovation Foundation (MGUIF) has taken a significant stride towards promoting deep-tech industries by incubating Panlys Nanotech India Pvt Ltd, a startup specialising in advanced nanotechnology focused on preventing hospital infections.</p>
+                                        <p>On the university campus, further research by Panlys Nanotech India Pvt Ltd will be conducted with the support of the distinguished scientist and former vice-chancellor of MG University, Prof. Dr.Sabu Thomas, along with Dr. Radhakrishnan R, the head of Laboratory Medicine and Molecular Diagnostics at Rajiv Gandhi Centre for Biotechnology.</p>
+                                        <p>The inauguration of the startup was carried out by the Hon’ble Vice-Chancellor Dr. C.T. Arvindakumar, with the presence of Prof. Dr.Sabu Thomas, Prof. P.I. John, Dr. Robinet Jacob, Directors of MGUIF, Chief Operating Officer Bency Thomas, Founder of Panlys Nanotech India Dr. Cyriac Joseph and the Chief Operating Officer of the company, Suraj Sanjeev.</p>
+                                        <p>Recent studies have shown that individuals visiting hospitals are susceptible to developing secondary infections, particularly those with weakened immune systems. Panlys Nanotech has developed the technology capable of filtering biomatter such as viruses and bacteria, thereby preventing their transmission through the air and other mediums.</p>
+                                        <p>MG University, known as a premier research institute in India, is set to provide support to the startup in its research endeavours to develop sophisticated equipment for commercial use. “Our ultimate goal is to provide hospitals that are free from germs and odours,” said Dr. Cyriac Joseph.</p>
+                                        <blockquote>“Our ultimate goal is to provide hospitals that are free from germs and odours,” said Dr. Cyriac Joseph</blockquote>
+                                    </div>
+                                </div>
+                            </div><!-- ttm-blog-classic-content end -->
+                        </article><!-- post end -->
+                    </div>
+                    <!-- <div class="col-lg-4 widget-area sidebar-right">
+                        <aside class="widget widget-recent-post with-title">
+                            <h3 class="widget-title">Recent Posts</h3>
+                            <ul class="widget-post ttm-recent-post-list">
+                                <li>
+                                    <a href="blog-single.html"><img class="img-fluid" src="https://via.placeholder.com/100x95.jpg" alt="post-img"></a>
+                                    <span class="post-date">April 1, 2019</span>
+                                    <a href="blog-single.html">How much aspirin to take for stroke</a>
+                                </li>
+                                <li>
+                                    <a href="blog-single.html"><img class="img-fluid" src="https://via.placeholder.com/100x95.jpg" alt="post-img"></a>
+                                    <span class="post-date">April 1, 2019</span>
+                                    <a href="blog-single.html">Implant Surgical equipment technology</a>
+                                </li>
+                                <li>
+                                    <a href="blog-single.html"><img class="img-fluid" src="https://via.placeholder.com/100x95.jpg" alt="post-img"></a>
+                                    <span class="post-date">April 05, 2019</span>
+                                    <a href="blog-single.html">The Benefits of Middle-Age Fitness</a>
+                                </li>
+                            </ul>
+                        </aside>
+                    </div> -->
+                </div><!-- row end -->
+            </div>
+        </div>
+
+
+    </div><!--site-main end-->
+
+
+{% endblock %}

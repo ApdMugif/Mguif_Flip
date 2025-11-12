@@ -1,0 +1,67 @@
+{% extends 'index.html' %}
+{% load static %}
+
+{% block inner_page %}
+<!-- page-title -->
+<div class="ttm-page-title-row">
+    <div class="ttm-page-title-row-inner">
+        <div class="container">
+            <div class="row d-flex flex-row align-items-center justify-content-between">
+                <div class="page-title-heading">
+                    <h2 class="title">News & Events</h2>
+                </div>
+                <div class="breadcrumb-wrapper">
+                    <span>
+                        <a title="Homepage" href="{% url 'home' %}">Home</a>
+                    </span>
+                    <span>
+                        <a title="News & Events" href="{% url 'news_events' %}"> News & Events -</a>
+                    </span>
+                    <span>Panlys Nanotech</span>
+                </div>
+            </div>
+        </div>
+    </div>                    
+</div><!-- page-title end-->
+
+<!--site-main start-->
+<div class="site-main">
+    <div class="ttm-row sidebar ttm-sidebar-right clearfix">
+        <div class="container">
+            <!-- row -->
+            <div class="row">
+                <div class="col-lg-12 content-area">
+                    <!-- post -->
+                    <article class="post ttm-blog-single clearfix">
+                        <!-- post-featured-wrapper -->
+                        <div class="ttm-post-featured-wrapper ttm-featured-wrapper">
+                            <div class="ttm-post-featured text-center">
+                                <img class="img-fluid" src="..//../static/images/news_events/mgu_naac.jpg" alt="">
+                            </div>
+                        </div><!-- post-featured-wrapper end -->
+                        <!-- ttm-blog-classic-content -->
+                        <div class="ttm-blog-single-content">
+                            <div class="ttm-post-entry-header">
+                                <div class="post-meta">
+                                    <span class="ttm-meta-line byline"><i class="fa fa-user"></i>By MGUIF</span>
+                                    <span class="ttm-meta-line entry-date"><i class="fa fa-calendar"></i><time class="entry-date published" >Feb 29, 2024</time></span>
+                                </div>
+                            </div>
+                            <div class="entry-content">
+                                <div class="ttm-box-desc-text text-justify">
+                                    
+                                    <p>We are delighted to announce that, Mahatma Gandhi University, Kottayam has been reaccredited as NAAC A++ highest ranking with a score point of 3.61, 4th cycle. This recognition is a testament to our unwavering dedication to providing quality education, research, and holistic development.</p>
+                                    <p>Achieving the highest grade from NAAC is a reflection of the collective efforts of our devoted faculty, staff, students, and stakeholders. It also strengthens our unending quest for excellence in academics across all areas and reinforces our position within higher education.</p>
+                                </div>
+                            </div>
+                        </div><!-- ttm-blog-classic-content end -->
+                    </article>
+                    <!-- post end -->
+                </div>
+            </div><!-- row end -->
+        </div>
+    </div>
+</div><!--site-main end-->
+
+
+{% endblock %}

@@ -1,0 +1,248 @@
+{% extends 'index.html' %}
+{% load static %}
+{% block skilldevelopment %}
+<link href="https://uat.billdesk.com/jssdk/v1/dist/billdesksdk/billdesksdk.css" rel="stylesheet">
+<!--site-main start-->
+<div class="site-main">
+    <div class="ttm-row sidebar ttm-sidebar-right clearfix">
+        <div class="container">
+            <!-- row -->
+            <div class="row">
+                <!-- =====================FORM Starts======================================= -->
+                <div class="col-lg-8">
+                    <div class="ttm-col-bgcolor-yes ttm-bg ttm-bgcolor-grey z-index-1">
+                        <div class="ttm-col-wrapper-bg-layer ttm-bg-layer"></div>
+                        <div class="layer-content">
+                            <!-- testimonial-box -->
+                            <div class="pt-45 pl-50 pb-50 pr-50 res-991-pl-15 res-991-pr-15 res-991-pt-30">
+                            <!-- section-title -->
+                            <div class="section-title">
+                                <div class="title-header">
+                                    <h5>Course Registration</h5>
+                                    <h2 class="title">Create Your Account</h2>
+                                </div>
+                            </div><!-- section-title end -->
+                            <form id="ttm-contactform-2" class="ttm-contactform-2 wrap-form clearfix" method="post" action="{% url 'profreg' %}">
+                                {% csrf_token %}
+                                <div class="row">
+                                    <div class="col-lg-3">
+                                            <select class="text-input" name="salutation" aria-label="Default select example">
+                                                <option selected="" value="Select">Salutation*</option>
+                                                <option value="Mr">Mr.</option>
+                                                <option value="Ms">Ms. </option>
+                                                <option value="Prof">Prof. </option>
+                                                <option value="Dr">Dr. </option>
+                                            </select>
+                                    </div>
+                                    <div class="col-lg-9">
+                                        <label>
+                                            <span class="text-input"><input name="fname" type="text" value="" placeholder="First Name*" required="required"></span>
+                                        </label>
+                                    </div>
+                                    <div class="col-lg-6">
+                                        <label>
+                                            <span class="text-input"><input name="sname" type="text" value="" placeholder="Second Name (Optional)" required="required"></span>
+                                        </label>
+                                    </div>
+                                    <div class="col-lg-6">
+                                        <label>
+                                            <span class="text-input"><input name="lname" type="text" value="" placeholder="Last Name*" required="required"></span>
+                                        </label>
+                                    </div>
+                                    <div class="col-lg-6">
+                                        <span class="text-input">
+                                            <select class="text-input" name="gndr" aria-label="Default select example">
+                                                <option selected="">Gender*</option>
+                                                <option value="1">Male</option>
+                                                <option value="2">Female </option>
+                                                <option value="3">Transgender </option>
+                                            </select>
+                                        </span>
+                                    </div>
+                                    <div class="col-lg-6">
+                                        <span class="text-input">
+                                            <select class="text-input" name="desig" aria-label="Default select example">
+                                                <option selected="">Designation*</option>
+                                                <option value="1">Student</option>
+                                                <option value="2">Faculty </option>
+                                                <option value="3">Professional </option>
+                                            </select>
+                                        </span>
+                                    </div>
+                                    <div class="col-lg-6">
+                                        <span class="text-input">
+                                            <select class="text-input" name="firm" aria-label="Default select example">
+                                                <option selected="">Firm*</option>
+                                                <option value="1">Institution</option>
+                                                <option value="2">Organization </option>
+                                            </select>
+                                        </span>
+                                    </div>
+
+                                    <div class="col-lg-6">
+                                        <span class="text-input">
+                                            <select class="text-input" name="corse" id="inputState">
+                                                <option value="SelectCourse">Select Course*</option>
+                                                {% for val in courses %}
+                                                <option>{{val.skd_course_name}}</option>
+                                                {% endfor %}
+                                                
+                                            </select>
+                                        </span>
+                                    </div>
+
+                                    <div class="col-lg-12" >
+                                        <span class="text-input">
+                                            <select class="text-input" name="fee" id="inputDistrict">
+                                                <option value="fees">Fee in Rupee</option>
+                                                {% for val in courses %}
+                                                <option>{{val.skd_course_fee}}</option>
+                                                {% endfor %}
+                                            </select>
+                                        </span>
+                                    </div>
+                                    <div class="col-lg-12">
+                                        <span class="text-input">
+                                            <textarea class="text-input" name="address" id="#" rows="3" placeholder="Address*"></textarea>
+                                        </span>
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="col-lg-12">
+                                    {% if messages %}
+                                        {% for message in messages %}
+                                        <div class="alert alert-{% if message.tags == 'error' %}danger{% else %}{{ message.tags }}{% endif %} alert-dismissible fade show" role="alert">
+                                            {{ message }}
+                                            <button type="button" class="close" data-dismiss="alert" aria-label="Close">
+                                              <span aria-hidden="true">&times;</span>
+                                            </button>
+                                        </div>
+                                        {% endfor %}
+                                    {% endif %}
+                                    </div>
+                                    <!-- =====================================Message Box===================================== -->
+                                    <!-- <div class="col-lg-12">
+                                        {% if messages %}
+                                            {% for message in messages %}
+                                            <div class="alert alert-{% if message.tags == 'error' %}danger{% else %}{{ message.tags }}{% endif %} alert-dismissible fade show" role="alert">
+                                                {{ message }}
+                                                <button type="button" class="close" data-dismiss="alert" aria-label="Close">
+                                                  <span aria-hidden="true">&times;</span>
+                                                </button>
+                                            </div>
+                                            {% endfor %}
+                                        {% endif %}
+                                        </div> -->
+                                    <!-- =====================================Message Box End===================================== -->
+                                </div>
+                                <div class="row">
+                                    <div class="col-lg-12">
+                                        <button class="submit ttm-btn ttm-btn-size-md ttm-btn-shape-rounded ttm-btn-style-fill ttm-btn-color-dark" type="submit">Create and Pay</button>
+                                    </div>
+                                </div>
+                            </form>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- =====================FORM Starts Ends======================================= -->
+
+                <!-- SIDE MENU -->
+                <div class="col-lg-4 widget-area sidebar-right">
+                    <aside class="widget tagcloud-widget with-title">
+                        <h3 class="widget-title">Polpular Tag</h3>
+                        <div class="tagcloud">
+                            <a href="#" class="tag-cloud-link">Hi, : {{username}}</a>
+                            <a href="#" class="tag-cloud-link">Logout</a>
+                            <a href="#" class="tag-cloud-link" data-toggle="modal" data-target="#exampleModal" data-whatever="@mdo">Register for Course</a>
+                        </div>
+                    </aside>
+                    <aside class="widget widget-nav-menu">
+                        <ul class="widget-menu">
+                            <li class="active"><a href="#">Our Course Providers</a></li>
+                            <li><a href="#">iNeuron</a></li>
+                            <!-- <li><a href="chemical-research.html">Chemical Research</a></li>
+                            <li><a href="chemistry-hematology.html">Chemistry & Hematology</a></li>
+                            <li><a href="environmental-testing.html">Environmental Testing</a></li>
+                            <li><a href="lab-test.html">Lab Test Directory</a></li> -->
+                        </ul>
+                    </aside>
+                    <aside class="widget widget-contact p-0">
+                        <div class="ttm-col-bgcolor-yes ttm-bgcolor-darkgrey ttm-bg pt-20 pl-20 pr-20 pb-20">
+                            <div class="ttm-col-wrapper-bg-layer ttm-bg-layer">
+                                <div class="ttm-col-wrapper-bg-layer-inner"></div>
+                            </div>
+                            <div class="layer-content">
+                                <div class="ttm-bg ttm-col-bgcolor-yes ttm-bgcolor-grey pt-1 pb-1 pl-1 pr-1">
+                                    <div class="ttm-col-wrapper-bg-layer ttm-bg-layer"></div>
+
+                                    <div class="ttm-col-bgcolor-yes ttm-bgcolor-darkgrey ttm-bg pt-50 pl-30 pr-30 pb-40">
+                                        <div class="ttm-col-wrapper-bg-layer ttm-bg-layer">
+                                            <div class="ttm-col-wrapper-bg-layer-inner"></div>
+                                        </div>
+                                        <div class="layer-content">
+                                            <div class="ttm-icon ttm-icon_element-onlytxt ttm-icon_element-color-white ttm-icon_element-size-lg mb-15">
+                                                <i class="flaticon-pigment"></i>
+                                            </div>
+                                            <h4>How Can We Help?</h4>
+                                            <p>If you need any helps, please feel free to contact us.</p>
+                                            <ul class="ttm-textcolor-white">
+                                                <li><i class="flaticon-call mr-2"></i>+91481-2992684</li>
+                                                <li><i class="flaticon-email mr-2"></i><a href="mailto:info@laboratory.com">mguif@mgu.ac.in</a></li>
+                                            </ul>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </aside>
+                </div>
+                <!-- SIDE MENU END -->
+            </div>
+        </div><!-- row end -->
+    </div>
+  
+</div><!--site-main end-->
+<script nomodule="" src="https://uat.billdesk.com/jssdk/v1/dist/billdesksdk.js"></script>
+<script type="module" src="https://uat.billdesk.com/jssdk/v1/dist/billdesksdk/billdesksdk.esm.js"></script>
+
+<!-- Auto change in dropdown field -->
+<script src="https://code.jquery.com/jquery-3.3.1.slim.min.js" integrity="sha384-q8i/X+965DzO0rT7abK41JStQIAqVgRVzpbzo5smXKp4YfRvH+8abtTE1Pi6jizo" crossorigin="anonymous"></script>
+<script>
+var SelectCourse = ["Fee in Rupee"];
+var Full_Stack_Data_Science = ["500"];
+var Full_Stack_Web_Development_Bootcamp = ["400"];
+var iNeuron_Basic_Course = ["300"];
+
+$("#inputState").change(function(){
+  var StateSelected = $(this).val();
+  var optionsList;
+  var htmlString = "";
+
+  switch (StateSelected) {
+    case "SelectCourse":
+        optionsList = SelectCourse;
+        break;
+
+    case "Full_Stack_Data_Science":
+        optionsList = Full_Stack_Data_Science;
+        break;
+    case "Full_Stack_Web_Development_Bootcamp":
+        optionsList = Full_Stack_Web_Development_Bootcamp;
+        break;        
+    case "iNeuron_Basic_Course":
+        optionsList = iNeuron_Basic_Course;
+        break;        
+}
+
+
+  for(var i = 0; i < optionsList.length; i++){
+    htmlString = htmlString+"<option value='"+ optionsList[i] +"'>"+ optionsList[i] +"</option>";
+  }
+  $("#inputDistrict").html(htmlString);
+
+});
+</script>
+<!-- Auto change in dropdown field ENDS-->
+<!-- site-header-menu end-->
+{% endblock %}

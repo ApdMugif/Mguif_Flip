@@ -1,0 +1,91 @@
+$flaticon_mycollection-font: "flaticon_mycollection";
+
+@font-face {
+    font-family: $flaticon_mycollection-font;
+    src: url("./flaticon_mycollection.ttf?b9c9a3d9768bab85f583ce50f6d24563") format("truetype"),
+url("./flaticon_mycollection.woff?b9c9a3d9768bab85f583ce50f6d24563") format("woff"),
+url("./flaticon_mycollection.woff2?b9c9a3d9768bab85f583ce50f6d24563") format("woff2"),
+url("./flaticon_mycollection.eot?b9c9a3d9768bab85f583ce50f6d24563#iefix") format("embedded-opentype"),
+url("./flaticon_mycollection.svg?b9c9a3d9768bab85f583ce50f6d24563#flaticon_mycollection") format("svg");
+}
+
+i[class^="flaticon-"]:before, i[class*=" flaticon-"]:before {
+    font-family: flaticon_mycollection !important;
+    font-style: normal;
+    font-weight: normal !important;
+    font-variant: normal;
+    text-transform: none;
+    line-height: 1;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+$flaticon_mycollection-map: (
+    "high-performance": "\f101",
+    "high-performance-1": "\f102",
+    "high-performance-2": "\f103",
+    "high-performance-3": "\f104",
+    "high-performance-4": "\f105",
+    "cloud": "\f106",
+    "server": "\f107",
+    "servers": "\f108",
+    "computer": "\f109",
+    "computer-1": "\f10a",
+    "web-hosting": "\f10b",
+    "client-server": "\f10c",
+    "network": "\f10d",
+    "server-1": "\f10e",
+    "server-2": "\f10f",
+    "capsule": "\f110a",
+  
+
+);
+.flaticon-capsule:before {
+    content: map-get($flaticon_mycollection-map, "capsule");
+}
+
+.flaticon-high-performance:before {
+    content: map-get($flaticon_mycollection-map, "high-performance");
+}
+.flaticon-high-performance-1:before {
+    content: map-get($flaticon_mycollection-map, "high-performance-1");
+}
+.flaticon-high-performance-2:before {
+    content: map-get($flaticon_mycollection-map, "high-performance-2");
+}
+.flaticon-high-performance-3:before {
+    content: map-get($flaticon_mycollection-map, "high-performance-3");
+}
+.flaticon-high-performance-4:before {
+    content: map-get($flaticon_mycollection-map, "high-performance-4");
+}
+.flaticon-cloud:before {
+    content: map-get($flaticon_mycollection-map, "cloud");
+}
+.flaticon-server:before {
+    content: map-get($flaticon_mycollection-map, "server");
+}
+.flaticon-servers:before {
+    content: map-get($flaticon_mycollection-map, "servers");
+}
+.flaticon-computer:before {
+    content: map-get($flaticon_mycollection-map, "computer");
+}
+.flaticon-computer-1:before {
+    content: map-get($flaticon_mycollection-map, "computer-1");
+}
+.flaticon-web-hosting:before {
+    content: map-get($flaticon_mycollection-map, "web-hosting");
+}
+.flaticon-client-server:before {
+    content: map-get($flaticon_mycollection-map, "client-server");
+}
+.flaticon-network:before {
+    content: map-get($flaticon_mycollection-map, "network");
+}
+.flaticon-server-1:before {
+    content: map-get($flaticon_mycollection-map, "server-1");
+}
+.flaticon-server-2:before {
+    content: map-get($flaticon_mycollection-map, "server-2");
+}

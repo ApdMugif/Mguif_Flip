@@ -1,0 +1,136 @@
+{% extends 'index.html' %}
+{% load static %}
+
+{% block inner_page %}
+<!-- page-title -->
+<div class="ttm-page-title-row">
+    <div class="ttm-page-title-row-inner">
+        <div class="container">
+            <div class="row d-flex flex-row align-items-center justify-content-between">
+                <div class="page-title-heading">
+                    <h2 class="title">News & Events</h2>
+                </div>
+                <div class="breadcrumb-wrapper">
+                    <span>
+                        <a title="Homepage" href="{% url 'home' %}">Home</a>
+                    </span>
+                    <span>
+                        <a title="News & Events" href="{% url 'news_events' %}"> News & Events -</a>
+                    </span>
+                    <span>Panlys Nanotech</span>
+                </div>
+            </div>
+        </div>
+    </div>                    
+</div><!-- page-title end-->
+
+<!--site-main start-->
+<div class="site-main">
+
+
+    <div class="ttm-row sidebar ttm-sidebar-right clearfix">
+        <div class="container">
+            <!-- row -->
+            <div class="row">
+                <div class="col-lg-12 content-area">
+                    <!-- post -->
+                    <article class="post ttm-blog-single clearfix">
+                        <!-- ttm-blog-classic-content -->
+                        <div class="ttm-blog-single-content">
+                            <div class="ttm-post-entry-header">
+                                <div class="post-meta">
+                                    <span class="ttm-meta-line byline"><i class="fa fa-user"></i>By MGUIF</span>
+                                    <span class="ttm-meta-line entry-date"><i class="fa fa-calendar"></i><time class="entry-date published" >Oct 05, 2023</time></span>
+                                </div>
+                            </div>
+                            <div class="entry-content">
+                                <div class="ttm-box-desc-text text-justify">
+                                    <p>"We are delighted to offer our heartfelt congratulations to Panlys Nanotech, a company incubated at the MG University Innovation Foundation, for their remarkable achievement in securing the prestigious Nidhi Prayas Grant. Panlys Nanotech stands as a pioneering force in the development of cutting-edge technologies aimed at combating and preventing hospital-acquired infections (HAI).</p>
+                                    <p>The prevalence of hospital-acquired infections is a significant and pressing healthcare crisis that continues to plague our society. Panlys Nanotech's dedication to addressing this issue is both commendable and crucial. Patients who fall victim to HAI not only endure heightened health risks but also face financial burdens, spending three times more money and 2.5 times more time within healthcare facilities.</p>
+                                    <p>This recognition of Panlys Nanotech's groundbreaking work underscores the importance of innovation and research in the field of healthcare. Their dedication to improving patient safety and reducing the incidence of HAI is a testament to their commitment to the betterment of healthcare practices.</p>
+                                    <p>We look forward to witnessing the continued success and impact of Panlys Nanotech as they strive to make healthcare environments safer for all. This achievement is a testament to their dedication and ingenuity, and we anticipate their future contributions to be even more transformative and beneficial to society."</p>
+                                    
+                                    <!-- <blockquote>“Our ultimate goal is to provide hospitals that are free from germs and odours,” said Dr. Cyriac Joseph</blockquote> -->
+                                </div>
+                            </div>
+                        </div><!-- ttm-blog-classic-content end -->
+                    </article>
+                    <!-- post end -->
+
+                    <div id="comments" class="mt-40">
+                        <h4 class="comments-title">BEHIND THE SUCCESS”</h4>
+                        <ol class="comment-list row">
+                            <li class="col-lg-6">
+                                <div class="comment-body">
+                                    <div class="comment-author vcard" style="height: 110px; width: 90px;">
+                                        <img src="..//../static/images/news_events/SyraicJosephPalackal.jpg" alt="comment-img">
+                                    </div>
+                                    <div class="comment-box">
+                                        <div class="comment-meta commentmetadata">
+                                            <div class="ttm-comment-owner"><h5>Dr.Syraic Joseph Palackal</h5></div>
+                                            <span>Founder & Chief Technology Officer</span>
+                                        </div>
+                                        <div class="reply">
+                                            <a class="ttm-btn ttm-btn-size-xs ttm-btn-shape-rounded ttm-btn-style-fill ttm-icon-btn-right ttm-btn-color-dark" href="https://www.linkedin.com/in/dr-syriac-joseph-palackal-711ba57/" target="_blank">LinkedIn<i class="ti ti-angle-right"></i></a>
+                                        </div>
+                                        <div class="author-content-wrap">
+                                            <p>Website : <a href="https://www.panlys.com/" target="_blank">www.panlys.com</a></p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </li>
+                            <li class="comment col-lg-6">
+                                <div class="comment-body">
+                                    <div class="comment-author vcard" style="height: 110px; width: 90px;">
+                                        <img src="..//../static/images/news_events/SurajSanjeev.jpg" class="avatar" alt="comment-img">
+                                    </div>
+                                    <div class="comment-box">
+                                        <div class="comment-meta">
+                                            <div class="ttm-comment-owner"><h5>Mr.Suraj Sanjeev</h5></div>
+                                            <span>Co-Founder</span>
+                                        </div>
+                                        <div class="reply">
+                                            <a class="ttm-btn ttm-btn-size-xs ttm-btn-shape-rounded ttm-btn-style-fill ttm-icon-btn-right ttm-btn-color-dark" href="https://www.linkedin.com/in/surajsanjeev/" target="_blank">LinkedIn<i class="ti ti-angle-right"></i></a>
+                                        </div>
+                                        <div class="author-content-wrap">
+                                            <p>Website : <a href="https://www.panlys.com/" target="_blank">www.panlys.com</a></p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </li>
+                        </ol>
+                    </div>
+                </div>
+
+                
+                <!-- <div class="col-lg-4 widget-area sidebar-right">
+                    <aside class="widget widget-recent-post with-title">
+                        <h3 class="widget-title">Recent Posts</h3>
+                        <ul class="widget-post ttm-recent-post-list">
+                            <li>
+                                <a href="blog-single.html"><img class="img-fluid" src="https://via.placeholder.com/100x95.jpg" alt="post-img"></a>
+                                <span class="post-date">April 1, 2019</span>
+                                <a href="blog-single.html">How much aspirin to take for stroke</a>
+                            </li>
+                            <li>
+                                <a href="blog-single.html"><img class="img-fluid" src="https://via.placeholder.com/100x95.jpg" alt="post-img"></a>
+                                <span class="post-date">April 1, 2019</span>
+                                <a href="blog-single.html">Implant Surgical equipment technology</a>
+                            </li>
+                            <li>
+                                <a href="blog-single.html"><img class="img-fluid" src="https://via.placeholder.com/100x95.jpg" alt="post-img"></a>
+                                <span class="post-date">April 05, 2019</span>
+                                <a href="blog-single.html">The Benefits of Middle-Age Fitness</a>
+                            </li>
+                        </ul>
+                    </aside>
+                </div> -->
+            </div><!-- row end -->
+        </div>
+    </div>
+
+
+</div><!--site-main end-->
+
+
+{% endblock %}

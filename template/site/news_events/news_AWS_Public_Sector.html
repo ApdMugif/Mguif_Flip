@@ -1,0 +1,96 @@
+{% extends 'index.html' %}
+{% load static %}
+
+{% block inner_page %}
+
+<!-- page-title -->
+<div class="ttm-page-title-row">
+    <div class="ttm-page-title-row-inner">
+        <div class="container">
+            <div class="row d-flex flex-row align-items-center justify-content-between">
+                <div class="page-title-heading">
+                    <h2 class="title">News & Events</h2>
+                </div>
+                <div class="breadcrumb-wrapper">
+                    <span>
+                        <a title="Homepage" href="{% url 'home' %}">Home</a>
+                    </span>
+                    <span>
+                        <a title="News & Events" href="{% url 'news_events' %}"> News & Events -</a>
+                    </span>
+                    <span>Tech News</span>
+                </div>
+            </div>
+        </div>
+    </div>                    
+</div><!-- page-title end-->
+
+    <!--site-main start-->
+    <div class="site-main">
+
+
+        <div class="ttm-row sidebar ttm-sidebar-right clearfix">
+            <div class="container">
+                <!-- row -->
+                <div class="row">
+                    <div class="col-lg-12 content-area">
+                        <!-- post -->
+                        <article class="post ttm-blog-single clearfix">
+                             <!-- post-featured-wrapper -->
+                            <div class="ttm-post-featured-wrapper ttm-featured-wrapper">
+                                <div class="ttm-post-featured text-center">
+                                    <img class="img-fluid" src="..//../static/images/news_events/SanuXavier_AWS.jpg" alt="">
+                                </div>
+                            </div><!-- post-featured-wrapper end -->
+                            <!-- ttm-blog-classic-content -->
+                            <div class="ttm-blog-single-content">
+                                <div class="ttm-post-entry-header">
+                                    <div class="post-meta">
+                                        <span class="ttm-meta-line byline"><i class="fa fa-user"></i>By MGUIF</span>
+                                        <span class="ttm-meta-line entry-date"><i class="fa fa-calendar"></i><time class="entry-date published">Sept 27, 2023</time></span>
+                                    </div>
+                                </div>
+                                <div class="entry-content">
+                                    <div class="ttm-box-desc-text text-justify">
+                                        <h5 class="mt-5">AWS PUBLIC SECTOR SYMPOSIUM 2023</h5>
+                                        <blockquote>Beyond Traditional Boundaries : AWS HPC & Quantum Computing in Modern Research</blockquote>
+                                        <p>Sanu Xavier CTO, MGUIF has been invited as a Panelist at the AWS Public Sector Symposium, New Delhi (22-09-2023), where MGUIF has  delved into the fascinating realm of "Beyond Traditional Boundaries: AWS HPC & Quantum Computing in Modern Research." The event was a gathering of brilliant minds, all eager to explore the cutting-edge intersection of Hybrid high-performance computing (HPC) and quantum computing in research</p>
+                                        <p>We have discussed how AWS's powerful cloud infrastructure was enabling researchers to push the boundaries of what was previously thought possible. We have  explored real-world examples of how HPC clusters and quantum computers were accelerating breakthroughs in fields like materials science, Biotechnology, Nanotechnology, Drug discovery, climate modelling, and cryptography.</p>
+                                        <p>One of the most engaging aspects of the discussion was the Q&A session, where the audience's curiosity shone through. They had insightful questions about the challenges of integrating quantum computing into existing research workflows, the security implications of quantum computing, and the role of cloud providers like AWS in supporting this transformative technology.</p>
+                                        
+                                    </div>
+                                </div>
+                            </div><!-- ttm-blog-classic-content end -->
+                        </article><!-- post end -->
+                    </div>
+                    <!-- <div class="col-lg-4 widget-area sidebar-right">
+                        <aside class="widget widget-recent-post with-title">
+                            <h3 class="widget-title">Recent Posts</h3>
+                            <ul class="widget-post ttm-recent-post-list">
+                                <li>
+                                    <a href="blog-single.html"><img class="img-fluid" src="https://via.placeholder.com/100x95.jpg" alt="post-img"></a>
+                                    <span class="post-date">April 1, 2019</span>
+                                    <a href="blog-single.html">How much aspirin to take for stroke</a>
+                                </li>
+                                <li>
+                                    <a href="blog-single.html"><img class="img-fluid" src="https://via.placeholder.com/100x95.jpg" alt="post-img"></a>
+                                    <span class="post-date">April 1, 2019</span>
+                                    <a href="blog-single.html">Implant Surgical equipment technology</a>
+                                </li>
+                                <li>
+                                    <a href="blog-single.html"><img class="img-fluid" src="https://via.placeholder.com/100x95.jpg" alt="post-img"></a>
+                                    <span class="post-date">April 05, 2019</span>
+                                    <a href="blog-single.html">The Benefits of Middle-Age Fitness</a>
+                                </li>
+                            </ul>
+                        </aside>
+                    </div> -->
+                </div><!-- row end -->
+            </div>
+        </div>
+
+
+    </div><!--site-main end-->
+
+
+{% endblock %}

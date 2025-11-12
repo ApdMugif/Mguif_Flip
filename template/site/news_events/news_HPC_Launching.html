@@ -1,0 +1,157 @@
+{% extends 'index.html' %}
+{% load static %}
+
+{% block inner_page %}
+
+<!-- page-title -->
+<div class="ttm-page-title-row">
+    <div class="ttm-page-title-row-inner">
+        <div class="container">
+            <div class="row d-flex flex-row align-items-center justify-content-between">
+                <div class="page-title-heading">
+                    <h2 class="title">News & Events</h2>
+                </div>
+                <div class="breadcrumb-wrapper">
+                    <span>
+                        <a title="Homepage" href="{% url 'home' %}">Home</a>
+                    </span>
+                    <span>
+                        <a title="News & Events" href="{% url 'news_events' %}"> News & Events -</a>
+                    </span>
+                    <span>Tech News - HPC Launching</span>
+                </div>
+            </div>
+        </div>
+    </div>                    
+</div><!-- page-title end-->
+
+<div class="site-main">
+    <div class="ttm-row sidebar ttm-sidebar-right clearfix">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-12">
+
+
+                   
+
+
+
+
+                    <div>
+                        <article class="post ttm-blog-single clearfix">
+                        <!-- ttm-blog-classic-content -->
+                        <div class="ttm-blog-single-content">
+                            <div class="ttm-post-entry-header">
+                                <div class="post-meta">
+                                    <span class="ttm-meta-line byline"><i class="fa fa-user"></i>By MGUIF</span>
+                                    <span class="ttm-meta-line entry-date"><i class="fa fa-calendar"></i><time class="entry-date published">Jan 05, 2024</time></span>
+                                </div>
+                            </div>
+                            <div class="entry-content">
+                                <div class="ttm-box-desc-text text-justify">
+                                    <blockquote>MGU Innovation Foundation (MGUIF) has launched Hybrid High Performance Computing Facility (HPC), “PARAMASTRA” on 5th January 2024.</blockquote>
+                                    <p>“PARAMASTRA” is configured as Hybrid HPC, which can ensure the enhanced computational resources in an optimized manner by using the benefits of both cloud and on-premises infrastructure without any limitation. </p>
+                                    <p>“PARAMASTRA” is preinstalled with advanced scientific computational softwares (Gaussian, Quantum ATK and VASP), and other open source python libraries for various sectors like structural, Information Technology, Telecom, Composites and Blends, Solid State Devices etc. </p>
+                                    <p>The inaugural function was attended by Prof Dr  Rajan Gurukkal, Chairman, KSHEC, Prof (Dr) C T Aravindakumar(Hon. Vice Chancellor MG University), Padmashree Dr . P I John and Dr Robinet Jacob – Director MGUIF Mr.Sanu Xavier (CTO MGUIF) and 
+                                        Mr.Sachin Punyani (DeepTech Lead, AWS) was delivered keynote lectures on Acceleration of Advanced Research with GEN AI and Evolution of HPC respectively. Faculty members, Research Scholars, start-ups and various R&D & Business units can avail the services of “PARAMASTRA”</p>
+                                    <p>For more details please visit our website: - <a href="https://hpcparamastra.mguif.com" target="_blank">https://hpcparamastra.mguif.com</a></p>
+                                    <p>Contact: paramastra.hpc@mguif.com, (0481 – 2992684), 8078010009"</p>
+                                    
+                                    
+                                </div>
+                            </div>
+                        </div><!-- ttm-blog-classic-content end -->
+                    </article><!-- post end -->
+                    </div>
+
+
+                    <div class="ttm-featured-wrapper ttm-portfolio-featured-wrapper text-center">
+                        <div class="row slick_slider slick-dots-style1" data-slick='{"slidesToShow": 2, "slidesToScroll": 1, "arrows":false, "dots":true, "autoplay":false, "infinite":true, "responsive": [{"breakpoint":870,"settings":{"slidesToShow": 1}}]}'>
+                            
+                            <div class="ttm-box-col-wrapper col-lg-4">
+                                <div class="single-gallery-image-wrap">
+                                    <div class="ttm-box-view-overlay">
+                                        <a class="ttm_prettyphoto single-gallery-block" title="" data-rel="prettyPhoto" href="{% static '\images\news_events\hpc_selected_inner_images\image04_1200x800.jpg' %}">
+                                            <i class="fa fa-expand"></i>
+                                        </a>
+                                        <img src="{% static '\images\news_events\hpc_selected_inner_images\image04_1200x800.jpg' %}" class="img-fluid" alt="">
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="ttm-box-col-wrapper col-lg-4">
+                                <div class="single-gallery-image-wrap">
+                                    <div class="ttm-box-view-overlay">
+                                        <a class="ttm_prettyphoto single-gallery-block" title="" data-rel="prettyPhoto" href="{% static '\images\news_events\hpc_selected_inner_images\image03_1200x800.jpg' %}">
+                                            <i class="fa fa-expand"></i>
+                                        </a>
+                                        <img src="{% static '\images\news_events\hpc_selected_inner_images\image03_1200x800.jpg' %}" class="img-fluid" alt="">
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="ttm-box-col-wrapper col-lg-4">
+                                <div class="single-gallery-image-wrap">
+                                    <div class="ttm-box-view-overlay">
+                                        <a class="ttm_prettyphoto single-gallery-block" title="" data-rel="prettyPhoto" href="{% static '\images\news_events\hpc_selected_inner_images\image02_1200x800.jpg' %}">
+                                            <i class="fa fa-expand"></i>
+                                        </a>
+                                        <img src="{% static '\images\news_events\hpc_selected_inner_images\image02_1200x800.jpg' %}" class="img-fluid" alt="">
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="ttm-box-col-wrapper col-lg-4">
+                                <div class="single-gallery-image-wrap">
+                                    <div class="ttm-box-view-overlay">
+                                        <a class="ttm_prettyphoto single-gallery-block" title="" data-rel="prettyPhoto" href="{% static '\images\news_events\hpc_selected_inner_images\image05_1200x800.jpg' %}">
+                                            <i class="fa fa-expand"></i>
+                                        </a>
+                                        <img src="{% static '\images\news_events\hpc_selected_inner_images\image05_1200x800.jpg' %}" class="img-fluid" alt="">
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="ttm-box-col-wrapper col-lg-4">
+                                <div class="single-gallery-image-wrap">
+                                    <div class="ttm-box-view-overlay">
+                                        <a class="ttm_prettyphoto single-gallery-block" title="" data-rel="prettyPhoto" href="{% static '\images\news_events\hpc_selected_inner_images\image08_1200x800.jpg' %}">
+                                            <i class="fa fa-expand"></i>
+                                        </a>
+                                        <img src="{% static '\images\news_events\hpc_selected_inner_images\image08_1200x800.jpg' %}" class="img-fluid" alt="">
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="ttm-box-col-wrapper col-lg-4">
+                                <div class="single-gallery-image-wrap">
+                                    <div class="ttm-box-view-overlay">
+                                        <a class="ttm_prettyphoto single-gallery-block" title="" data-rel="prettyPhoto" href="{% static '\images\news_events\hpc_selected_inner_images\image06_1200x800.jpg' %}">
+                                            <i class="fa fa-expand"></i>
+                                        </a>
+                                        <img src="{% static '\images\news_events\hpc_selected_inner_images\image06_1200x800.jpg' %}" class="img-fluid" alt="">
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="ttm-box-col-wrapper col-lg-4">
+                                <div class="single-gallery-image-wrap">
+                                    <div class="ttm-box-view-overlay">
+                                        <a class="ttm_prettyphoto single-gallery-block" title="" data-rel="prettyPhoto" href="{% static '\images\news_events\hpc_selected_inner_images\image07_1200x800.jpg' %}">
+                                            <i class="fa fa-expand"></i>
+                                        </a>
+                                        <img src="{% static '\images\news_events\hpc_selected_inner_images\image07_1200x800.jpg' %}" class="img-fluid" alt="">
+                                    </div>
+                                </div>
+                            </div>
+                           
+                            
+                            
+                        </div>
+                    </div>
+
+
+
+
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+{% endblock %}

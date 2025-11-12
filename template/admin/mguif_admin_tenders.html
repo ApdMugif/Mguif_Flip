@@ -1,0 +1,599 @@
+{% extends 'admin/mguif_admin_index.html' %}
+{% load static %}
+
+{% block admin_main_inner_page %}
+
+<!--datatable css-->
+<link rel="stylesheet" href="https://cdn.datatables.net/1.11.5/css/dataTables.bootstrap5.min.css" />
+<!--datatable responsive css-->
+<link rel="stylesheet" href="https://cdn.datatables.net/responsive/2.2.9/css/responsive.bootstrap.min.css" />
+
+<link rel="stylesheet" href="https://cdn.datatables.net/buttons/2.2.2/css/buttons.dataTables.min.css">
+
+<link href="{% static 'admin_mguif/css/app.min.css' %}" rel="stylesheet" type="text/css" />
+
+
+<div class="main-content">
+    <div id="removeNotificationModal" class="page-content">
+        <div class="container-fluid">
+            <div class="row">
+                <div class="col-12">
+                    <div class="page-title-box d-sm-flex align-items-center justify-content-between">
+                        <h4 class="mb-sm-0">MGUIF TENDERS</h4>
+
+                        <div class="page-title-right">
+                            <ol class="breadcrumb m-0">
+                                <li class="breadcrumb-item"><a href="#">Home</a></li>
+                                <li class="breadcrumb-item active">Tenders</li>
+                            </ol>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col-lg-12">
+                    <div class="card">
+                        <div class="card-header">
+                            <h5 class="card-title mb-0">TENDERS</h5>
+                        </div>
+                        
+                        <div class="card-body ">
+                            <!-- ===========================Message Box In HTML============================= -->
+                            <div class="row">
+                                <div class="col-lg-12 d-flex justify-content-end">
+                                    {% if messages %}
+                                        {% for message in messages %}
+                                        <div class="alert alert-{% if message.tags == 'error' %}danger{% else %}{{ message.tags }}{% endif %} alert-dismissible fade show collapse" role="alert">
+                                            {{ message|safe }}
+                                            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                                        </div>
+                                        {% endfor %}
+                                    {% endif %}
+                                </div>
+                            </div>
+                            <!-- ========================Message Box End===================================== -->
+                            <div class="col-md-12">
+                                <div class="d-flex flex-wrap align-items-center gap-2">
+                                    <button class="dt-button buttons-copy buttons-html5" type="button" data-bs-toggle="modal" data-bs-target="#bs-example-modal-xl-tender-add" ><span><i class="ri-add-line align-bottom me-1"></i>Add Tender</span></button>
+                                </div>
+                            </div>
+                            <div class="mt-20" style="margin-top: 20px;">
+                                <table id="model-datatables" class="table table-bordered nowrap table-striped align-middle" style="width:100%">
+                                    <thead>
+                                        <tr>
+                                            <th>SR No.</th>
+                                            
+                                            <th>Title</th>
+                                            <th>Type</th>
+                                            <th>Start date</th>
+                                            <th>End date</th>
+                                            <th>Reference Number</th>
+                                            <th>Notification file</th>
+                                            <th>Status</th>
+                                            <th>Action</th>
+                                            <th>Brief</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        {% for i in all_tenders %}
+                                        <tr>
+                                            <td>{{forloop.counter}}</td>
+                                            <td>{{i.tender_tittle}}</td>
+                                            <td>{{i.tender_type}}</td>
+                                            <td>{{i.tender_start_date}}</td>
+                                            <td>{{i.tender_end_date}}</td>
+                                            <td>{{i.tender_ref_number}}</td>
+                                            <td><a href="../{{i.tender_notification_file}}" target="_blank" class="link-info fs-15" ><span class="badge badge-outline-primary">View</span></a></td>
+                                            <td><span class="badge badge-outline-{% if i.tender_status == 'Open' %}success{% else %}danger{% endif %}">{{i.tender_status}}</span></td>
+                                            <td>
+                                                <div class="hstack gap-3 flex-wrap">
+                                                    <!-- <a href="#" class="link-info fs-15" data-bs-toggle="modal" data-bs-target="#bs-example-modal-xl-sino-view{{i.pk}}" title="View more" ><span class="badge badge-outline-info">More</span></a> -->
+					                                <a href="#" class="link-info fs-15"><i class="ri-edit-box-fill" data-bs-toggle="modal" data-bs-target="#bs-model-tender-edit{{i.pk}}" title="Edit tender details"></i></a>  
+					                                <a href="#" class="link-danger fs-15"><i class="ri-delete-bin-2-fill" data-bs-toggle="modal" data-bs-target="#bs-example-modal-center-tender-delete{{i.pk}}" title="Delete the application"></i></a>  
+                                                </div>
+                                            </td>
+                                            <td>{{i.tender_brief}}</td>
+                                        </tr>
+                                        <!-- ============================MODELS======================================== -->
+                                        <!--  =============Extra Large modal FOR edit========== -->
+                                        <div id="bs-model-tender-edit{{i.pk}}" class="modal fade" tabindex="-1" aria-labelledby="EditModal" aria-hidden="true" style="display: none;">
+                                            <!-- <div class="modal fade bs-example-modal-xl-sino-view show" tabindex="-1" aria-labelledby="myExtraLargeModalLabel1" aria-modal="true" role="dialog" style="display: block;"> -->
+                                                <div class="modal-dialog modal-dialog-centered modal-lg">
+                                                    <div class="modal-content model-border-none">
+                                                        <div class="modal-header model-custom-bg">
+                                                            <h5 class="modal-title mb-3" id="myExtraLargeModalLabel">Add tender details</h5>
+                                                            <button type="button" class="btn-close model-close-btn mb-3" data-bs-dismiss="modal" aria-label="Close"></button>
+                                                        </div>
+
+                                                    <div class="modal-body mt-4">
+                                                        <form class="row g-3" action="{% url 'mguiftenders' %}" method="post" enctype="multipart/form-data">
+                                                            {% csrf_token %}
+                                                            <div class="row g-3">
+                                                                <div class="col-xxl-4">
+                                                                    <div>
+                                                                        <label class="form-label">Title</label>
+                                                                        <input type="text" class="form-control" name="tendertittle_edit" id="tendertittle_edit" value="{{i.tender_tittle}}" oninput="updateCounterEditTitle()" placeholder="Name of the tender" title="Add the title of the tender" required>
+                                                                        <div ><span class="badge text-bg-light" id="edit_titlecounter">Max Characters: 0</span></div>
+                                                                        <div class="invalid-feedback">
+                                                                            Please enter a title
+                                                                        </div>
+                                                                    </div>
+                                                                </div>
+                                                                <div class="col-xxl-4">
+                                                                    <div>
+                                                                        <label class="form-label">Type</label>
+                                                                        <select class="form-select" name="tendertype_edit" title="Select the type of tender" required>
+                                                                            <option value="{{i.tender_type}}" selected>{{i.tender_type}}</option>
+                                                                            <option value="E-Tender">E-Tender</option>
+                                                                            <option value="EOI">EOI</option>
+                                                                            <option value="Quotation">Quotation</option>
+                                                                        </select>
+                                                                        <div class="invalid-feedback">
+                                                                            Please select a type
+                                                                        </div>
+                                                                       
+                                                                    </div>
+                                                                </div>
+                                                                <div class="col-xxl-4">
+                                                                    <div>
+                                                                        <label class="form-label">Reference Number</label>
+                                                                        <input type="text" class="form-control" name="tenderrefnumber_edit" value="{{i.tender_ref_number}}"  title="Reference number of the notification" required>
+                                                                    </div>
+                                                                </div>
+                                                                <div class="col-xxl-6">
+                                                                    <div>
+                                                                        <label class="form-label">Brief details</label>
+                                                                        <textarea class="form-control" rows="5" name="tenderbrief_edit" id="tenderbrief_edit" oninput="updateEditCounter()" title="Add brief discription for the tender" required>{{i.tender_brief}}</textarea>
+                                                                        <div ><span class="badge text-bg-light" id="edit_counter">Max Characters: 0</span></div>
+                                                                        <div class="invalid-feedback">
+                                                                            Add brief details
+                                                                        </div>
+                                                                    </div>
+                                                                </div>
+                                                                <div class="col-xxl-3">
+                                                                    <div>
+                                                                        <label class="form-label">Start Date</label>
+                                                                        <!-- <input type="Date" name="tenderstartdate" class="form-control" value="{{i.tender_start_date}}" title="Add a start date for the tender"> -->
+                                                                        <input type="date" name="tenderstartdate_edit" class="form-control" value="{{ i.tender_start_date|date:'Y-m-d' }}" title="Add a start date for the tender" required>
+                                                                    </div>
+                                                                </div>
+                                                                <div class="col-xxl-3">
+                                                                    <div>
+                                                                        <label class="form-label">End Date</label>
+                                                                        <input type="Date" name="tenderenddate_edit" class="form-control" value="{{i.tender_end_date|date:'Y-m-d'}}" title="Add a end date for the tender" required>
+                                                                    </div>
+                                                                </div>
+                                                                <div class="col-xxl-6">
+                                                                    <div>
+                                                                        <label class="form-label">Notification file</label>
+                                                                        <input type="file" class="tenderfile_edit" name="tenderfile_edit" id="tenderfile_edit" value="{{i.tender_notification_file}}" placeholder="" title="Select a pdf file below 2mb ">
+                                                                    </div>
+                                                                </div>
+                                                                
+                                                                <div class="card-header align-items-center d-flex" style="margin-top: 50px;">
+                                                                    <h4 class="card-title flex-grow-1">OTHER DETAILS</h4>
+                                                                </div>
+                                                                <div class="col-xxl-3">
+                                                                    <div>
+                                                                        <label class="form-label">Tender ID</label>
+                                                                        <input type="text" class="form-control" value="{{i.pk}}" disabled>
+                                                                        <input type="hidden" name="tenderid_edit" value="{{ i.pk }}">
+                                                                    </div>
+                                                                </div>
+                            
+                                                                <div class="col-xxl-3">
+                                                                    <div>
+                                                                        <label class="form-label">Status</label>
+                                                                        <select class="form-select" name="ternderstatus_edit" required>
+                                                                            <option value="" selected disabled>Select</option>
+                                                                            <option value="Open">Open</option>
+                                                                            <option value="Closed">Closed</option>
+                                                                        </select>
+                                                                        <div class="invalid-feedback">
+                                                                            Please select a status
+                                                                        </div>
+                                                                    </div>
+                                                                </div>
+                                                                <div class="col-xxl-4">
+                                                                    <div class="col-xxl-12">
+                                                                        <label class="form-label">Current Status</label>
+                                                                    </div>
+                                                                    <div class="col-xxl-12">
+                                                                        <a href="#"><span class="badge badge-outline-{% if i.tender_status == 'Open' %}success{% else %}danger{% endif %}">{{ i.tender_status }}</span></a>
+                                                                    </div>
+                                                                </div>
+                                                                <!--end col-->
+                                                                <div class="col-lg-12">
+                                                                    <div class="hstack gap-2 justify-content-end">
+                                                                        <!-- <button type="submit" class="btn btn-primary" data-bs-dismiss="modal">Save</button> -->
+                                                                        <button type="submit" class="btn btn-primary" name="btn_edit_tender">Save</button>
+                                                                    </div>
+                                                                </div>
+                                                                <!--end col-->
+                                                            </div>
+                                                            <!--end row-->
+                                                        </form>
+                                                    </div>
+                                                    <div class="modal-footer model-custom-bg">
+                                                    </div>
+                                                </div><!-- /.modal-content -->
+                                            </div><!-- /.modal-dialog -->
+                                        </div><!-- /.modal -->   
+                                        <!--  ===========Extra Large modal FOR VIEW END========= -->
+                                        <!--  Extra Large modal FOR DELETE -->
+                                        <!--  ===========Extra Large modal FOR DELETE========= -->
+                                        <div class="modal fade bs-example-modal-center-tender-delete{{i.pk}}" id="bs-example-modal-center-tender-delete{{i.pk}}" tabindex="-1" role="dialog" aria-labelledby="mySmallModalLabel" aria-hidden="true">
+                                            <form action="{% url 'mguiftenders' %}" method="post">
+                                            {% csrf_token %}
+                                            <div class="modal-dialog modal-dialog-centered">
+                                                <div class="modal-content">
+                                                    <div class="modal-header">
+                                                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                                                    </div>
+                                                    <div class="modal-body text-center p-5">
+                                                        <lord-icon src="https://cdn.lordicon.com/gsqxdxog.json" trigger="loop" colors="primary:#121331,secondary:#08a88a" style="width:120px;height:120px"></lord-icon>
+                                                        <div class="mt-4">
+                                                            <h4 class="mb-3">Do you want to remove the Item..?</h4>
+                                                            <p class="text-muted mb-4"> The transfer was not successfully received by us. the email of the recipient wasn't correct.</p>
+                                                            <input type="hidden" name="deletetenderid" value="{{i.pk}}">
+                                                            <div class="hstack gap-2 justify-content-center">
+                                                                <button type="button" class="btn btn-light" data-bs-dismiss="modal">Close</button>
+                                                                <button type="submit" class="btn btn-danger" name="btn_delete_tender">Yes</button>
+                                                                <!-- <a href="javascript:void(0);" class="btn btn-danger">Yes</a> -->
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div><!-- /.modal-content -->
+                                            </div><!-- /.modal-dialog -->
+                                            </form>
+                                        </div><!-- /.modal -->
+                                        <!--  ===========Extra Large modal FOR DELETE END========= -->
+                                        <!-- ============================MODELS======================================== -->
+                                        {% endfor %}
+                                    </tbody>
+                                </table>
+                            </div>
+
+
+
+
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ============================MODELS======================================== -->
+            <!--  =============Extra Large modal FOR ADD TENDER========== -->
+            
+            <div id="bs-example-modal-xl-tender-add" class="modal fade" tabindex="-1" aria-labelledby="EditModal" aria-hidden="true" style="display: none;">
+            <!-- <div class="modal fade bs-example-modal-xl-sino-view show" tabindex="-1" aria-labelledby="myExtraLargeModalLabel1" aria-modal="true" role="dialog" style="display: block;"> -->
+                <div class="modal-dialog modal-dialog-centered modal-lg">
+                    <div class="modal-content model-border-none">
+                        <div class="modal-header model-custom-bg">
+                            <h5 class="modal-title mb-3" id="myExtraLargeModalLabel">Add tender details</h5>
+                            <button type="button" class="btn-close model-close-btn mb-3" data-bs-dismiss="modal" aria-label="Close"></button>
+                        </div>
+                        <div class="modal-body">
+                            <form class="row g-3 needs-validation" action="{% url 'mguiftenders' %}" method="post" enctype="multipart/form-data" novalidate>
+                                {% csrf_token %}
+                                <div class="row g-3">
+                                    <div class="col-xxl-4">
+                                        <div>
+                                            <label class="form-label">Title</label>
+                                            <input type="text" class="form-control" name="tendertittle" id="tendertittle" oninput="updateCounterTitle()" value="" placeholder="Name of the tender" title="Add the title of the tender" required>
+                                            <div ><span class="badge text-bg-light" id="titlecounter">Max Characters: 0</span></div>
+                                            <div class="invalid-feedback">
+                                                Please enter a title
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-xxl-4">
+                                        <div>
+                                            <label class="form-label">Type</label>
+                                            <select class="form-select" name="tendertype" required>
+                                                <option value="" selected disabled>Select</option>
+                                                <option value="E-Tender">E-Tender</option>
+                                                <option value="EOI">EOI</option>
+                                                <option value="Quotation">Quotation</option>
+                                            </select>
+                                            <div class="invalid-feedback">
+                                                Please select a type
+                                            </div>
+                                           
+                                        </div>
+                                    </div>
+                                    <div class="col-xxl-4">
+                                        <div>
+                                            <label class="form-label">Reference Number</label>
+                                            <input type="text" class="form-control" name="tenderrefnumber" value="{{i.cr_applicant_skill_1}}" placeholder="Reference number" title="Reference number of the notification" required>
+                                            <div class="invalid-feedback">
+                                                Enter a reference number
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-xxl-6">
+                                        <div>
+                                            <label class="form-label">Brief details</label>
+                                            <textarea class="form-control" rows="5" name="tenderbrief" id="textArea" oninput="updateCounter()" value="#" placeholder="" required></textarea>
+                                            <div ><span class="badge text-bg-light" id="counter">Max Characters: 0</span></div>
+                                            <div class="invalid-feedback">
+                                                Add brief details
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-xxl-3">
+                                        <div>
+                                            <label class="form-label">Start Date</label>
+                                            <input type="Date" name="tenderstartdate" class="form-control" placeholder="" required>
+                                            <div class="invalid-feedback">
+                                                Add start date
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-xxl-3">
+                                        <div>
+                                            <label class="form-label">End Date</label>
+                                            <input type="Date" name="tenderenddate" class="form-control" placeholder="" required>
+                                            <div class="invalid-feedback">
+                                                Add end date
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-xxl-6">
+                                        <div>
+                                            <label class="form-label">Notification file</label>
+                                            <input type="file" id="tenderfile" name="tenderfile" placeholder="" required>
+                                            <div class="invalid-feedback">
+                                                Add notification file as pdf below 2mb 
+                                            </div>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="card-header align-items-center d-flex" style="margin-top: 50px;">
+                                        <h4 class="card-title flex-grow-1">OTHER DETAILS</h4>
+                                    </div>
+                                    <div class="col-xxl-3">
+                                        <div>
+                                            <label class="form-label">Tender ID</label>
+                                            <input type="text" class="form-control" name="tendertittle" value="{{last_row_id}}" disabled>
+                                        </div>
+                                    </div>
+
+                                    <div class="col-xxl-3">
+                                        <div>
+                                            <label class="form-label">Change Status</label>
+                                            <select class="form-select" name="ternderstatus" required>
+                                                <option value="" selected disabled>Select</option>
+                                                <option value="Open">Open</option>
+                                                <option value="Closed">Closed</option>
+                                            </select>
+                                            <div class="invalid-feedback">
+                                                Select a status
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-xxl-4">
+                                        <div class="col-xxl-12">
+                                            <label class="form-label">Current Status</label>
+                                        </div>
+                                        <div class="col-xxl-12">
+                                            <a href="#"><span class="badge badge-outline-danger">Close</span></a>
+                                        </div>
+                                    </div>
+                                    <!--end col-->
+                                    <div class="col-lg-12">
+                                        <div class="hstack gap-2 justify-content-end">
+                                            <!-- <button type="submit" class="btn btn-primary" data-bs-dismiss="modal">Save</button> -->
+                                            <button type="submit" class="btn btn-primary" name="btn_add_tender">Save</button>
+                                        </div>
+                                    </div>
+                                    <!--end col-->
+                                </div>
+                                <!--end row-->
+                            </form>
+                        </div>
+                        <div class="modal-footer model-custom-bg">
+                        </div>
+                    </div><!-- /.modal-content -->
+                </div><!-- /.modal-dialog -->
+            </div><!-- /.modal -->   
+            <!--  ===========Extra Large modal FOR VIEW END========= -->
+
+
+
+
+
+
+        </div>
+    </div>
+</div>
+
+
+<!-- =====================================ALERT MESSAGE FADE OUT================================== -->
+<!-- JAVASCRIPT -->
+<script src="{% static 'admin_mguif/js/jquery_3.6.3.min.js' %}"></script>
+<script>
+    window.setTimeout(function() {
+        $(".alert").fadeTo(500, 0).slideUp(500, function(){
+            $(this).remove(); 
+        });
+    }, 4000);
+</script>
+<!-- =====================================ALERT MESSAGE FADE OUT================================== -->
+
+<!-- =====================================FILE SIZE & TYPE CHECKING================================== -->
+<script>
+    //const fileInputs = document.querySelectorAll('.file-input'); //.file-input is the class name of the file input
+    const fileIdInput = document.getElementById('tenderfile');
+    fileIdInput.addEventListener('change', () => {
+        const file = fileIdInput.files[0];
+        const fileSize = file.size;
+        const fileType = file.type;
+
+        const allowedExtensions = ['application/pdf'];
+        const allowedSize = 2 * 1024 * 1024; // 2 MB
+
+        if (!allowedExtensions.includes(fileType)) {
+            alert('File type not allowed. Only PDF files are allowed.');
+            fileIdInput.value = ''; // Clear the input field
+            return;
+        }
+
+        if (fileSize > allowedSize) {
+            alert('File size must be less than 2 MB.');
+            fileIdInput.value = ''; // Clear the input field
+            return;
+        }
+
+        // Do something with the valid file
+    });
+</script>
+<!-- =====================================FILE SIZE & TYPE CHECKING END================================== -->
+<!-- =====================================FILE SIZE & TYPE CHECKING================================== -->
+<script>
+    //const fileInputs = document.querySelectorAll('.file-input'); //.file-input is the class name of the file input
+    const fileIdInput_edit = document.getElementById('tenderfile_edit');
+    fileIdInput_edit.addEventListener('change', () => {
+        const file = fileIdInput_edit.files[0];
+        const fileSize = file.size;
+        const fileType = file.type;
+
+        const allowedExtensions = ['application/pdf'];
+        const allowedSize = 2 * 1024 * 1024; // 2 MB
+
+        if (!allowedExtensions.includes(fileType)) {
+            alert('File type not allowed. Only PDF files are allowed.');
+            fileIdInput_edit.value = ''; // Clear the input field
+            return;
+        }
+
+        if (fileSize > allowedSize) {
+            alert('File size must be less than 2 MB.');
+            fileIdInput_edit.value = ''; // Clear the input field
+            return;
+        }
+
+        // Do something with the valid file
+    });
+</script>
+<!-- =====================================FILE SIZE & TYPE CHECKING END================================== -->
+
+
+
+
+
+<script>
+    function updateCounter() {
+      var textArea = document.getElementById('textArea');
+      var counter = document.getElementById('counter');
+      var maxLength = 250;
+      var count = textArea.value.length;
+
+      if (count > maxLength) {
+        textArea.value = textArea.value.substring(0, maxLength);
+        count = maxLength;
+      }
+
+      counter.innerText = 'Max Characters: ' + count + ' / ' + maxLength;
+    }
+</script>
+
+<script>
+    document.addEventListener("DOMContentLoaded", function () {
+      // Trigger the updateEditCounter function on page load
+      updateEditCounter();
+    });
+  
+    function updateEditCounter() {
+      var textAreaEdit = document.getElementById('tenderbrief_edit');
+      var counterEdit = document.getElementById('edit_counter');
+      var maxLength = 250;
+      var count = textAreaEdit.value.length;
+  
+      if (count > maxLength) {
+        textAreaEdit.value = textAreaEdit.value.substring(0, maxLength);
+        count = maxLength;
+      }
+  
+      counterEdit.innerText = 'Max Characters: ' + count + ' / ' + maxLength;
+    }
+</script>
+
+<script>
+    function updateCounterTitle() {
+        var texttitle = document.getElementById('tendertittle');
+        var counter = document.getElementById('titlecounter');
+        var maxLength = 35;
+        
+        // Get the entered text and capitalize the first letter
+        var enteredText = texttitle.value.toUpperCase();
+
+        // Trim the text if it exceeds the maximum length
+        if (enteredText.length > maxLength) {
+            enteredText = enteredText.substring(0, maxLength);
+        }
+
+        // Update the input value with the modified text
+        texttitle.value = enteredText;
+
+        // Update the character count in the counter element
+        counter.innerText = 'Max Characters: ' + enteredText.length + ' / ' + maxLength;
+    }
+</script>
+
+<script>
+    function updateCounterEditTitle() {
+        var texttitle = document.getElementById('tendertittle_edit');
+        var counter = document.getElementById('edit_titlecounter');
+        var maxLength = 35;
+        
+        // Get the entered text and capitalize the first letter
+        var enteredText = texttitle.value.toUpperCase();
+
+        // Trim the text if it exceeds the maximum length
+        if (enteredText.length > maxLength) {
+            enteredText = enteredText.substring(0, maxLength);
+        }
+
+        // Update the input value with the modified text
+        texttitle.value = enteredText;
+
+        // Update the character count in the counter element
+        counter.innerText = 'Max Characters: ' + enteredText.length + ' / ' + maxLength;
+    }
+        // Call the function when the page loads
+    window.onload = function () {
+        updateCounterEditTitle();
+    };
+</script>
+
+
+
+
+
+<!-- <script src="{% static 'admin_mguif/js/jquery_3.6.3.min.js' %}"></script> -->
+<script src="https://code.jquery.com/jquery-3.6.0.min.js" integrity="sha256-/xUj+3OJU5yExlq6GSYGSHk7tPXikynS7ogEvDej/m4=" crossorigin="anonymous"></script>
+<!--datatable js-->
+<script src="https://cdn.datatables.net/1.11.5/js/jquery.dataTables.min.js"></script>
+<script src="https://cdn.datatables.net/1.11.5/js/dataTables.bootstrap5.min.js"></script>
+<script src="https://cdn.datatables.net/responsive/2.2.9/js/dataTables.responsive.min.js"></script>
+<script src="https://cdn.datatables.net/buttons/2.2.2/js/dataTables.buttons.min.js"></script>
+<script src="https://cdn.datatables.net/buttons/2.2.2/js/buttons.print.min.js"></script>
+<script src="https://cdn.datatables.net/buttons/2.2.2/js/buttons.html5.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdfmake/0.1.53/vfs_fonts.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdfmake/0.1.53/pdfmake.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.1.3/jszip.min.js"></script>
+
+
+<script src="{% static 'admin_mguif/js/pages/datatables.init.js' %}"></script>
+<script src="{% static 'admin_mguif/libs/choices.js/public/assets/scripts/choices.min.js' %}"></script>
+
+<!-- prismjs plugin -->
+<!-- <script src="{% static 'admin_mguif/libs/prismjs/prism.js' %}"></script> -->
+<script src="{% static 'admin_mguif/js/pages/form-validation.init.js' %}"></script>
+<script src="{% static 'admin_mguif/js/app.js' %}"></script>
+
+{% endblock %}

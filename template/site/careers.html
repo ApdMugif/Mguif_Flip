@@ -1,0 +1,345 @@
+{% extends 'index.html' %}
+{% load static %}
+{% block careers %}
+
+<style>
+    .ttm{
+        background: url(../../static/images/bg-image/inner_banner_career.jpg);
+        width: 100%;
+        background-size: cover;
+        background-position: center;
+        position: relative;
+        z-index: 1
+    }
+    .hpc_page-title-heading h2{
+    display: inline-block;
+    text-transform: capitalize;
+    font-size: 40px;
+    line-height: 1;
+    font-weight: 800;
+    margin-bottom: 0;
+    position: relative;
+    color: #f9f9f9;
+    text-shadow: -1px 0 black, 0 1px black, 1px 0 black, 0 -1px black;
+    text-shadow: 4px 4px 6px black;
+    } 
+</style>
+
+<div class="ttm">
+    <div class="ttm-page-title-row-inner">
+        <div class="container">
+            <div class="row d-flex flex-row align-items-center justify-content-between">
+                <div class="hpc_page-title-heading">
+                    <h2 class="title">OPENINGS</h2>
+                </div>
+                <div class="breadcrumb-wrapper">
+                    <span>
+                        <a title="Homepage" href="{% url 'home' %}">Home</a>
+                    </span>
+                    <span>Career-Apply</span>
+                </div>
+            </div>
+        </div>
+    </div>                    
+</div><!-- page-title end-->
+<!-- page-title -->
+<!-- <div class="ttm-page-title-row">
+    <div class="ttm-page-title-row-inner">
+        <div class="container">
+            <div class="row d-flex flex-row align-items-center justify-content-between">
+                <div class="page-title-heading">
+                    <h2 class="title">Careers</h2>
+                </div>
+                <div class="breadcrumb-wrapper">
+                    <span>
+                        <a title="Homepage" href="{% url 'home' %}">Home</a>
+                    </span>
+                    <span>Careers</span>
+                </div>
+            </div>
+        </div>
+    </div>                    
+</div> -->
+<!-- page-title end-->
+    <div class="ttm-row sidebar ttm-sidebar-right clearfix">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-6 col-md-8 m-auto">
+                    <!-- section-title -->
+                    <div class="section-title with-sep title-style-center_text">
+                        <div class="title-header">
+                            <h2 class="title">CAREERS</h2>
+                        </div>
+                        <!-- <div class="ttm-btn-box pb-20">
+                            <a class="ttm-btn ttm-btn-size-md ttm-btn-shape-rounded ttm-btn-style-fill ttm-icon-btn-left ttm-btn-color-dark" href="#" target="_blank"><i class="ti ti-angle-double-right"></i>Apply</a>
+                        </div>  
+                        <div class="title-desc">Currently we don't have any open positions for mor information contact info@mguif.com</div> -->
+                    </div>
+                    <!-- section-title end -->
+                </div>
+            </div>
+            <!-- row -->
+            <div class="row">
+                <div class="col-lg-12">
+
+                    <!-- ===========================================6========================================== -->
+
+                    <div class="row mt-30">
+                        <div class="col-lg-8">
+                            <h5>INTERNSHIP CALL</h5>
+                        </div>
+                        <div class="col-sm-8">
+                            <ul class="ttm-list ttm-list-style-icon ttm-textcolor-darkgrey">
+                                <li><i class="fa fa-dot-circle-o"></i><div class="ttm-list-li-content"><h6>Internship programme, at MGUIF</h6></div></li>
+                            </ul>
+                        </div>
+                        <div class="col-sm-4">
+                            <div class="float-right">
+                                <p>08-April-2024 - - 21-April-2024</p>
+                            </div>
+                        </div>
+                        <!-- <div class="col-sm-12">
+                            <p>Technical Assistant (Audio - Video Editing). <br>Age below 35 years as on 01/01/2024. Age relaxation will be given to exceptionally brilliant Candidates.</p>
+                            <p class="font-italic">You can submit the application through our website or self-prepared application along with supporting documents may be submitted through e-mail to hr@mguif.com</p>
+                        </div> -->
+                        <!-- <div class="col-sm-8">
+                            <ul class="ttm-list ttm-list-style-icon ttm-textcolor-darkgrey">
+                                <li><i class="fa fa-minus"></i><div class="ttm-list-li-content"> <h6>No of Vacancy 1</h6></div></li>
+                            </ul>
+                        </div> -->
+                        <!-- <div class="col-lg-12">
+                            <p>You can submit the application through the our website or self-prepared application along with supporting documents may be submitted through e-mail to hr@mguif.com</p>
+                        </div> -->
+                    </div>
+                    <div>
+                        <div class="ttm-btn-box pb-20">
+                            <a class="ttm-btn ttm-btn-size-md ttm-btn-shape-rounded ttm-btn-style-fill ttm-icon-btn-left ttm-btn-color-dark" href="{% static 'pdf\careers\internship_development_2024.pdf' %}" target="_blank"></i>Notification</a>
+                            <!-- <a class="ttm-btn ttm-btn-size-md ttm-btn-shape-rounded ttm-btn-style-fill ttm-icon-btn-left ttm-btn-color-dark" href="{% static 'pdf\careers\ranklist_ta_av_editing.pdf' %}" target="_blank"></i>Rank List</a> -->
+                            <!-- <a class="ttm-btn ttm-btn-size-md ttm-btn-shape-rounded ttm-btn-style-fill ttm-icon-btn-left ttm-btn-color-dark" href="#"><i class="ti ti-angle-double-right"></i>Apply Now</a> -->
+                        </div>    
+                    </div>
+                    <div class="sep_holder_box width-100 mt-30 mb-30">
+                        <span class="sep_holder"><span class="sep_line"></span></span>
+                    </div>
+                    <!-- ===========================================6========================================== -->
+                   
+                    <!-- ===========================================5========================================== -->
+
+                     <div class="row mt-30">
+                        <div class="col-lg-8">
+                            <h5>RANK LIST</h5>
+                        </div>
+                        <div class="col-sm-8">
+                            <ul class="ttm-list ttm-list-style-icon ttm-textcolor-darkgrey">
+                                <li><i class="fa fa-dot-circle-o"></i><div class="ttm-list-li-content"><h6>Technical Assistant (Audio - Video Editing)</h6></div></li>
+                            </ul>
+                        </div>
+                        <div class="col-sm-4">
+                            <div class="float-right">
+                                <p>15-Feb-2024 - - 28-Feb-2024</p>
+                            </div>
+                        </div>
+                        <!-- <div class="col-sm-12">
+                            <p>Technical Assistant (Audio - Video Editing). <br>Age below 35 years as on 01/01/2024. Age relaxation will be given to exceptionally brilliant Candidates.</p>
+                            <p class="font-italic">You can submit the application through our website or self-prepared application along with supporting documents may be submitted through e-mail to hr@mguif.com</p>
+                        </div> -->
+                        <!-- <div class="col-sm-8">
+                            <ul class="ttm-list ttm-list-style-icon ttm-textcolor-darkgrey">
+                                <li><i class="fa fa-minus"></i><div class="ttm-list-li-content"> <h6>No of Vacancy 1</h6></div></li>
+                            </ul>
+                        </div> -->
+                        <!-- <div class="col-lg-12">
+                            <p>You can submit the application through the our website or self-prepared application along with supporting documents may be submitted through e-mail to hr@mguif.com</p>
+                        </div> -->
+                    </div>
+                    <div>
+                        <div class="ttm-btn-box pb-20">
+                            <a class="ttm-btn ttm-btn-size-md ttm-btn-shape-rounded ttm-btn-style-fill ttm-icon-btn-left ttm-btn-color-dark" href="{% static 'pdf\careers\technical_assistant_av_mguif_career2023.pdf' %}" target="_blank"></i>Notification</a>
+                            <a class="ttm-btn ttm-btn-size-md ttm-btn-shape-rounded ttm-btn-style-fill ttm-icon-btn-left ttm-btn-color-dark" href="{% static 'pdf\careers\ranklist_ta_av_editing.pdf' %}" target="_blank"></i>Rank List</a>
+                            <!-- <a class="ttm-btn ttm-btn-size-md ttm-btn-shape-rounded ttm-btn-style-fill ttm-icon-btn-left ttm-btn-color-dark" href="#"><i class="ti ti-angle-double-right"></i>Apply Now</a> -->
+                        </div>    
+                    </div>
+                    <div class="sep_holder_box width-100 mt-30 mb-30">
+                        <span class="sep_holder"><span class="sep_line"></span></span>
+                    </div>
+                    <!-- ===========================================5========================================== -->
+                    <!-- ===========================================4========================================== -->
+                    <div class="row mt-30">
+                        <div class="col-lg-8">
+                            <!-- <h5>RANK LIST</h5> -->
+                            <h5>Technical Assistant</h5>
+                        </div>
+                        <!-- <div class="col-sm-8">
+                            <ul class="ttm-list ttm-list-style-icon ttm-textcolor-darkgrey">
+                                <li><i class="fa fa-dot-circle-o"></i><div class="ttm-list-li-content"><h6>Accounting Assistant</h6></div></li>
+                            </ul>
+                        </div> -->
+                        <div class="col-sm-4">
+                            <div class="float-right">
+                                <p>15-Feb-2024 - - 28-Feb-2024</p>
+                            </div>
+                        </div>
+                        <div class="col-sm-12">
+                            <p>Technical Assistant (Audio - Video Recording). <br>Age below 35 years as on 01/01/2024. Age relaxation will be given to exceptionally brilliant Candidates.</p>
+                            <p class="font-italic">You can submit the application through our website or self-prepared application along with supporting documents may be submitted through e-mail to hr@mguif.com</p>
+                        </div>
+                        <!-- <div class="col-sm-8">
+                            <ul class="ttm-list ttm-list-style-icon ttm-textcolor-darkgrey">
+                                <li><i class="fa fa-minus"></i><div class="ttm-list-li-content"> <h6>No of Vacancy 1</h6></div></li>
+                            </ul>
+                        </div> -->
+                        <!-- <div class="col-lg-12">
+                            <p>You can submit the application through the our website or self-prepared application along with supporting documents may be submitted through e-mail to hr@mguif.com</p>
+                        </div> -->
+                    </div>
+                    <div>
+                        <div class="ttm-btn-box pb-20">
+                            <a class="ttm-btn ttm-btn-size-md ttm-btn-shape-rounded ttm-btn-style-fill ttm-icon-btn-left ttm-btn-color-dark" href="{% static 'pdf\careers\technical_assistant_av_mguif_career2023.pdf' %}" target="_blank"></i>Notification</a>
+                            <!-- <a class="ttm-btn ttm-btn-size-md ttm-btn-shape-rounded ttm-btn-style-fill ttm-icon-btn-left ttm-btn-color-dark" href="{% static 'pdf\careers\ranklist_list_mguif_ac.pdf' %}" target="_blank"></i>Rank List</a> -->
+                            <!-- <a class="ttm-btn ttm-btn-size-md ttm-btn-shape-rounded ttm-btn-style-fill ttm-icon-btn-left ttm-btn-color-dark" href="#"><i class="ti ti-angle-double-right"></i>Apply Now</a> -->
+                        </div>    
+                    
+                    </div>
+                    <div class="sep_holder_box width-100 mt-30 mb-30">
+                        <span class="sep_holder"><span class="sep_line"></span></span>
+                    </div>
+                    <!-- ===========================================4========================================== -->
+                    <!-- ===========================================3========================================== -->
+
+                    <div class="row mt-30">
+                        <div class="col-lg-12">
+                            <h5>RANK LIST</h5>
+                            <!-- <h6>Customer RelationsExecutive (CRE)</h6>
+                            <p>Age below 30 years as on 01/02/2023.Age relaxation will be given to exceptionally brilliant candidates vacancy 1.</p> -->
+                        </div>
+                        <div class="col-sm-8">
+                            <ul class="ttm-list ttm-list-style-icon ttm-textcolor-darkgrey">
+                                <li><i class="fa fa-dot-circle-o"></i><div class="ttm-list-li-content"><h6>Accounting Assistant</h6></div></li>
+                            </ul>
+                        </div>
+                        <div class="col-sm-4">
+                            <div class="float-right">
+                                <p>20-Oct-2023 - - 12-Nov-2023</p>
+                            </div>
+                        </div>
+                        <!-- <div class="col-sm-8">
+                            <ul class="ttm-list ttm-list-style-icon ttm-textcolor-darkgrey">
+                                <li><i class="fa fa-minus"></i><div class="ttm-list-li-content"> <h6>No of Vacancy 1</h6></div></li>
+                            </ul>
+                        </div> -->
+                        <!-- <div class="col-lg-12">
+                            <p>You can submit the application through the our website or self-prepared application along with supporting documents may be submitted through e-mail to hr@mguif.com</p>
+                        </div> -->
+                    </div>
+                    <div>
+                        <div class="ttm-btn-box pb-20">
+                            <a class="ttm-btn ttm-btn-size-md ttm-btn-shape-rounded ttm-btn-style-fill ttm-icon-btn-left ttm-btn-color-dark" href="{% static 'pdf\careers\account_assistant_mguif_career2023.pdf' %}" target="_blank"></i>Notification</a>
+                            <a class="ttm-btn ttm-btn-size-md ttm-btn-shape-rounded ttm-btn-style-fill ttm-icon-btn-left ttm-btn-color-dark" href="{% static 'pdf\careers\ranklist_list_mguif_ac.pdf' %}" target="_blank"></i>Rank List</a>
+                            <!-- <a class="ttm-btn ttm-btn-size-md ttm-btn-shape-rounded ttm-btn-style-fill ttm-icon-btn-left ttm-btn-color-dark" href="#"><i class="ti ti-angle-double-right"></i>Rank List</a> -->
+                        </div>    
+                    
+                    </div>
+                    <div class="sep_holder_box width-100 mt-30 mb-30">
+                        <span class="sep_holder"><span class="sep_line"></span></span>
+                    </div>
+                    <!-- ===========================================3========================================== -->
+
+                    <!-- ===========================================2========================================== -->
+
+                    <div class="row mt-30">
+                        <div class="col-lg-12">
+                            <h5>RANK LIST</h5>
+                            <!-- <h6>Customer RelationsExecutive (CRE)</h6>
+                            <p>Age below 30 years as on 01/02/2023.Age relaxation will be given to exceptionally brilliant candidates vacancy 1.</p> -->
+                        </div>
+                        <div class="col-sm-8">
+                            <ul class="ttm-list ttm-list-style-icon ttm-textcolor-darkgrey">
+                                <li><i class="fa fa-dot-circle-o"></i><div class="ttm-list-li-content"><h6>Network Engineer</h6></div></li>
+                            </ul>
+                        </div>
+                        <div class="col-sm-4">
+                            <div class="float-right">
+                                <p>10-Oct-2023 - - 12-Nov-2023</p>
+                            </div>
+                        </div>
+                        <!-- <div class="col-sm-8">
+                            <ul class="ttm-list ttm-list-style-icon ttm-textcolor-darkgrey">
+                                <li><i class="fa fa-minus"></i><div class="ttm-list-li-content"> <h6>No of Vacancy 1</h6></div></li>
+                            </ul>
+                        </div> -->
+                        <!-- <div class="col-lg-12">
+                            <p>You can submit the application through the our website or self-prepared application along with supporting documents may be submitted through e-mail to hr@mguif.com</p>
+                        </div> -->
+                    </div>
+                    <div>
+                        <div class="ttm-btn-box pb-20">
+                            <!-- <a class="ttm-btn ttm-btn-size-md ttm-btn-shape-rounded ttm-btn-style-fill ttm-icon-btn-left ttm-btn-color-dark" href="#"><i class="ti ti-angle-double-right"></i>Apply</a> -->
+                            <a class="ttm-btn ttm-btn-size-md ttm-btn-shape-rounded ttm-btn-style-fill ttm-icon-btn-left ttm-btn-color-dark" href="{% static 'pdf\careers\networkengineer_mguif_career2023.pdf' %}" target="_blank"></i>Notification</a>
+                            <a class="ttm-btn ttm-btn-size-md ttm-btn-shape-rounded ttm-btn-style-fill ttm-icon-btn-left ttm-btn-color-dark" href="{% static 'pdf\careers\rank_list_mguif_ne.pdf' %}" target="_blank"></i>Rank List</a>
+                        </div>    
+                    
+                    </div>
+                    <div class="sep_holder_box width-100 mt-30 mb-30">
+                        <span class="sep_holder"><span class="sep_line"></span></span>
+                    </div>
+                    <!-- ===========================================2========================================== -->
+
+                    <!-- ===========================================1========================================== -->
+
+                    <div class="row mt-30">
+                        <div class="col-lg-12">
+                            <h5>RANK LIST</h5>
+                            <!-- <h6>Customer RelationsExecutive (CRE)</h6>
+                            <p>Age below 30 years as on 01/02/2023.Age relaxation will be given to exceptionally brilliant candidates vacancy 1.</p> -->
+                        </div>
+                        <div class="col-sm-8">
+                            <ul class="ttm-list ttm-list-style-icon ttm-textcolor-darkgrey">
+                                <li><i class="fa fa-dot-circle-o"></i><div class="ttm-list-li-content"><h6>Customer Relations Executive (CRE)</h6></div></li>
+                            </ul>
+                        </div>
+                        <div class="col-sm-4">
+                            <div class="float-right">
+                                <p>7-Feb-2023 - - 28-Feb-2023</p>
+                            </div>
+                        </div>
+                        <!-- <div class="col-sm-8">
+                            <ul class="ttm-list ttm-list-style-icon ttm-textcolor-darkgrey">
+                                <li><i class="fa fa-minus"></i><div class="ttm-list-li-content"> <h6>No of Vacancy 1</h6></div></li>
+                            </ul>
+                        </div> -->
+                        <!-- <div class="col-lg-12">
+                            <p>The self-prepared application along with supporting documents either submitted via official website or can be send to the following email id (info@mguif.com) with the applying position, on or before 28th February 2023.</p>
+                        </div> -->
+                    </div>
+                    <div>
+                        <div class="ttm-btn-box pb-20">
+                            <a class="ttm-btn ttm-btn-size-md ttm-btn-shape-rounded ttm-btn-style-fill ttm-icon-btn-left ttm-btn-color-dark" href="{% static 'pdf\careers\mguif_career_cre.pdf' %}" target="_blank"></i>Notification</a>
+                            <a class="ttm-btn ttm-btn-size-md ttm-btn-shape-rounded ttm-btn-style-fill ttm-icon-btn-left ttm-btn-color-dark" href="{% static 'pdf\careers\rank_list_mguif_cre.pdf' %}" target="_blank"></i>Rank List</a>
+                        </div>    
+                    
+                    </div>
+                    <div class="sep_holder_box width-100 mt-30 mb-30">
+                        <span class="sep_holder"><span class="sep_line"></span></span>
+                    </div>
+                    <!-- ===========================================1========================================== -->
+
+                </div>
+                <!-- <div class="col-lg-4 widget-area sidebar-right">
+                    <aside class="widget widget-download">
+                        <ul class="download">
+                            <li><i class="fa fa-file-pdf-o"></i><div><h4>Notification</h4><a href="#">Download</a></div></li>
+                            <li><i class="fa fa-hand-o-right"></i><div><h4>Carrer</h4><a href="#">Apply Now</a></div></li>
+                        </ul>
+                    </aside>
+                </div> -->
+
+            </div><!-- row end -->
+        </div>
+    </div>
+
+</div>
+
+
+
+
+{% endblock %}

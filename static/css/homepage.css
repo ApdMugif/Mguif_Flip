@@ -1,0 +1,527 @@
+.bg_color{
+    /* background-color: #ffffff; */
+    /* border: 2px solid red; */
+    background-image: url(../images/bg-image/bg_image.jpg);
+    height: auto;
+
+}
+/* .left_pannel{
+    border: 2px solid red;
+}
+.right_pannel{
+    border: 2px solid red;
+} */
+.border_s1{
+    margin-top: 30px;
+    margin-bottom: 10px;
+    height: auto;
+}
+.caption_box{
+    margin-top: 30px;
+}
+.slider_box{
+    height: 500px;
+    /* border: 2px solid red;    */
+}
+.slider_tittle{
+    text-align: center;
+    color: #ffffff;
+    margin-top: 5%;
+    
+}
+.slider_tittle h4{
+    color: #ffffff;
+    
+}
+
+
+.circle1 {
+    width: 100px; /* Adjust the size of the circle as needed */
+    height: 100px; /* Adjust the size of the circle as needed */
+    /* background-color: white; */
+    border-radius: 50%;
+    position: absolute;
+    box-shadow: 3px 10px 10px rgba(0, 0, 0, 0.2);
+    top: 60px; /* Adjust the position of the circle as needed */
+    left: 10px; /* Adjust the position of the circle as needed */
+    transition: transform 0.3s ease; /* Add a smooth transition effect for transform */
+}
+
+.circle2 {
+    width: 70px; /* Adjust the size of the circle as needed */
+    height: 70px; /* Adjust the size of the circle as needed */
+    /* background-color: white; */
+    border-radius: 50%;
+    position: absolute;
+    box-shadow: 3px 10px 10px rgba(0, 0, 0, 0.2);
+    top: 200px; /* Adjust the position of the circle as needed */
+    left: 0px; /* Adjust the position of the circle as needed */
+    transition: transform 0.3s ease; /* Add a smooth transition effect for transform */
+}
+
+.circle3 {
+    width: 120px; /* Adjust the size of the circle as needed */
+    height: 120px; /* Adjust the size of the circle as needed */
+    /* background-color: white; */
+    border-radius: 50%;
+    position: absolute;
+    box-shadow: 3px 10px 10px rgba(0, 0, 0, 0.2);
+    top: 320px; /* Adjust the position of the circle as needed */
+    left: -270px; /* Adjust the position of the circle as needed */
+    transition: transform 0.3s ease; /* Add a smooth transition effect for transform */
+}
+
+.circle4 {
+    width: 100px; /* Adjust the size of the circle as needed */
+    height: 100px; /* Adjust the size of the circle as needed */
+    /* background-color: white; */
+    border-radius: 50%;
+    position: absolute;
+    box-shadow: 3px 10px 10px rgba(0, 0, 0, 0.2);
+    top: 25px; /* Adjust the position of the circle as needed */
+    left: 65px; /* Adjust the position of the circle as needed */
+    transition: transform 0.3s ease; /* Add a smooth transition effect for transform */
+}
+
+.circle5 {
+    width: 80px; /* Adjust the size of the circle as needed */
+    height: 80px; /* Adjust the size of the circle as needed */
+    /* background-color: white; */
+    border-radius: 50%;
+    position: absolute;
+    box-shadow: 3px 10px 10px rgba(0, 0, 0, 0.2);
+    top: 110px; /* Adjust the position of the circle as needed */
+    left: 80px; /* Adjust the position of the circle as needed */
+    transition: transform 0.3s ease; /* Add a smooth transition effect for transform */
+}
+
+.circle6 {
+    width: 120px; /* Adjust the size of the circle as needed */
+    height: 120px; /* Adjust the size of the circle as needed */
+    /* background-color: white; */
+    border-radius: 50%;
+    position: absolute;
+    box-shadow: 3px 10px 10px rgba(0, 0, 0, 0.2);
+    top: 300px; /* Adjust the position of the circle as needed */
+    left: -210px; /* Adjust the position of the circle as needed */
+    transition: transform 0.3s ease; /* Add a smooth transition effect for transform */
+}
+
+.circle_i1 {
+    font-size: 50px;
+    /* color: #ffffff; */
+    padding: 25%;
+    transition: transform 0.1s ease; /* Add a smooth transition effect for transform */
+}
+.circle_i2 {
+    font-size: 30px;
+    /* color: #ffffff; */
+    padding: 25%;
+    transition: transform 0.2s ease; /* Add a smooth transition effect for transform */
+}
+.circle_i3 {
+    font-size: 60px;
+    /* color: #ffffff; */
+    padding: 22%;
+    transition: transform 0.1s ease; /* Add a smooth transition effect for transform */
+}
+.circle_i4 {
+    font-size: 50px;
+    /* color: #ffffff; */
+    padding: 25%;
+    transition: transform 0.1s ease; /* Add a smooth transition effect for transform */
+}
+.circle_i5 {
+    font-size: 40px;
+    /* color: #ffffff; */
+    padding: 25%;
+    transition: transform 0.1s ease; /* Add a smooth transition effect for transform */
+}
+.circle_i6 {
+    font-size: 60px;
+    /* color: #ffffff; */
+    padding: 24%;
+    transition: transform 0.2s ease; /* Add a smooth transition effect for transform */
+}
+
+
+
+.circle_right_corner {
+    width: 200px; /* Adjust the size of the circle as needed */
+    height: 200px; /* Adjust the size of the circle as needed */
+    /* background-color: rgba(255, 255, 255, 0.507); */
+    border-radius: 50%;
+    position: absolute;
+    margin-left: 245px;
+    top: 40px;
+}
+.circle_left_corner {
+    width: 200px; /* Adjust the size of the circle as needed */
+    height: 200px; /* Adjust the size of the circle as needed */
+    /* background-color: rgba(255, 255, 255, 0.507); */
+    border-radius: 50%;
+    position: absolute;
+    margin-left: 250px;
+    top: 195px;
+}
+
+
+
+/* ========================================particles-js=================================================== */
+
+#particles-js {
+  position: absolute;
+  height: 100%;
+  width: 100%;
+}
+#particles-js1 {
+  position: absolute;
+  height: 100%;
+  width: 100%;
+}
+.text {
+  position: absolute;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 200px;
+  width: 300px;
+  top: calc(50% - 100px);
+  left: calc(50% - 150px);
+}
+/* ============================================particles-js=============================================== */
+
+/* ============================================Home page Slider css=============================================== */
+.banner_card_tittle{
+    color: #182856;
+    font-weight: 900;
+    text-align: center;
+}
+
+
+
+.flex {
+      display: flex;
+      flex-direction: row;
+      justify-content: center;
+      align-items: center;
+    }
+
+.banner_card {
+    
+    width: 150px;
+    height: 350px;
+    background: rgb(255, 255, 255);
+    /* border: solid 3px gray;
+    border-radius: 10px; */
+    margin-left: -50px;
+    margin-right: -50px;
+    transform: skew(0deg, -30deg) scale(.7);
+    transition: all .2s;
+    animation: accordion .8s 0s ease-in-out both;
+    
+}
+
+    @keyframes accordion {
+      from {
+        margin-left: -75px;
+        margin-right: -75px;
+      }
+      to {
+        margin-left: -50px;
+        margin-right: -50px;
+      }
+    }
+
+.banner_card img {
+    width: 151px;
+    height: 326px;
+    transition: all .2s;
+}
+
+.banner_card:hover {
+    width: 230px;
+    transform: none;
+    background: rgb(255, 255, 255);
+    z-index: 4;
+}
+
+.banner_card:hover img {
+    width: 231px;
+    height: 326px;
+    transform: none;
+    z-index: 10;
+    
+}
+
+.active_banner{
+    width: 230px;
+    transform: none;
+    background: rgb(255, 255, 255);
+    z-index: 10;
+}
+
+.active_banner img{
+    width: 231px;
+    height: 326px;
+    transform: none;
+    z-index: 10;
+    
+}
+
+
+
+#section {
+  height: 400px;
+  width: auto;
+  margin: 20px;
+}
+
+
+
+
+
+/* ============================================Custom Css=============================================== */
+/* ============================================ABOUT US=============================================== */
+.service-area {
+    position: relative;
+    overflow: hidden;
+    z-index: 1;
+}   
+
+
+.service-block {
+    padding: 50px;
+    background: #ffffff;
+    border-radius: 10px;
+    box-shadow: 0px 0px 40px 0px rgba(85,128,255,.2);
+    }
+
+.service-block i {
+    font-size: 25px;
+    background: rgba(144,172,209,.2);
+    width: 40px;
+    height: 40px;
+    text-align: center;
+    padding-top: 7px;
+    border-radius: 5px;
+    display: inline-block;
+    color: #222;
+}
+
+.service-block h4 {
+    margin-top: 25px;
+    font-size: large;
+    font-weight: 600;
+    margin-bottom: 15px;
+}
+
+.service-area::before {
+    position: absolute;
+    content: "";
+    right: 0px;
+    top: 30px;
+    width: 100%;
+    height: 100%;
+    background: url(../static/images/bg-image/bg-half.png) no-repeat;
+    background-position: top right;
+    z-index: -1;
+}
+
+/* ===================================VIDEO PLAY ICON======================== */
+.video-play-button {
+    position: absolute;
+    /* z-index: 10; */
+    top: 65%;
+    -webkit-transform: translateX(-50%) translateY(-50%);
+    transform: translateX(-50%) translateY(-50%);
+    box-sizing: content-box;
+    display: block;
+
+}
+
+.video-play-button:before {
+  content: "";
+  position: absolute;
+  z-index: 0;
+  left: 50%;
+  top: 50%;
+  -webkit-transform: translateX(-50%) translateY(-50%);
+          transform: translateX(-50%) translateY(-50%);
+  display: block;
+  width: 60px;
+  height: 60px;
+  background: #d4def6;
+  border-radius: 50%;
+  -webkit-animation: pulse-border 1500ms ease-out infinite;
+          animation: pulse-border 1500ms ease-out infinite;
+}
+
+.video-play-button:after {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  left: 50%;
+  top: 50%;
+  -webkit-transform: translateX(-50%) translateY(-50%);
+          transform: translateX(-50%) translateY(-50%);
+  display: block;
+  width: 60px;
+  height: 60px;
+  background: #d4def6;
+  border-radius: 50%;
+  -webkit-transition: all 200ms;
+  transition: all 200ms;
+}
+
+.video-play-button:hover:after {
+  background-color: #004b8d;
+}
+
+.video-play-button img {
+  position: relative;
+  z-index: 3;
+  max-width: 100%;
+  width: auto;
+  height: auto;
+}
+
+.video-play-button i {
+    display: block;
+    position: relative;
+    z-index: 3;
+    color: white;
+    font-size: 30px;
+    padding-left: 8px;
+}
+
+@-webkit-keyframes pulse-border {
+  0% {
+    -webkit-transform: translateX(-50%) translateY(-50%) translateZ(0) scale(1);
+            transform: translateX(-50%) translateY(-50%) translateZ(0) scale(1);
+    opacity: 1;
+  }
+  100% {
+    -webkit-transform: translateX(-50%) translateY(-50%) translateZ(0) scale(1.5);
+            transform: translateX(-50%) translateY(-50%) translateZ(0) scale(1.5);
+    opacity: 0;
+  }
+}
+
+@keyframes pulse-border {
+  0% {
+    -webkit-transform: translateX(-50%) translateY(-50%) translateZ(0) scale(1);
+            transform: translateX(-50%) translateY(-50%) translateZ(0) scale(1);
+    opacity: 1;
+  }
+  100% {
+    -webkit-transform: translateX(-50%) translateY(-50%) translateZ(0) scale(1.5);
+            transform: translateX(-50%) translateY(-50%) translateZ(0) scale(1.5);
+    opacity: 0;
+  }
+}
+
+/* ===================================VIDEO PLAY ICON======================== */
+
+
+    
+/* ============================================ABOUT US END=============================================== */
+
+    /* Media query for mobile view */
+    @media only screen and (max-width: 600px) {
+        .caption_box h3 {
+            font-size: 16px; /* Adjust the font size for mobile */
+        }
+
+        .caption_box h4 {
+            font-size: 14px; /* Adjust the font size for mobile */
+        }
+        .slider-overlay {
+            position: absolute;
+            bottom: 27px;
+            margin-left: 0px;
+            height: 25%;
+            background-color: rgba(0, 0, 0, 0.3);
+            max-width: 100%;
+            padding: 2px 15px 5px 10px;
+        }
+        .right_pannel{
+            /* border: 2px solid red;
+            height: 110px; */
+            display: none;
+        }
+        .left_pannel{
+            /* border: 2px solid red;
+            height: 110px; */
+            display: none;
+        }
+
+
+        .circle1 {
+        top: 5px; /* Adjust the position of the circle as needed */
+        left: 0px; /* Adjust the position of the circle as needed */
+        }
+
+        .circle2 {
+            top: 5px; /* Adjust the position of the circle as needed */
+            left: 0px; /* Adjust the position of the circle as needed */
+        }
+
+        .circle3 {
+            top: 5px; /* Adjust the position of the circle as needed */
+            left: 0px; /* Adjust the position of the circle as needed */
+        }
+
+
+        .banner_card {
+            height: 250px;
+            width: 125px;
+            background: rgb(255, 255, 255);
+            /* border: solid 3px gray;
+            border-radius: 10px; */
+            margin-left: -50px;
+            margin-right: -50px;
+            transform: skew(0deg, -30deg) scale(.7);
+            transition: all .2s;
+            animation: accordion .8s 0s ease-in-out both;
+            margin-top: -90px;
+        }
+        @keyframes accordion {
+        from {
+            margin-left: -75px;
+            margin-right: -75px;
+        }
+        to {
+            margin-left: -50px;
+            margin-right: -50px;
+        }
+        }
+        .banner_card img {
+            width: 126px;
+            height: 325px;
+            transition: all .2s;
+        }
+
+        .active_banner{
+        width: 230px;
+        transform: none;
+        background: rgb(255, 255, 255);
+        z-index: 2;
+    }
+
+    .active_banner img{
+        width: 231px;
+        height: 326px;
+        transform: none;
+        z-index: 2;
+        
+    }
+    
+    .banner_card:hover {
+        width: 230px;
+        transform: none;
+        background: rgb(255, 255, 255);
+        z-index: 2;
+    }
+
+    }

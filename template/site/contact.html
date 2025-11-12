@@ -1,0 +1,156 @@
+{% extends 'index.html' %}
+{% load static %}
+{% block contact %}
+<!-- page-title -->
+<div class="ttm-page-title-row">
+    <div class="ttm-page-title-row-inner">
+        <div class="container">
+            <div class="row d-flex flex-row align-items-center justify-content-between">
+                <div class="page-title-heading">
+                    <h2 class="title">Contact</h2>
+                </div>
+                <div class="breadcrumb-wrapper">
+                    <span>
+                        <a title="Homepage" href="{% url 'home' %}">Home</a>
+                    </span>
+                    <span>Contact</span>
+                </div>
+            </div>
+        </div>
+    </div>                    
+</div><!-- page-title end-->
+
+<!--site-main start-->
+<div class="site-main">
+
+
+    <section class="ttm-row pt-0 pb-50 clearfix">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-4">
+                    <!-- testimonial-box -->
+                    <div class="pt-45 res-991-pt-0 res-991-pb-30">
+                        <!--featured-icon-box-->
+                        <div class="featured-icon-box icon-align-before-content icon-ver_align-top">
+                            <div class="featured-icon">
+                                <div class="ttm-icon ttm-icon_element-onlytxt ttm-icon_element-color-skincolor ttm-icon_element-size-md">
+                                    <i class="flaticon-placeholder"></i>
+                                </div>
+                            </div>
+                            <div class="featured-content">
+                                <div class="featured-title">
+                                    <h5>Location</h5>
+                                </div>
+                                <div class="featured-desc">
+                                    <p>Mahatma Gandhi University Campus,<br>Priyadarsini Hills PO,<br>Kottayam, Kerala, India.<br>Pin 686560</p>
+                                </div>
+                            </div>
+                        </div><!-- featured-icon-box end-->
+                        <div class="sep_holder_box width-100 mt-20 mb-20">
+                            <span class="sep_holder"><span class="sep_line"></span></span>
+                        </div>
+                        <!--featured-icon-box-->
+                        <div class="featured-icon-box icon-align-before-content icon-ver_align-top">
+                            <div class="featured-icon">
+                                <div class="ttm-icon ttm-icon_element-onlytxt ttm-icon_element-color-skincolor ttm-icon_element-size-md">
+                                    <i class="flaticon-call"></i>
+                                </div>
+                            </div>
+                            <div class="featured-content">
+                                <div class="featured-title">
+                                    <h5>Call Us</h5>
+                                </div>
+                                <div class="featured-desc">
+                                    <p>+91481-2992684</p>
+                                </div>
+                            </div>
+                        </div><!-- featured-icon-box end-->
+                        <div class="sep_holder_box width-100 mt-20 mb-20">
+                            <span class="sep_holder"><span class="sep_line"></span></span>
+                        </div>
+                        <!--featured-icon-box-->
+                        <div class="featured-icon-box icon-align-before-content icon-ver_align-top">
+                            <div class="featured-icon">
+                                <div class="ttm-icon ttm-icon_element-onlytxt ttm-icon_element-color-skincolor ttm-icon_element-size-md">
+                                    <i class="flaticon-email"></i>
+                                </div>
+                            </div>
+                            <div class="featured-content">
+                                <div class="featured-title">
+                                    <h5>Email</h5>
+                                </div>
+                                <div class="featured-desc">
+                                    <a href="mailto:info@mguif.com">info@mguif.com</a><br>
+                                    <!-- <a href="mailto:info@Laboratory.com">info@Laboratory.com</a> -->
+                                </div>
+                            </div>
+                        </div><!-- featured-icon-box end-->
+                        <ul class="social-icons circle social-hover mt-20">
+                            <li class="social-facebook"><a class="tooltip-top" target="_blank" href="#" data-tooltip="Facebook"><i class="fa fa-facebook" aria-hidden="true"></i></a></li>
+                            <li class="social-twitter"><a class="tooltip-top" target="_blank" href="#" data-tooltip="Twitter"><i class="fa fa-twitter" aria-hidden="true"></i></a></li>
+                            <li class="social-gplus"><a class=" tooltip-top" target="_blank" href="#" data-tooltip="Google+"><i class="fa fa-google-plus" aria-hidden="true"></i></a></li>
+                            <li class="social-linkedin"><a class=" tooltip-top" target="_blank" href="" data-tooltip="LinkedIn"><i class="fa fa-linkedin" aria-hidden="true"></i></a></li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="col-lg-8">
+                    <div class="ttm-col-bgcolor-yes ttm-bg ttm-bgcolor-white z-index-2 spacing-5 box-shadow">
+                        <div class="ttm-col-wrapper-bg-layer ttm-bg-layer"></div>
+                        <!-- section title -->
+                        <div class="section-title with-desc clearfix">
+                            <div class="title-header">
+                                <h4>GET IN TOUCH</h4>
+                                <h6 class="">Do not use this form to communicate personal data.</h6>
+                            </div>
+                        </div><!-- section title end -->
+                        <form id="ttm-contactform-2" class="ttm-contactform-2 wrap-form clearfix" method="post" action="#">
+                            {% csrf_token %}
+                            <div class="row">
+                                <div class="col-lg-6">
+                                    <label>
+                                        <span class="text-input"><input name="name" type="text" value="" placeholder="Your Name" required="required"></span>
+                                    </label>
+                                </div>
+                                <div class="col-lg-6">
+                                    <label>
+                                        <span class="text-input"><input name="address" type="text" value="" placeholder="Your Email" required="required"></span>
+                                    </label>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-lg-6">
+                                    <label>
+                                        <span class="text-input"><input name="phone" type="text" value="" placeholder="Phone Number" required="required"></span>
+                                    </label>
+                                </div>
+                                <div class="col-lg-6">
+                                    <label>
+                                        <span class="text-input"><input name="phone" type="text" value="" placeholder="Subject" required="required"></span>
+                                    </label>
+                                </div>
+                            </div>
+                            <label>
+                                <span class="text-input"><textarea name="message" rows="3" placeholder="Message" required="required"></textarea></span>
+                            </label>
+                            <button class="submit ttm-btn ttm-btn-size-md ttm-btn-shape-rounded ttm-btn-style-fill ttm-btn-color-dark" type="submit">Send Message</button>
+                        </form>
+                    </div>
+                </div>
+            </div><!-- row end -->
+        </div>
+    </section>
+
+    
+    <!--google_map-->
+    <div id="google_map" class="google_map">
+        <div class="map_container">
+            <div id="map">
+                <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3933.2395066309946!2d76.52891961528039!3d9.660565481435885!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3b07d4a300000001%3A0x5ed22ccae66e4a52!2sMGU%20Innovation%20Foundation!5e0!3m2!1sen!2sin!4v1673847400809!5m2!1sen!2sin" width="600" height="400" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+            </div>
+        </div>
+    </div>
+
+</div><!--site-main end-->
+
+
+{% endblock %}

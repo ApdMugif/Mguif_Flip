@@ -1,0 +1,89 @@
+{% extends 'index.html' %}
+{% load static %}
+
+{% block inner_page %}
+
+<!-- page-title -->
+<div class="ttm-page-title-row">
+    <div class="ttm-page-title-row-inner">
+        <div class="container">
+            <div class="row d-flex flex-row align-items-center justify-content-between">
+                <div class="page-title-heading">
+                    <h2 class="title">Workshop</h2>
+                </div>
+                <div class="breadcrumb-wrapper">
+                    <span>
+                        <a title="Homepage" href="{% url 'home' %}">Home</a>
+                    </span>
+                    <span>Workshop</span>
+                </div>
+            </div>
+        </div>
+    </div>                    
+</div><!-- page-title end-->
+
+
+<!--site-main start-->
+<div class="site-main">
+    <section class="ttm-row introduction-section clearfix">
+        <div class="container">
+            <div class="row multi-columns-row ttm-boxes-spacing-15px">
+
+                <div class="ttm-box-col-wrapper col-lg-4 col-md-4 col-sm-6">
+                    <!-- featured-imagebox -->
+                    <div class="featured-imagebox featured-imagebox-services featured-imagebox-post">
+                        <div class="featured-content featured-content-post">
+                            <div class="post-meta d-flex justify-content-end">
+                                <span class="ttm-meta-line"><i class="fa fa-calendar"></i>May 09 2024</span>
+                            </div>
+                            
+                            <div class="fea_con_left">
+                                <div class="ttm-icon ttm-icon_element-border ttm-icon_element-color-grey ttm-icon_element-size-xs ttm-icon_element-style-round">
+                                    <i class="fa fa-calendar"></i>
+                                </div>
+                            </div>
+                            <div class="fea_con_right">
+                                <div class="featured-title">
+                                    <h5><a href="#">WORKSHOP</a></h5>
+                                </div>
+                                <div class="featured-desc">
+                                    <p>Rusa funded free workshop for start-ups <br><a href="{% url 'rusa_workshop' %}">Read more...</a></p>
+                                </div>
+                            </div>
+                        </div>
+                    </div><!-- featured-imagebox -->
+                </div>
+                
+                <div class="ttm-box-col-wrapper col-lg-4 col-md-4 col-sm-6">
+                    <!-- featured-imagebox -->
+                    <div class="featured-imagebox featured-imagebox-services featured-imagebox-post">
+                        <div class="featured-content featured-content-post">
+                            <div class="post-meta d-flex justify-content-end">
+                                <span class="ttm-meta-line"><i class="fa fa-calendar"></i>July 24 2109</span>
+                            </div>
+                            
+                            <div class="fea_con_left">
+                                <div class="ttm-icon ttm-icon_element-border ttm-icon_element-color-grey ttm-icon_element-size-xs ttm-icon_element-style-round">
+                                    <i class="fa fa-calendar"></i>
+                                </div>
+                            </div>
+                            <div class="fea_con_right">
+                                <div class="featured-title">
+                                    <h5><a href="#">WORKSHOP</a></h5>
+                                </div>
+                                <div class="featured-desc">
+                                    <p>Rusa funded free workshop for start-ups <br><a href="#">Read more...</a></p>
+                                </div>
+                            </div>
+                        </div>
+                    </div><!-- featured-imagebox -->
+                </div>
+
+
+
+            </div>
+        </div>
+    </section>
+</div>
+
+{% endblock %}

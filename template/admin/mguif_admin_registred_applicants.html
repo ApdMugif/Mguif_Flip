@@ -1,0 +1,1047 @@
+{% extends 'admin/mguif_admin_index.html' %}
+{% load static %}
+{% block admin_main_inner_page %}
+
+<!--datatable css-->
+<link rel="stylesheet" href="https://cdn.datatables.net/1.11.5/css/dataTables.bootstrap5.min.css" />
+<!--datatable responsive css-->
+<link rel="stylesheet" href="https://cdn.datatables.net/responsive/2.2.9/css/responsive.bootstrap.min.css" />
+
+<link rel="stylesheet" href="https://cdn.datatables.net/buttons/2.2.2/css/buttons.dataTables.min.css">
+
+<!-- =====================date time picker css==================-->
+<!-- ---------ONLINE----------------- -->
+<!-- <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css"> -->
+<!-- ---------ONLINE END----------------- -->
+<!-- ---------OFLINE----------------- -->
+<link href="{% static 'admin_mguif/css/flatpickr.min.css' %}" rel="stylesheet" type="text/css" />
+<!-- ---------OFLINE END----------------- -->
+<!-- =====================date time picker css END==================-->
+
+<link href="{% static 'admin_mguif/css/app.min.css' %}" rel="stylesheet" type="text/css" />
+
+<div class="main-content">
+    <div id="removeNotificationModal" class="page-content">
+        <div class="container-fluid">
+            <div class="row">
+                <div class="col-12">
+                    <div class="page-title-box d-sm-flex align-items-center justify-content-between">
+                        <h4 class="mb-sm-0">CAREER APPLICANTS</h4>
+
+                        <div class="page-title-right">
+                            <ol class="breadcrumb m-0">
+                                <li class="breadcrumb-item"><a href="#">Home</a></li>
+                                <li class="breadcrumb-item active">Career</li>
+                                <li class="breadcrumb-item active">Applicants</li>
+                            </ol>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-lg-12">
+                    <div class="card">
+                        <div class="card-header">
+                            <h5 class="card-title mb-0">APPLICATIONS</h5>
+                        </div>
+                        <!-- ===========================Message Box In HTML============================= -->
+                        <div class="row">
+                            <div class="col-lg-12 d-flex justify-content-end">
+                                {% if messages %}
+                                    {% for message in messages %}
+                                    <div class="alert alert-{% if message.tags == 'error' %}danger{% else %}{{ message.tags }}{% endif %} alert-dismissible fade show collapse" role="alert">
+                                        {{ message|safe }}
+                                        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                                    </div>
+                                    {% endfor %}
+                                {% endif %}
+                            </div>
+                        </div>
+                        <!-- ========================Message Box End===================================== -->
+                        <div class="card-body ">
+                            <!-- =======ROW========== -->
+                            <!-- <form class="row g-3 needs-validation" novalidate=""  method="post" action="{% url 'careerregistredapplicantssearch' %}">
+                                {% csrf_token %}
+                                <div class="row align-items-center">
+                                    <div class="col-lg-3 col-md-6">
+                                        <div class="mb-3" style="margin-top: 27px;">
+                                            <select class="form-control" name="searchposition" required>
+                                                <option value="" selected disabled>Select a position</option>
+                                                <option value="Accounting Assistant">Accounting Assistant</option>
+                                                <option value="Network Engineer">Network Engineer</option>
+                                            </select>
+                                        </div>
+                                        <div class="invalid-feedback">
+                                            Looks good!
+                                        </div>
+                                    </div>
+                                    <div class="col-lg-3 col-md-6">
+                                        <div class="mt-2 d-flex flex-wrap align-items-center gap-2">
+                                            <button class="dt-button buttons-copy buttons-html5" type="submit" ><span><i class="ri-search-2-line align-bottom me-1"></i>Search</span></button>
+                                            <a class="dt-button buttons-copy buttons-html5" href="#" ><span><i class="ri-article-line  align-bottom me-1"></i>Custom CSV</span></a>
+                                        </div>
+                                    </div>
+                                </div>
+                            </form> -->
+
+                            <form class="row g-3 needs-validation" method="post" action="{% url 'careerregistredapplicantssearch' %}" novalidate>
+                                {% csrf_token %}
+                                <div class="col-md-2">
+                                    <!-- <label for="validationCustom04" class="form-label">State</label> -->
+                                    <label for="validationCustom04">Position*</label>
+                                    <select class="form-select" name="searchposition" id="validationCustom04" required="">
+                                        <option value="" selected disabled>Select a position</option>
+                                        <option value="DEVELOPMENT (Internship)">Development (Internship)</option>
+                                        <option value="TESTER (Internship)">Tester (Internship)</option>
+                                        <option value="UI/UX DESIGNER (Internship)">UI/UX Designer (Internship)</option>
+                                        <option value="Technical Assistant (AV Recording)">Technical Assistant (AV Recording)</option>
+                                        <option value="Technical Assistant (AV Editing)">Technical Assistant (AV Editing)</option>
+                                        <option value="Accounting Assistant">Accounting Assistant</option>
+                                        <option value="Network Engineer">Network Engineer</option>
+                                    </select>
+                                    <div class="invalid-feedback">
+                                        Please select a position
+                                    </div>
+                                </div>
+                                <div class="col-sm-2 form-group">
+                                    <label for="Date">Start Date</label>
+                                    <input type="Date" name="searchstartdate" class="form-control" id="Date" placeholder="">
+                                    <div class="invalid-feedback">
+                                        Please Provide a valid date
+                                    </div>
+                                </div>
+                                <div class="col-sm-2 form-group">
+                                    <label for="Date">End Date</label>
+                                    <input type="Date" name="searchenddate" class="form-control" id="Date" placeholder="">
+                                    <div class="invalid-feedback">
+                                        Please Provide a valid date
+                                    </div>
+                                </div>
+                                <div class="col-md-6 mt-5">
+                                    <div class="d-flex flex-wrap align-items-center gap-2">
+                                        <button class="dt-button buttons-copy buttons-html5" type="submit" name="btn_custom_search" ><span><i class="ri-search-2-line align-bottom me-1"></i>Search</span></button>
+                                        <button class="dt-button buttons-copy buttons-html5" type="submit" name="btn_custom_csv"><span><i class="ri-article-line  align-bottom me-1"></i>Custom CSV</span></button>
+                                        <a class="dt-button buttons-copy buttons-html5 float-end" aria-controls="buttons-datatables" href="{% url 'careerregistredapplicantsexportcsv' %}" title="Export all applicants"><span>CSV-ALL</span></a>
+                                        <a href="{% url 'careerregistredapplicants' %}" class="btn btn-light avatar-xs rounded-circle float-end" style="margin-right: 10px;" title="Reload all"><span class="avatar-title bg-transparent text-reset"><i class="bx bx-refresh "></i></span></a>
+                                    </div>
+                                </div>
+                            </form>
+
+                            
+                            <div class="d-flex col-lg-12 mt-2">
+                                <div class="col-lg-4">
+                                    <button type="button" class="btn btn-primary btn-sm">
+                                        Page No: <span class="badge bg-success ms-1">{{ all_applicants.number }}</span>
+                                    </button>
+                                </div>
+                                <div class="col-lg-8">
+                                    <div class="d-flex justify-content-lg-end justify-content-md-end justify-content-sm-end justify-content-center"> <!-- Add this div and classes for alignment -->
+                                        <input type="text" class="search-input" placeholder="Search here" oninput="filterTable('table1', this.value)">
+                                    </div>
+                                    
+                                </div>
+
+                            </div>
+                           
+
+
+                            <div class="mt-20" style="margin-top: 20px;">
+                                <!-- <table id="model-datatables" class="table table-bordered nowrap table-striped align-middle" style="width:100%"> -->
+                                <table id="table1" class="table table-bordered nowrap table-striped align-middle" style="width:100%">
+                                    <thead>
+                                        <tr>
+                                            <th>SR No.</th>
+                                            <th>Application ID</th>
+                                            <th>Position Applied</th>
+                                            <th>Applied Date</th>
+                                            <th>Name</th>
+                                            <th>Email</th>
+                                            <th>Informations</th>
+                                            <th>CV</th>
+                                            <th>Action</th>
+                                        </tr>
+                                    </thead>
+
+                                    <tbody>
+                                        {% for i in all_applicants %}
+                                        <tr>
+                                            <td>{{forloop.counter}}</td>
+                                            <td>{{i.cr_aplnt_application_id}}</td>
+                                            <td>{{i.cr_aplnt_applied_position}}</td>
+                                            <td>{{i.cr_applicant_applied_date_time}}</td>
+                                            <td>{{i.cr_aplnt_first_name}} {{i.cr_aplnt_middle_name}} {{i.cr_aplnt_last_name}}</td>
+                                            <td>{{i.cr_aplnt_email}}</td>
+                                            <td>
+                                                <a href="#" class="link-info fs-15"><i class="ri-cellphone-fill ri-lg" title="Mobile Number : {{i.cr_aplnt_mobile}}"></i></a>
+                                                <a href="#" class="link-info fs-15"><i class="ri-calendar-todo-fill ri-lg" title="Date of Birth : {{i.cr_aplnt_dob}}"></i></a>
+                                                <a href="#" class="link-info fs-15"><i class="ri-bookmark-3-line ri-lg" title="Year of experience : {{i.cr_aplnt_experience}}"></i></a>
+                                                
+                                            </td>
+                                            <td>
+                                                <a href="../{{i.cr_aplnt_cv_url}}" class="link-info fs-15" target="_blank"><span class="badge badge-outline-primary">View</span></a>
+                                            </td>
+                                            <td>
+                                                <div class="hstack gap-3 flex-wrap">
+                                                    <a href="#" class="link-{% if i.cr_applicant_selection_status == 'SELECTED' %}success{% elif i.cr_applicant_selection_status == 'NOT SELECTED' %}danger{% else %}dark{% endif %} fs-15" data-bs-toggle="modal" data-bs-target="#ChangeStatusModal{{i.pk}}">
+                                                        <i class="{% if i.cr_applicant_selection_status == 'SELECTED' %}ri-task-line{% elif i.cr_applicant_selection_status == 'NOT SELECTED' %}mdi mdi-close-box-outline{% else %}mdi mdi-close-box-outline{% endif %} ri-lg" title="Status : Selected or Not"></i></a>
+                                                    <a href="#" class="link-warning fs-15" data-bs-toggle="modal" data-bs-target="#SendEmailModal{{i.pk}}"><i class="ri-mail-send-fill ri-lg" title="Send mail to applicant"></i></a>
+                                                    <a href="#" class="link-primary fs-15" data-bs-toggle="modal" data-bs-target="#bs-example-modal-xl-sino-view{{i.pk}}"><i class="ri-more-fill ri-lg" title="View All Informations"></i></a>
+					                                <a href="#" class="link-danger fs-15"><i class="ri-delete-bin-2-fill" data-bs-toggle="modal" data-bs-target="#bs-example-modal-center-sino-delete{{i.pk}}" title="Delete the application"></i></a>        
+					                                
+					                        </div>
+                                            </td>
+                                        </tr>
+                                        <!-- ============================MODELS======================================== -->
+                                        <!--===================Change Status==================== -->
+                                        <div id="ChangeStatusModal{{i.pk}}" class="modal fade bs-example-modal-lg" tabindex="-1" role="dialog" aria-labelledby="" aria-hidden="true">
+                                        <!-- <div id="SendEmailModal{{i.hpc_user_pk}}" class="modal fade bs-example-modal-xl show" tabindex="-1" aria-labelledby="myModalLabel" aria-hidden="true" role="dialog" style="display: block;"> -->
+                                            <div class="modal-dialog modal-dialog-centered modal-sm">
+                                                <div class="modal-content model-border-none">
+                                                    <div class="modal-header model-custom-bg">
+                                                        <h5 class="modal-title mb-3" id="myExtraLargeModalLabel">Change Shortlist Status</h5>
+                                                        <button type="button" class="btn-close model-close-btn mb-3" data-bs-dismiss="modal" aria-label="Close"></button>
+                                                    </div>
+                                                    <div class="modal-body">
+                                                        <form action="{% url 'careerapplicantstatus' %}" method="post">
+                                                            {% csrf_token %}
+                                                            <div class="row g-3">
+                                                                
+                                                                <div class="col-xxl-12 mt-4">
+                                                                    <label class="form-label">Application Number</label>
+                                                                    <input type="text" class="form-control" name="candidate_status_application_number" value="{{i.cr_aplnt_application_id}}" disabled>
+                                                                </div>
+                                                                <div class="col-xxl-12">
+                                                                    <div>
+                                                                        <label class="form-label">Change Status</label>
+                                                                        <select class="form-select" id="drpdwn-interviewmode{{ i.pk }}" name="candidate_status" required="">
+                                                                            <option value="" disabled selected>Select</option>
+                                                                            <option value="SELECTED">SELECTED</option>
+                                                                            <option value="NOT SELECTED">NOT SELECTED</option>
+                                                                        </select>
+                                                                        <input type="hidden" name="candidate_status_change_id" value="{{i.pk}}">
+                                                                    </div>
+                                                                </div>
+                                                                <div class="col-xxl-12 row mt-4">
+                                                                    <div class="col-md-6">
+                                                                        <label class="form-label">Current Status</label>
+                                                                    </div>
+                                                                    <div class="col-md-6">
+                                                                        <span class="badge text-bg-{% if i.cr_applicant_selection_status == 'SELECTED' %}success{% elif i.cr_applicant_selection_status == 'NOT SELECTED' %}danger{% else %}dark{% endif %}">
+                                                                            {% if i.cr_applicant_selection_status == 'SELECTED' %}SELECTED{% elif i.cr_applicant_selection_status == 'NOT SELECTED' %}NOT SELECTED{% else %}None{% endif %}
+                                                                        </span>
+                                                                    </div>
+                                                                </div>
+                                                                <!--end col-->
+                                                                <div class="col-lg-12">
+                                                                    <div class="hstack gap-2 justify-content-end">
+                                                                        <button type="button" class="btn btn-light" data-bs-dismiss="modal">Close</button>
+                                                                        <button type="submit" class="btn btn-primary">Save</button>
+                                                                        <input type="hidden" name="current_url" value="{{ request.build_absolute_uri }}">
+                                                                    </div>
+                                                                </div>
+                                                                <!--end col-->
+                                                            </div>
+                                                            <!--end row-->
+                                                        </form>
+                                                    </div>
+                                                    <div class="modal-footer model-custom-bg">
+                                                    </div>
+                        
+                                                </div><!-- /.modal-content -->
+                                            </div>
+                                        </div>
+                                        <!--===================Change Status==================== -->
+                                        <!--===================SEND CREDENTIALS TO USER AS EMAIL==================== -->
+                                        <div id="SendEmailModal{{i.pk}}" class="modal fade bs-example-modal-lg" tabindex="-1" role="dialog" aria-labelledby="" aria-hidden="true">
+                                        <!-- <div id="SendEmailModal{{i.hpc_user_pk}}" class="modal fade bs-example-modal-xl show" tabindex="-1" aria-labelledby="myModalLabel" aria-hidden="true" role="dialog" style="display: block;"> -->
+                                            <div class="modal-dialog modal-dialog-centered modal-xl">
+                                                <div class="modal-content model-border-none">
+                                                    <div class="modal-header model-custom-bg">
+                                                        <h5 class="modal-title mb-3" id="myExtraLargeModalLabel">Send credentials to user via email</h5>
+                                                        <button type="button" class="btn-close model-close-btn mb-3" data-bs-dismiss="modal" aria-label="Close"></button>
+                                                    </div>
+                                                    <div class="modal-body">
+                                                        
+                                                        <form action="{% url 'shortlistmailsend' %}" onsubmit="submitForm()" method="post">
+                                                            {% csrf_token %}
+                                                            <div class="row g-3">
+                                                                <div class="col-xxl-12">
+                                                                    <div>
+                                                                        <label class="form-label">Subject</label>
+                                                                        <input type="text" class="form-control" value="Interview Call Letter" disabled>
+                                                                    </div>
+                                                                </div>
+                                                                <div class="col-xxl-12">
+                                                                    <div>
+                                                                        <div class="form-control" style="opacity: 0.8;background-color: #eff2f7; color: #000000;" id="VertimeassageInput" rows="15">
+                                                                            Dear {{i.cr_aplnt_first_name}},<br><br>
+                                                                            Greetings from MGU Innovation Foundation...<br><br>
+                                                                            You have been shortlisted for the interview (Technical Round), to the post of <strong>{{i.cr_aplnt_applied_position}}</strong> as per the notification. Please report at MGU Innovation Foundation office, 
+                                                                            Mahatma Gandhi University Campus, Athirampuzha, Kottayam <br><br>
+                                                                            Interview Date : <label id="lbl-date{{ i.pk }}">"dd-mm-yy"</label><br>
+                                                                            Reporting time : <label id="lbl-rpttime{{ i.pk }}">"time"</label><br>
+                                                                            Interview time : <label id="lbl-time{{ i.pk }}">"time"</label><br>
+                                                                            Interview Mode : <label id="lbl-interviewmode{{ i.pk }}">"Offline"</label><br><br>
+                                                                            Thanks & Regards,<br>
+                                                                            HR<br>
+                                                                            MGU Innovation Foundation (MGUIF)<br>
+                                                                            MG University Campus, Kottayam, Kerala<br>
+                                                                            Tel Ph: 04812992684<br><br>
+                                                                            <p class="font-italic">Note : If you have any queries, please feel free to contact us</p>
+                                                                        </div>
+                                                                        <input type="hidden" name="email_applicant_firstname" value="{{i.cr_aplnt_first_name}}">
+                                                                        <input type="hidden" name="email_applicant_apply_position" value="{{i.cr_aplnt_applied_position}}">
+                                                                        <input type="hidden" name="email_applicant_emailid" value="{{i.cr_aplnt_email}}">
+
+                                                                    </div>
+                                                                </div>
+                                                                <div class="col-xxl-3">
+                                                                    <div>
+                                                                        <label class="form-label">Interview Date</label>
+                                                                        <!-- <input type="date" id="txt-date{{ i.pk }}" class="form-control" value="" required onchange="updateLabel('{{ i.pk }}')" > -->
+                                                                        <input type="text" class="form-control" id="txt-date{{ i.pk }}" name="cadidate_interview_date" data-provider="flatpickr" data-date-format="d M, Y" data-deafult-date="today" data-min-date="today" onchange="updateLabel('{{ i.pk }}')" required>
+                                                                    </div>
+                                                                </div>
+                                                                <div class="col-xxl-3">
+                                                                    <div>
+                                                                        <label class="form-label">Reporting Time</label>
+                                                                        <input type="text" id="txt-reportingtime{{ i.pk }}" name="cadidate_reporting_time" class="form-control" data-provider="timepickr" data-time-inline="00:00" value="" onchange="updateReportingTimeLabel('{{ i.pk }}')"  required>
+                                                                    </div>
+                                                                </div>
+                                                                <div class="col-xxl-3">
+                                                                    <div>
+                                                                        <label class="form-label">Interview Time</label>
+                                                                        <input type="text" id="txt-interviewtime{{ i.pk }}" name="cadidate_interview_time" class="form-control" data-provider="timepickr" data-time-inline="00:00" value="" onchange="updateTimeLabel('{{ i.pk }}')" required>
+                                                                    </div>
+                                                                </div>
+                                                                
+
+                                                                <div class="col-xxl-3">
+                                                                    <div>
+                                                                        <label class="form-label">Mode of interview</label>
+                                                                        <select class="form-select" id="drpdwn-interviewmode-mail{{ i.pk }}" name="cadidate_interview_mode" aria-label="Default select example" onchange="updateInterviewModeLabel('{{ i.pk }}')" required="">
+                                                                            <option value="" selected disabled>Select</option>
+                                                                            <option value="ONLINE">ONLINE</option>
+                                                                            <option value="OFFLINE (Be Present at office)">OFFLINE (Be Present at office)</option>
+                                                                        </select>
+                                                                    </div>
+                                                                </div>
+                                                                <!--end col-->
+                                                                <div class="col-lg-12">
+                                                                    <div class="hstack gap-2 justify-content-end">
+                                                                        <button type="button" class="btn btn-light" data-bs-dismiss="modal">Close</button>
+                                                                        <button type="submit" id="submitBtn" class="btn btn-primary">Send<span></span></button>
+
+                                                                    </div>
+                                                                </div>
+                                                                <!--end col-->
+                                                            </div>
+                                                            <!--end row-->
+                                                        </form>
+                                                    </div>
+                                                    <div class="modal-footer model-custom-bg">
+                                                    </div>
+                        
+                                                </div><!-- /.modal-content -->
+                                            </div>
+                                        </div>
+                                        <!--===================SEND CREDENTIALS TO USER AS EMAIL END==================== -->
+                                        <!--  =============Extra Large modal FOR VIEW MORE========== -->
+                                        <div class="modal fade bs-example-modal-xl-sino-view" id="bs-example-modal-xl-sino-view{{i.pk}}" tabindex="-1" role="dialog" aria-labelledby="myExtraLargeModalLabel1" aria-hidden="true">
+                                        <!-- <div class="modal fade bs-example-modal-xl-sino-view show" tabindex="-1" aria-labelledby="myExtraLargeModalLabel1" aria-modal="true" role="dialog" style="display: block;"> -->
+                                            <div class="modal-dialog modal-dialog-centered modal-xl">
+                                                <div class="modal-content model-border-none">
+                                                    <div class="modal-header model-custom-bg">
+                                                        <h5 class="modal-title mb-3" id="myExtraLargeModalLabel">Application Details</h5>
+                                                        <button type="button" class="btn-close model-close-btn mb-3" data-bs-dismiss="modal" aria-label="Close"></button>
+                                                    </div>
+                                                    <div class="modal-body">
+                                                        <form>
+                                                            <div class="row g-3">
+                                                                <div class="row g-3">
+                                                                    <div class="col-xxl-3">
+                                                                        <div>
+                                                                            <label class="form-label">First Name</label>
+                                                                            <input type="text" class="form-control" value="{{i.cr_aplnt_first_name}}" disabled>
+                                                                        </div>
+                                                                    </div>
+                                                                    <div class="col-xxl-3">
+                                                                        <div>
+                                                                            <label class="form-label">Middle Name</label>
+                                                                            <input type="text" class="form-control" value="{{i.cr_aplnt_middle_name}}" disabled>
+                                                                        </div>
+                                                                    </div>
+                                                                    <div class="col-xxl-3">
+                                                                        <div>
+                                                                            <label class="form-label">Last Name</label>
+                                                                            <input type="text" class="form-control" value="{{i.cr_aplnt_last_name}}" disabled>
+                                                                        </div>
+                                                                    </div>
+                                                                </div>
+                                                                
+                                                                <div class="col-xxl-3">
+                                                                    <div>
+                                                                        <label class="form-label">APPLICATION ID</label>
+                                                                        <input type="text" class="form-control" value="{{i.cr_aplnt_application_id}}" disabled>
+                                                                    </div>
+                                                                </div>
+                                                                <div class="col-xxl-3">
+                                                                    <div>
+                                                                        <label class="form-label">Applied position</label>
+                                                                        <input type="text" class="form-control" value="{{i.cr_aplnt_applied_position}}" disabled>
+                                                                    </div>
+                                                                </div>
+                                                                <div class="col-xxl-3">
+                                                                    <div>
+                                                                        <label class="form-label">Applicant Email</label>
+                                                                        <input type="text" class="form-control" value="{{i.cr_aplnt_email}}" disabled>
+                                                                    </div>
+                                                                </div>
+                                                                <div class="col-xxl-3">
+                                                                    <div>
+                                                                        <label class="form-label">Applicant Mobile</label>
+                                                                        <input type="text" class="form-control" value="{{i.cr_aplnt_mobile}}" disabled>
+                                                                    </div>
+                                                                </div>
+                                                                
+                                                                <div class="col-xxl-3">
+                                                                    <div>
+                                                                        <label class="form-label">Year of experience</label>
+                                                                        <input type="text" class="form-control" value="{{i.cr_aplnt_experience}}" disabled>
+                                                                    </div>
+                                                                </div>
+                                                                <div class="col-xxl-3">
+                                                                    <div>
+                                                                        <label class="form-label">Date of birth</label>
+                                                                        <input type="text" class="form-control" value="{{i.cr_aplnt_dob}}" disabled>
+                                                                    </div>
+                                                                </div>
+                                                                <div class="col-xxl-3">
+                                                                    <div>
+                                                                        <label class="form-label">Gender</label>
+                                                                        <input type="text" class="form-control" value="{{i.cr_aplnt_gender}}" disabled>
+                                                                    </div>
+                                                                </div>
+                                                                <!--end col-->
+                                                            
+                                                                <div class="card-header align-items-center d-flex">
+                                                                    <h4 class="card-title flex-grow-1 mt-20">SKILLS</h4>
+                                                                </div>
+                        
+                                                                <div class="col-xxl-3">
+                                                                    <div>
+                                                                        <label class="form-label">Skill-1</label>
+                                                                        <input type="text" class="form-control" value="{{i.cr_applicant_skill_1}}" placeholder="SINO" disabled>
+                                                                    </div>
+                                                                </div>
+                                                                <div class="col-xxl-3">
+                                                                    <div>
+                                                                        <label class="form-label">Skill-2</label>
+                                                                        <input type="text" class="form-control" value="{{i.cr_applicant_skill_2}}" placeholder="VARGHESE" disabled>
+                                                                    </div>
+                                                                </div>
+                                                                <div class="col-xxl-3">
+                                                                    <div>
+                                                                        <label class="form-label">Skill-3</label>
+                                                                        <input type="text" class="form-control" value="{{i.cr_applicant_skill_3}}" placeholder="THOMAS" disabled>
+                                                                    </div>
+                                                                </div>
+                                                                <div class="col-xxl-3">
+                                                                    <div>
+                                                                        <label class="form-label">Skill-4</label>
+                                                                        <input type="text" class="form-control" value="{{i.cr_applicant_skill_4}}" placeholder="THOMAS" disabled>
+                                                                    </div>
+                                                                </div>
+                                                                <div class="col-xxl-3">
+                                                                    <div>
+                                                                        <label class="form-label">Skill-5</label>
+                                                                        <input type="text" class="form-control" value="{{i.cr_applicant_skill_5}}" placeholder="THOMAS" disabled>
+                                                                    </div>
+                                                                </div>
+                                                                <div class="col-xxl-3">
+                                                                    <div>
+                                                                        <label class="form-label">Skill-6</label>
+                                                                        <input type="text" class="form-control" value="{{i.cr_applicant_skill_6}}" placeholder="THOMAS" disabled>
+                                                                    </div>
+                                                                </div>
+                                                                <div class="col-xxl-3">
+                                                                    <div>
+                                                                        <label class="form-label">Skill-7</label>
+                                                                        <input type="text" class="form-control" value="{{i.cr_applicant_skill_7}}" placeholder="THOMAS" disabled>
+                                                                    </div>
+                                                                </div>
+                                                                <div class="col-xxl-3">
+                                                                    <div>
+                                                                        <label class="form-label">Skill-8</label>
+                                                                        <input type="text" class="form-control" value="{{i.cr_applicant_skill_8}}" placeholder="THOMAS" disabled>
+                                                                    </div>
+                                                                </div>
+                                                                <div class="col-xxl-3">
+                                                                    <div>
+                                                                        <label class="form-label">Skill-9</label>
+                                                                        <input type="text" class="form-control" value="{{i.cr_applicant_skill_9}}" placeholder="THOMAS" disabled>
+                                                                    </div>
+                                                                </div>
+                                                                <div class="col-xxl-3">
+                                                                    <div>
+                                                                        <label class="form-label">Skill-10</label>
+                                                                        <input type="text" class="form-control" value="{{i.cr_applicant_skill_10}}" placeholder="THOMAS" disabled>
+                                                                    </div>
+                                                                </div>
+                                                                <div class="card-header align-items-center d-flex">
+                                                                    <h4 class="card-title mb-30 flex-grow-1">OTHER DETAILS</h4>
+                                                                </div>
+                                                                <div class="col-xxl-4">
+                                                                    <div>
+                                                                        <label class="form-label">Application Submitted Date & Time</label>
+                                                                        <input type="text" class="form-control" value="{{i.cr_applicant_applied_date_time}}"  placeholder="Red Hat" disabled>
+                                                                    </div>
+                                                                </div>
+                                                                <div class="col-xxl-3">
+                                                                    <div class="col-xxl-12">
+                                                                        <label class="form-label">Curriculum Vitae (CV) </label>
+                                                                    </div>
+                                                                    <div class="col-xxl-12">
+                                                                        {% if i.cr_aplnt_cv_url == 'Curriculum Vitae is not uploaded by applicant' %}<span class="badge badge-outline-danger">No File</span>
+                                                                        {% else %}<a href="../{{i.cr_aplnt_cv_url}}" target="_blank"><span class="badge badge-outline-primary">View</span></a>{% endif %}
+                                                                    </div>
+
+                                                                    <!-- <td>{% if i.cr_aplnt_cover_letter_url == 'Covering letter is not uploaded by applicant' %}<p>No File</p>{% else %} <a href="../{{i.cr_aplnt_cover_letter_url}}" target="_blank">View</a>{% endif %}</td> -->
+                                                                
+                                                                </div>
+                                                                <div class="col-xxl-3">
+                                                                    <div class="col-xxl-12">
+                                                                        <label class="form-label">Covering Letter </label>
+                                                                    </div>
+                                                                    <div class="col-xxl-12">
+                                                                        {% if i.cr_aplnt_cover_letter_url == 'Covering letter is not uploaded by applicant' %}<span class="badge badge-outline-danger">No File</span>
+                                                                        {% else %}<a href="../{{i.cr_aplnt_cover_letter_url}}" target="_blank"><span class="badge badge-outline-primary">View</span></a>{% endif %}
+                                                                    </div>
+
+                                                                    <!-- <td>{% if i.cr_aplnt_cover_letter_url == 'Covering letter is not uploaded by applicant' %}<p>No File</p>{% else %} <a href="../{{i.cr_aplnt_cover_letter_url}}" target="_blank">View</a>{% endif %}</td> -->
+                                                                
+                                                                </div>
+                                                                
+                                                                <!--end col-->
+                                                                <div class="col-lg-12">
+                                                                    <div class="hstack gap-2 justify-content-end">
+                                                                        <button type="button" class="btn btn-primary" data-bs-dismiss="modal">Close</button>
+                                                                        <!-- <button type="button" class="btn btn-primary">OK</button> -->
+                                                                    </div>
+                                                                </div>
+                                                                <!--end col-->
+                                                            </div>
+                                                            <!--end row-->
+                                                        </form>
+                                                    </div>
+                                                    <div class="modal-footer model-custom-bg">
+                                                    </div>
+                                                </div><!-- /.modal-content -->
+                                            </div><!-- /.modal-dialog -->
+                                        </div><!-- /.modal -->   
+                                        <!--  ===========Extra Large modal FOR VIEW MORE END========= -->
+                                        <!--  ===========Extra Large modal FOR DELETE========= -->
+                                        <div class="modal fade bs-example-modal-center-sino-delete" id="bs-example-modal-center-sino-delete{{i.pk}}" tabindex="-1" role="dialog" aria-labelledby="mySmallModalLabel" aria-hidden="true">
+                                            <form action="{% url 'careerapplicantdelete' %}" method="post">
+                                            {% csrf_token %}
+                                            <div class="modal-dialog modal-dialog-centered">
+                                                <div class="modal-content">
+                                                    <div class="modal-header">
+                                                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                                                    </div>
+                                                    <div class="modal-body text-center p-5">
+                                                        <lord-icon src="https://cdn.lordicon.com/gsqxdxog.json" trigger="loop" colors="primary:#121331,secondary:#08a88a" style="width:120px;height:120px"></lord-icon>
+                                                        <div class="mt-4">
+                                                            <h4 class="mb-3">Do you want to remove the Item..?</h4>
+                                                            <p class="text-muted mb-4"> Name : {{i.cr_aplnt_first_name}} {{i.cr_aplnt_middle_name}} {{i.cr_aplnt_last_name}}</p>
+                                                            <p class="text-muted mb-4"> Application id : {{i.cr_aplnt_application_id}}</p>
+                                                            
+                                                            <input type="hidden" name="deletepackageid" value="{{i.id}}">
+                                                            <div class="hstack gap-2 justify-content-center">
+                                                                <button type="button" class="btn btn-light" data-bs-dismiss="modal">Close</button>
+                                                                <button type="submit" class="btn btn-danger" data-bs-dismiss="modal">Yes</button>
+                                                                <!-- <a href="javascript:void(0);" class="btn btn-danger">Yes</a> -->
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div><!-- /.modal-content -->
+                                            </div><!-- /.modal-dialog -->
+                                            </form>
+                                        </div><!-- /.modal -->
+                                        <!--  ===========Extra Large modal FOR DELETE END========= -->
+                                        <!-- ============================MODELS======================================== -->
+                                        {% endfor %}
+                                    </tbody>
+                                </table>
+                            </div>
+
+                            <div class="d-flex col-lg-12">
+                                <div class="col-6">
+                                    <div>
+                                        <label>Total Entry: {{ all_applicants.paginator.count }}</label>
+                                    </div>
+                                </div>
+                                <div class="col-6">
+                                    <nav aria-label="Page navigation example">
+                                        <ul class="pagination justify-content-end">
+                                            {% if all_applicants.has_previous %}
+                                                <li class="page-item"><a class="page-link" href="?page={{ all_applicants.previous_page_number }}&search_position={{ search_position }}">Previous</a></li>
+                                            {% else %}
+                                                <li class="page-item disabled"><span class="page-link">Previous</span></li>
+                                            {% endif %}
+                                            {% for num in all_applicants.paginator.page_range %}
+                                                {% if all_applicants.number == num %}
+                                                    <li class="page-item active"><span class="page-link">{{ num }}</span></li>
+                                                {% else %}
+                                                    <li class="page-item"><a class="page-link" href="?page={{ num }}&search_position={{ search_position }}">{{ num }}</a></li>
+                                                {% endif %}
+                                            {% endfor %}
+                                            {% if all_applicants.has_next %}
+                                                <li class="page-item"><a class="page-link" href="?page={{ all_applicants.next_page_number }}&search_position={{ search_position }}">Next</a></li>
+                                            {% else %}
+                                                <li class="page-item disabled"><span class="page-link">Next</span></li>
+                                            {% endif %}
+                                        </ul>
+                                    </nav>
+                                </div>
+                            </div>
+
+                            
+                            
+
+                        </div>
+                    </div>
+                </div>
+            </div><!--end row-->  
+
+            <!-- ==================MODELS SAMPLES====================== -->
+            <div>
+                <!--  Extra Large modal FOR Status -->
+                <div class="modal fade bs-example-modal-center-sino-status" id="bs-example-modal-center-sino-status" tabindex="-1" aria-labelledby="exampleModalgridLabel">
+                <!-- <div class="modal fade bs-example-modal-center-sino-status show" tabindex="-1" aria-labelledby="exampleModalgridLabel" aria-modal="true" role="dialog" style="display: block;"> -->
+                    <div class="modal-dialog modal-dialog-centered">
+                        <div class="modal-content model-border-none">
+                            <div class="modal-header model-custom-bg">
+                                <h5 class="modal-title mb-3" id="exampleModalgridLabel">Status</h5>
+                                <button type="button" class="btn-close model-close-btn mb-3" data-bs-dismiss="modal" aria-label="Close"></button>
+                            </div>
+                            <div class="modal-body">
+                                <form  method="post" action="../hpc_application_status_change/{{i.pk}}" enctype="multipart/form-data">
+                                    {% csrf_token %}
+                                    <div class="row g-3">
+                                        <div class="col-xxl-6">
+                                            <div>
+                                                <label class="form-label">ID</label>
+                                                <input type="text" class="form-control" value="{{i.user_application_id}}" disabled>
+                                            </div>
+                                        </div>
+                                        <!--end col-->
+                                        <div class="col-xxl-6">
+                                            <div>
+                                                <label class="form-label">Name</label>
+                                                <input type="text" class="form-control" value="{{i.first_name}} {{i.middle_name}} {{i.last_name}}" disabled>
+                                            </div>
+                                        </div>
+                                        <!--end col-->
+
+                                        <div class="col-xxl-6">
+                                            <div>
+                                                <label class="form-label">Current Status</label>
+                                                <input type="text" class="form-control" value="{{i.user_application_status}}" disabled>
+                                            </div>
+                                        </div>
+                                        <div class="col-xxl-6">
+                                            <div>
+                                                <label class="form-label">Update Status</label>
+                                                <select class="form-select" name="applicationstatus" id="statusdropdown{{i.pk}}" onchange="toggleTextArea('statusdropdown{{i.pk}}','{{i.pk}}')" required> 
+                                                    <option value="">Select</option>
+                                                    <option value="Under Process">Under Process</option>
+                                                    <option value="Hold">Hold</option>
+                                                    <option value="Approved">Approved</option>
+                                                    <option value="Reject">Reject</option>
+                                                </select>
+                                            </div>
+                                        </div>
+                                        <div class="col-xxl-12">
+                                            <div>
+                                                <textarea type="text" class="form-control hidden" name="applicationremark" id="statustextarea{{i.pk}}" style="height: 150px;" placeholder="REMARKS SEND TO USER" disabled></textarea>
+                                            </div>
+                                        </div>
+
+                                        <!--end col-->
+                                        <div class="col-lg-12">
+                                            <div class="hstack gap-2 justify-content-end">
+                                                <button type="button" class="btn btn-light" data-bs-dismiss="modal">Close</button>
+                                                <button type="submit" class="btn btn-primary">Update</button>
+                                            </div>
+                                        </div>
+                                        <!--end col-->
+                                    </div>
+                                    <!--end row-->
+                                </form>
+                            </div>
+                            <div class="modal-footer model-custom-bg">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!--  Extra Large modal FOR VIEW -->
+                <div class="modal fade bs-example-modal-xl-sino-view1" tabindex="-1" role="dialog" aria-labelledby="myExtraLargeModalLabel1" aria-hidden="true">
+                <!-- <div class="modal fade bs-example-modal-xl-sino-view show" tabindex="-1" aria-labelledby="myExtraLargeModalLabel1" aria-modal="true" role="dialog" style="display: block;"> -->
+                    <div class="modal-dialog modal-dialog-centered modal-xl">
+                        <div class="modal-content model-border-none">
+                            <div class="modal-header model-custom-bg">
+                                <h5 class="modal-title mb-3" id="myExtraLargeModalLabel">Application Details</h5>
+                                <button type="button" class="btn-close model-close-btn mb-3" data-bs-dismiss="modal" aria-label="Close"></button>
+                            </div>
+                            <div class="modal-body">
+                                <form>
+                                    <div class="row g-3">
+                                        <div class="col-xxl-4">
+                                            <div>
+                                                <label class="form-label">APPLICATION ID</label>
+                                                <input type="text" class="form-control"  placeholder="VLZ-452" disabled>
+                                            </div>
+                                        </div>
+                                        <!--end col-->
+                                    
+                                        <div class="card-header align-items-center d-flex">
+                                            <h4 class="card-title flex-grow-1 mt-20">SKILLS</h4>
+                                        </div>
+
+                                        <div class="col-xxl-4">
+                                            <div>
+                                                <label class="form-label">Skill-1</label>
+                                                <input type="text" class="form-control" placeholder="SINO" disabled>
+                                            </div>
+                                        </div>
+                                        <div class="col-xxl-4">
+                                            <div>
+                                                <label class="form-label">Skill-2</label>
+                                                <input type="text" class="form-control" placeholder="VARGHESE" disabled>
+                                            </div>
+                                        </div>
+                                        <div class="col-xxl-4">
+                                            <div>
+                                                <label class="form-label">Skill-3</label>
+                                                <input type="text" class="form-control" placeholder="THOMAS" disabled>
+                                            </div>
+                                        </div>
+                                        <div class="col-xxl-4">
+                                            <div>
+                                                <label class="form-label">Skill-4</label>
+                                                <input type="text" class="form-control" placeholder="THOMAS" disabled>
+                                            </div>
+                                        </div>
+                                        <div class="col-xxl-4">
+                                            <div>
+                                                <label class="form-label">Skill-4</label>
+                                                <input type="text" class="form-control" placeholder="THOMAS" disabled>
+                                            </div>
+                                        </div>
+                                        <div class="col-xxl-4">
+                                            <div>
+                                                <label class="form-label">Skill-5</label>
+                                                <input type="text" class="form-control" placeholder="THOMAS" disabled>
+                                            </div>
+                                        </div>
+                                        <div class="col-xxl-4">
+                                            <div>
+                                                <label class="form-label">Skill-6</label>
+                                                <input type="text" class="form-control" placeholder="THOMAS" disabled>
+                                            </div>
+                                        </div>
+                                        <div class="col-xxl-4">
+                                            <div>
+                                                <label class="form-label">Skill-7</label>
+                                                <input type="text" class="form-control" placeholder="THOMAS" disabled>
+                                            </div>
+                                        </div>
+                                        <div class="col-xxl-4">
+                                            <div>
+                                                <label class="form-label">Skill-8</label>
+                                                <input type="text" class="form-control" placeholder="THOMAS" disabled>
+                                            </div>
+                                        </div>
+                                        <div class="col-xxl-4">
+                                            <div>
+                                                <label class="form-label">Skill-9</label>
+                                                <input type="text" class="form-control" placeholder="THOMAS" disabled>
+                                            </div>
+                                        </div>
+                                        <div class="col-xxl-4">
+                                            <div>
+                                                <label class="form-label">Skill-10</label>
+                                                <input type="text" class="form-control" placeholder="THOMAS" disabled>
+                                            </div>
+                                        </div>
+                                        <div class="card-header align-items-center d-flex">
+                                            <h4 class="card-title mb-30 flex-grow-1">OTHER DETAILS</h4>
+                                        </div>
+                                        <div class="col-xxl-4">
+                                            <div>
+                                                <label class="form-label">Application Submitted Date & Time</label>
+                                                <input type="text" class="form-control" placeholder="Red Hat" disabled>
+                                            </div>
+                                        </div>
+                                        <div class="col-xxl-4">
+                                            <div class="col-xxl-12">
+                                                <label class="form-label">Covering Letter </label>
+                                            </div>
+                                            <div class="col-xxl-12">
+                                                <a href="#"><span class="badge badge-outline-primary">View</span></a>
+                                            </div>
+                                        </div>
+                                        
+                                        <!--end col-->
+                                        <div class="col-lg-12">
+                                            <div class="hstack gap-2 justify-content-end">
+                                                <!-- <button type="button" class="btn btn-light" data-bs-dismiss="modal">Close</button> -->
+                                                <button type="submit" class="btn btn-primary">OK</button>
+                                            </div>
+                                        </div>
+                                        <!--end col-->
+                                    </div>
+                                    <!--end row-->
+                                </form>
+                            </div>
+                            <div class="modal-footer model-custom-bg">
+                            </div>
+                        </div><!-- /.modal-content -->
+                    </div><!-- /.modal-dialog -->
+                </div><!-- /.modal -->                
+
+                <!--  Extra Large modal FOR DELETE -->
+                <div class="modal fade bs-example-modal-center-sino-delete1" tabindex="-1" role="dialog" aria-labelledby="mySmallModalLabel" aria-hidden="true">
+                    <div class="modal-dialog modal-dialog-centered">
+                        <div class="modal-content">
+                            <div class="modal-header">
+                                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                            </div>
+                            <div class="modal-body text-center p-5">
+                                <lord-icon src="https://cdn.lordicon.com/gsqxdxog.json" trigger="loop" colors="primary:#121331,secondary:#08a88a" style="width:120px;height:120px"></lord-icon>
+                                <div class="mt-4">
+                                    <h4 class="mb-3">Do you want to remove the Item..?</h4>
+                                    <p class="text-muted mb-4"> The transfer was not successfully received by us. the email of the recipient wasn't correct.</p>
+                                    <div class="hstack gap-2 justify-content-center">
+                                        <button type="button" class="btn btn-light" data-bs-dismiss="modal">Close</button>
+                                        <a href="javascript:void(0);" class="btn btn-danger">Yes</a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div><!-- /.modal-content -->
+                    </div><!-- /.modal-dialog -->
+                </div><!-- /.modal -->
+            </div>
+            <!-- ==================MODELS SAMPLES END====================== -->
+        </div>
+    </div>
+</div>
+<!-- ===========Dynamic Remark Text Area Enable and Disable based on dropdown values=============== -->
+
+<!-- ============================SHOWING THE MESSAGE BOX==================================== -->
+<!-- JAVASCRIPT -->
+<script src="{% static 'admin_mguif/js/jquery_3.6.3.min.js' %}"></script>
+<script>
+    window.setTimeout(function() {
+        $(".alert").fadeTo(500, 0).slideUp(500, function(){
+            $(this).remove(); 
+        });
+    }, 4000);
+</script>
+<!-- ============================SHOWING THE MESSAGE BOX END==================================== -->
+
+<!-- ============================BUTTON DISABLE FOR 5sec AFTER SUBMIT THE FORM LOADING==================================== -->
+
+<script>
+    function submitForm() {
+  // Display loading animation
+  document.getElementById('submitBtn').innerHTML = 'Sending<span class="btn-ring"></span>';
+  // Disable the button to prevent multiple submissions
+  document.getElementById('submitBtn').disabled = true;
+
+  // Simulate form submission (replace this with your actual form submission logic)
+  setTimeout(function() {
+    // After submission is complete, hide loading animation
+    document.getElementById('submitBtn').innerHTML = 'Send';
+    // Re-enable the button
+    document.getElementById('submitBtn').disabled = false;
+  }, 30000); // Change 2000 to the time it takes for your form to be submitted
+}
+</script>
+
+<!-- ===========================BUTTON DISABLE FOR 30sec AFTER SUBMIT THE FORM LOADING END================================= -->
+
+<!-- ===========================UPDATE THE INTERVIEW DATE TIME MODE IN EMAIL TEMPLATE================================= -->
+<script>
+function updateLabel(inputId) {
+    // Get the label and input elements
+    const label = document.getElementById("lbl-date" + inputId);
+    const input = document.getElementById("txt-date" + inputId);
+
+    // Ensure both elements exist
+    if (label && input) {
+    // Get the selected date from the input
+    const selectedDate = new Date(input.value);
+
+    // Check if a valid date is selected
+    if (!isNaN(selectedDate.getTime())) {
+        // Format the date string as dd-mmm-yyyy
+        const formattedDate = selectedDate.toLocaleDateString("en-UK", {
+        day: "2-digit",
+        month: "short",
+        year: "numeric",
+        });
+
+        // Update the label with the formatted date
+        label.textContent = formattedDate;
+    } else {
+        // If an invalid date is selected, provide appropriate feedback
+        label.textContent = "Invalid date";
+    }
+    } else {
+    // Handle the case where elements are not found
+    console.error("Elements not found:", label, input);
+    }
+}
+
+// Add event listeners to all date input elements
+const dateInputs = document.querySelectorAll('input[type="date"]');
+dateInputs.forEach(input => {
+    input.addEventListener('change', () => updateLabel(input.id.split('-').pop()));
+});
+
+
+function updateReportingTimeLabel(pk) {
+    const interviewTimeInput = document.getElementById(`txt-reportingtime${pk}`);
+    const label = document.getElementById(`lbl-rpttime${pk}`);
+
+    const [hours, minutes] = interviewTimeInput.value.split(':'); // Split into hours and minutes
+    const selectedTime = new Date(2024, 0, 19, hours, minutes); // Create Date object with current date
+    const formattedTime = selectedTime.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit', hour12: true });
+
+    label.textContent = formattedTime;
+}
+
+function updateTimeLabel(pk) {
+    const interviewTimeInput = document.getElementById(`txt-interviewtime${pk}`);
+    const label = document.getElementById(`lbl-time${pk}`);
+
+    const [hours, minutes] = interviewTimeInput.value.split(':'); // Split into hours and minutes
+    const selectedTime = new Date(2024, 0, 19, hours, minutes); // Create Date object with current date
+    const formattedTime = selectedTime.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit', hour12: true });
+
+    label.textContent = formattedTime;
+}
+
+
+function updateInterviewModeLabel(selectId) {
+    const label = document.getElementById("lbl-interviewmode" + selectId);
+    const select = document.getElementById("drpdwn-interviewmode-mail" + selectId);
+
+    if (label && select) {
+    const selectedValue = select.value;
+    if (selectedValue === "") {
+        label.textContent = "";
+    } else {
+        label.textContent = selectedValue;
+    }
+    } else {
+    console.error("Elements not found:", label, select);
+    }
+}
+</script>
+<!-- ===========================UPDATE THE INTERVIEW DATE TIME MODE IN EMAIL TEMPLATE END================================= -->
+
+
+<script>
+    // Function to filter table rows based on search input
+    function filterTable(tableId, searchText) {
+        var table = document.getElementById(tableId);
+        var rows = table.getElementsByTagName('tr');
+        searchText = searchText.toLowerCase();
+        var rowCount = 0;
+        for (var i = 1; i < rows.length; i++) { // Start from index 1 to skip the header row
+            var cells = rows[i].getElementsByTagName('td');
+            var found = false;
+            for (var j = 0; j < cells.length; j++) {
+                var cellText = cells[j].innerText.toLowerCase();
+                if (cellText.indexOf(searchText) > -1) {
+                    found = true;
+                    break;
+                }
+            }
+            if (found) {
+                rows[i].style.display = ''; // Show row
+                rowCount++;
+            } else {
+                rows[i].style.display = 'none'; // Hide row
+            }
+        }
+        // Update row count
+        var rowCountElement = document.getElementById(tableId + 'RowCount');
+        if (rowCountElement) {
+            rowCountElement.textContent = 'Total Entry: ' + rowCount;
+        }
+    }
+    // Function to count rows in the table and update the row count element
+    function updateRowCount(tableId) {
+        var table = document.getElementById(tableId);
+        var rowCount = table.getElementsByTagName('tr').length - 1; // Subtracting 1 for the header row
+
+        // Update row count
+        var rowCountElement = document.getElementById(tableId + 'RowCount');
+        if (rowCountElement) {
+            rowCountElement.textContent = 'Total Entry : ' + rowCount;
+        }
+    }
+    // Update row count for each table
+    updateRowCount('table1');
+</script>
+
+
+
+
+
+
+
+
+
+<!-- <script src="{% static 'admin_mguif/js/jquery_3.6.3.min.js' %}"></script> -->
+<!-- <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script> -->
+<!--datatable js-->
+<script src="https://cdn.datatables.net/1.11.5/js/jquery.dataTables.min.js"></script>
+<script src="https://cdn.datatables.net/1.11.5/js/dataTables.bootstrap5.min.js"></script>
+<script src="https://cdn.datatables.net/responsive/2.2.9/js/dataTables.responsive.min.js"></script>
+<script src="https://cdn.datatables.net/buttons/2.2.2/js/dataTables.buttons.min.js"></script>
+<script src="https://cdn.datatables.net/buttons/2.2.2/js/buttons.print.min.js"></script>
+<script src="https://cdn.datatables.net/buttons/2.2.2/js/buttons.html5.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdfmake/0.1.53/vfs_fonts.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdfmake/0.1.53/pdfmake.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.1.3/jszip.min.js"></script>
+
+<script src="{% static 'admin_mguif/js/pages/datatables.init.js' %}"></script>
+<script src="{% static 'admin_mguif/libs/choices.js/public/assets/scripts/choices.min.js' %}"></script>
+
+<!-- prismjs plugin -->
+<!-- <script src="{% static 'admin_mguif/libs/prismjs/prism.js' %}"></script> -->
+<script src="{% static 'admin_mguif/js/pages/form-validation.init.js' %}"></script>
+<script src="{% static 'admin_mguif/js/app.js' %}"></script>
+
+<!-- =====================date time picker css==================-->
+<!-- ---------ONLINE----------------- -->
+<!-- <script src="https://cdn.jsdelivr.net/npm/flatpickr"></script> -->
+<!-- ---------ONLINE END----------------- -->
+<!-- ---------OFLINE----------------- -->
+<script src="{% static 'admin_mguif/js/flatpickr.js' %}"></script>
+<!-- ---------OFLINE END----------------- -->
+<!-- =====================date time picker css END==================-->
+
+
+
+
+
+
+
+
+{% endblock %}

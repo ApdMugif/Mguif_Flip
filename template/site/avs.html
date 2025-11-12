@@ -1,0 +1,124 @@
+{% extends 'index.html' %}
+{% load static %}
+{% block avs %}
+<!-- page-title -->
+<div class="ttm-page-title-row">
+    <div class="ttm-page-title-row-inner">
+        <div class="container">
+            <div class="row d-flex flex-row align-items-center justify-content-between">
+                <div class="page-title-heading">
+                    <h2 class="title">Audio Visual Studio</h2>
+                </div>
+                <div class="breadcrumb-wrapper">
+                    <span>
+                        <a title="Homepage" href="{% url 'home' %}">Home</a>
+                    </span>
+                    <span>Audio Visual Studio</span>
+                </div>
+            </div>
+        </div>
+    </div>                    
+</div><!-- page-title end-->
+
+<!--site-main start-->
+<div class="site-main">
+
+    <div class="ttm-row sidebar ttm-sidebar-right clearfix">
+        <div class="container">
+            <!-- row -->
+            <div class="row">
+                <div class="col-lg-4 widget-area sidebar-right">
+                    <aside class="widget widget-nav-menu">
+                        <ul class="widget-menu">
+                            <li><a href="{% url 'iot' %}">IOT</a></li>
+                            <li class="active"><a href="{% url 'avs' %}">Audio Visual Studio</a></li>
+                            <li><a href="{% url 'hpc' %}">HPC</a></li>
+                            <li><a href="#">Mobile & Web App</a></li>
+                            <li><a href="#">Co Working & Virtual Incubation</a></li>
+                        </ul>
+                    </aside>
+                </div>
+                
+                <div class="col-lg-8 content-area">
+                    <div class="row mt-30 mb-35">
+                        <div class="col-lg-12">
+                            <h4>Digital Content Creation Lab</h4>
+                            <p>The MGU Innovation Foundation is equipped with Video & Audio Recording and Editing, Graphic Designing, VFX, 3D Animation, Advanced Motion Character Designing.</p>
+                        </div>
+                        <div class="col-lg-12">
+                            <h5>Services Offered</h5>
+                        </div>
+                        <div class="col-sm-6">
+                            <ul class="ttm-list ttm-list-style-icon ttm-textcolor-darkgrey">
+                                <li><i class="fa fa-arrow-circle-right"></i><div class="ttm-list-li-content">Industrial Standard Lighting</div></li>
+                                <li><i class="fa fa-arrow-circle-right"></i><div class="ttm-list-li-content">Highly Defined Sound-Proof System</div></li>
+                                <li><i class="fa fa-arrow-circle-right"></i><div class="ttm-list-li-content">Recording and editing facility</div></li>
+                                <li><i class="fa fa-arrow-circle-right"></i><div class="ttm-list-li-content">E-Learning Content Creation</div></li>
+                                <li><i class="fa fa-arrow-circle-right"></i><div class="ttm-list-li-content">Live Lecture Broadcasting</div></li>
+                            </ul>
+                        </div>
+                        <div class="col-sm-6">
+                            <ul class="ttm-list ttm-list-style-icon ttm-textcolor-darkgrey">
+                                <li><i class="fa fa-arrow-circle-right"></i><div class="ttm-list-li-content">Audio Podcast</div></li>
+                                <li><i class="fa fa-arrow-circle-right"></i><div class="ttm-list-li-content">Ads and Photo Shoots</div></li>
+                                <li><i class="fa fa-arrow-circle-right"></i><div class="ttm-list-li-content">Video Production</div></li>
+                                <li><i class="fa fa-arrow-circle-right"></i><div class="ttm-list-li-content">Device tutorials and simulations Training</div></li>
+                                <li><i class="fa fa-arrow-circle-right"></i><div class="ttm-list-li-content">Augmented/Virtual reality visual field cut</div></li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="row slick_slider slick-dots-style1" data-slick='{"slidesToShow": 1, "slidesToScroll": 1, "arrows":false, "dots":true, "autoplay":false, "infinite":true, "responsive": [{"breakpoint":870,"settings":{"slidesToShow": 1}}]}'>
+                        <div class="ttm-box-col-wrapper col-lg-4">
+                            <div class="single-gallery-image-wrap">
+                                <div class="ttm-box-view-overlay">
+                                    <a class="ttm_prettyphoto single-gallery-block" title="" data-rel="prettyPhoto" href="{% static 'images\productservice\avsimg01.jpg' %}">
+                                        <i class="fa fa-expand"></i>
+                                    </a>
+                                    <img src="{% static 'images\productservice\avsimg01.jpg' %}" class="img-fluid" alt="">
+                                </div>
+                            </div>
+                        </div>
+                        <div class="ttm-box-col-wrapper col-lg-4">
+                            <div class="single-gallery-image-wrap">
+                                <div class="ttm-box-view-overlay">
+                                    <a class="ttm_prettyphoto single-gallery-block" title="" data-rel="prettyPhoto" href="{% static 'images\productservice\avsimg02.jpg' %}">
+                                        <i class="fa fa-expand"></i>
+                                    </a>
+                                    <img src="{% static 'images\productservice\avsimg02.jpg' %}" class="img-fluid" alt="">
+                                </div>
+                            </div>
+                        </div>
+                        <!-- =========================FOR Further Use================================== -->
+                        <!-- <div class="ttm-box-col-wrapper col-lg-4">
+                            <div class="single-gallery-image-wrap">
+                                <div class="ttm-box-view-overlay">
+                                    <a class="ttm_prettyphoto single-gallery-block" title="" data-rel="prettyPhoto" href="https://via.placeholder.com/1000x450.jpg">
+                                        <i class="fa fa-expand"></i>
+                                    </a>
+                                    <img src="https://via.placeholder.com/1000x450.jpg" class="img-fluid" alt="">
+                                </div>
+                            </div>
+                        </div> -->
+                        <!-- <div class="ttm-box-col-wrapper col-lg-4">
+                            <div class="single-gallery-image-wrap">
+                                <div class="ttm-box-view-overlay">
+                                    <a class="ttm_prettyphoto single-gallery-block" title="" data-rel="prettyPhoto" href="https://via.placeholder.com/1000x450.jpg">
+                                        <i class="fa fa-expand"></i>
+                                    </a>
+                                    <img src="https://via.placeholder.com/1000x450.jpg" class="img-fluid" alt="">
+                                </div>
+                            </div>
+                        </div> -->
+                        <!-- =========================FOR Further Use================================== -->
+
+                    </div>
+                </div>
+            </div><!-- row end -->
+        </div>
+    </div>
+
+    
+</div><!--site-main end-->
+
+
+{% endblock %}

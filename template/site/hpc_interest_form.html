@@ -1,0 +1,311 @@
+{% extends 'index.html' %}
+{% load static %}
+{% block careers %}
+
+<style>
+    .ttm{
+        background: url(../../static/images/bg-image/hpc_inner_banner.jpg );
+        width: 100%;
+        background-size: cover;
+        background-position: center;
+        position: relative;
+        z-index: 1
+    }
+    .hpc_page-title-heading h2{
+    display: inline-block;
+    text-transform: capitalize;
+    font-size: 40px;
+    line-height: 1;
+    font-weight: 800;
+    margin-bottom: 0;
+    position: relative;
+    color: #f9f9f9;
+    text-shadow: -1px 0 black, 0 1px black, 1px 0 black, 0 -1px black;
+    text-shadow: 10px 10px 6px black;
+    } 
+</style>
+
+<div class="ttm">
+    <div class="ttm-page-title-row-inner">
+        <div class="container">
+            <div class="row d-flex flex-row align-items-center justify-content-between">
+                <div class="hpc_page-title-heading">
+                    <h2 class="title">MGUIF PARAMASTRA – HPC</h2>
+                </div>
+                <div class="breadcrumb-wrapper">
+                    <span>
+                        <a title="Homepage" href="{% url 'home' %}">Home</a>
+                    </span>
+                    <span>HPC -</span>
+                    <span>Submit Interest</span>
+                </div>
+            </div>
+        </div>
+    </div>                    
+</div><!-- page-title end-->
+
+
+
+<!--site-main start-->
+<div class="site-main">
+
+
+    <!--google_map-->
+    <!-- <div id="google_map" class="google_map">
+        <div class="map_container">
+            <div id="map"></div>
+        </div>
+    </div> -->
+
+    <!-- cta-info-section -->
+    <section class="ttm-row cta-info-section ttm-bgcolor-grey bg-layer bg-layer-equal-height clearfix">
+        <div class="container">
+            <!-- row -->
+            <div class="row">
+                <div class="col-lg-4 col-md-8 col-sm-8">
+                    <div class="ttm-col-bgcolor-yes ttm-bg ttm-bgcolor-darkgrey z-index-2 spacing-5">
+                        <div class="ttm-col-wrapper-bg-layer ttm-bg-layer"></div>
+                        <div class="layer-content">
+                            <div class="pb-15">
+                                <h4>Please Contact Us</h4>
+                                <p>If you have any enquiry regarding High Performance Computing environment setup please email us. Our team will contact you soon.</p>
+                            </div>
+                            <!--featured-icon-box-->
+                            <div class="featured-icon-box icon-align-before-content icon-ver_align-top">
+                                <div class="featured-icon">
+                                    <div class="ttm-icon ttm-icon_element-onlytxt ttm-icon_element-color-white ttm-icon_element-size-sm">
+                                        <i class="flaticon-placeholder"></i>
+                                    </div>
+                                </div>
+                                <div class="featured-content">
+                                    <div class="featured-desc">
+                                        <p>Mahatma Gandhi University Campus, Priyadarsini Hills PO, Kottayam, Kerala, India. Pin 686560</p>
+                                    </div>
+                                </div>
+                            </div><!-- featured-icon-box end-->
+                            <div class="sep_holder_box width-100 mt-20 mb-20">
+                                <span class="sep_holder"><span class="sep_line"></span></span>
+                            </div>
+                            <!--featured-icon-box-->
+                            <div class="featured-icon-box icon-align-before-content icon-ver_align-top">
+                                <div class="featured-icon">
+                                    <div class="ttm-icon ttm-icon_element-onlytxt ttm-icon_element-color-white ttm-icon_element-size-sm">
+                                        <i class="flaticon-call"></i>
+                                    </div>
+                                </div>
+                                <div class="featured-content">
+                                    <div class="featured-desc">
+                                        <p>For Support<br>+91-8078010009</p>
+                                    </div>
+                                </div>
+                            </div><!-- featured-icon-box end-->
+                            <div class="sep_holder_box width-100 mt-20 mb-20">
+                                <span class="sep_holder"><span class="sep_line"></span></span>
+                            </div>
+                            <!--featured-icon-box-->
+                            <div class="featured-icon-box icon-align-before-content icon-ver_align-top">
+                                <div class="featured-icon">
+                                    <div class="ttm-icon ttm-icon_element-onlytxt ttm-icon_element-color-white ttm-icon_element-size-sm">
+                                        <i class="flaticon-email"></i>
+                                    </div>
+                                </div>
+                                <div class="featured-content">
+                                    <div class="featured-desc">
+                                        <p>Our Email <br>paramastra.hpc@mguif.com</p>
+                                    </div>
+                                </div>
+                            </div><!-- featured-icon-box end-->
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-8">
+                    <div class="ttm-col-bgcolor-yes ttm-bg ttm-bgcolor-grey z-index-1">
+                        <div class="ttm-col-wrapper-bg-layer ttm-bg-layer"></div>
+                        <div class="layer-content">
+                            <!-- testimonial-box -->
+                            <div class="pt-45 pl-50 pb-50 pr-50 res-991-pl-15 res-991-pr-15 res-991-pt-30">
+                            <!-- section-title -->
+                            <div class="section-title">
+                                <div class="title-header">
+                                    <h2 class="title">Registration.</h2>
+                                </div>
+                                <!-- ===========================Message Box In HTML============================= -->
+                                <div class="#">
+                                    {% if messages %}
+                                        {% for message in messages %}
+                                        <div class="alert alert-{% if message.tags == 'error' %}danger{% else %}{{ message.tags }}{% endif %} alert-dismissible fade show collapse" role="alert">
+                                            {{ message }}
+                                            <button type="button" class="close" data-dismiss="alert" aria-label="Close">
+                                                <span aria-hidden="true">&times;</span>
+                                            </button>
+                                        </div>
+                                        {% endfor %}
+                                    {% endif %}
+                                </div>
+                                <!-- ========================Message Box End===================================== -->
+                            </div><!-- section-title end -->
+                            
+                            <form id="hpcForm" class="ttm-contactform-2 wrap-form clearfix" action="{% url 'hpc_interest' %}" method="post">
+                                {% csrf_token %}
+                                <div class="row">
+                                    <div class="col-lg-6">
+                                        <label>
+                                            <span class="text-input"><input name="firstname" pattern="[A-Za-z .]+" title="Please enter alphabetic characters only." type="text" placeholder="First Name*" required="required"></span>
+                                        </label>
+                                    </div>
+                                    <div class="col-lg-6">
+                                        <label>
+                                            <span class="text-input"><input name="lastname" pattern="[A-Za-z .]+" title="Please enter alphabetic characters only." type="text" placeholder="Last Name*" required="required"></span>
+                                        </label>
+                                    </div>
+                                    <div class="col-lg-6">
+                                        <label class="text-input">
+                                            <span class="text-input">
+                                                <select id="course" name="course">
+                                                    <option value="Select">Select a course*</option>
+                                                    <option value="B.E/B.Tech/BCA/B.Sc">B.E/B.Tech/BCA/B.Sc</option>
+                                                    <option value="M.E/M.Tech/MCA/M.Sc">M.E/M.Tech/MCA/M.Sc</option>
+                                                    <option value="JRF/SRF/PhD/RA/Post-Doc">JRF/SRF/PhD/RA/Post-Doc</option>
+                                                    <option value="Others">Others</option>
+                                                </select>
+                                            </span>
+                                            
+                                        </label>
+                                    </div>
+                                    <div class="col-lg-6">
+                                        <label>
+                                            <span class="text-input"><input name="department" type="text" placeholder="Department*" required="required"></span>
+                                        </label>
+                                    </div>
+                                    <div class="col-lg-6">
+                                        <label>
+                                            <span class="text-input"><input name="areaofresearch" type="text" placeholder="Area of Research*" required="required"></span>
+                                        </label>
+                                    </div>
+                                    <div class="col-lg-6">
+                                        <label class="text-input">
+                                            <span class="text-input">
+                                                <select id="yearofadmission" name="yearofadmission">
+                                                    <option value="Select">Year of Admission*</option>
+                                                    <option value="2012">2012</option>
+                                                    <option value="2013">2013</option>
+                                                    <option value="2014">2014</option>
+                                                    <option value="2015">2015</option>
+                                                    <option value="2016">2016</option>
+                                                    <option value="2017">2017</option>
+                                                    <option value="2018">2018</option>
+                                                    <option value="2019">2019</option>
+                                                    <option value="2020">2020</option>
+                                                    <option value="2021">2021</option>
+                                                    <option value="2022">2022</option>
+                                                    <option value="2023">2023</option>
+                                                </select>
+                                            </span>
+                                            
+                                        </label>
+                                    </div>
+                                    <div class="col-lg-6">
+                                        <label class="text-input">
+                                            <span class="text-input">
+                                                <select id="yearofcompletion" name="yearofcompletion">
+                                                    <option value="Select">Year of Completion*</option>
+                                                    <option value="2023">2023</option>
+                                                    <option value="2024">2024</option>
+                                                    <option value="2025">2025</option>
+                                                    <option value="2026">2026</option>
+                                                    <option value="2027">2027</option>
+                                                    <option value="2028">2028</option>
+                                                    <option value="2029">2029</option>
+                                                    <option value="2030">2030</option>
+                                                    <option value="2031">2031</option>
+                                                    <option value="2032">2032</option>
+                                                    <option value="2033">2033</option>
+                                                </select>
+                                            </span>
+                                        </label>
+                                    </div>
+                                    <div class="col-lg-6">
+                                        <label>
+                                            <span class="text-input">
+                                                <select id="semester" name="semester">
+                                                    <option value="Select">Select Semester*</option>
+                                                    <option value="1">Semester 1</option>
+                                                    <option value="2">Semester 2</option>
+                                                    <option value="3">Semester 3</option>
+                                                    <option value="4">Semester 4</option>
+                                                    <option value="5">Semester 5</option>
+                                                    <option value="6">Semester 6</option>
+                                                    <option value="7">Semester 7</option>
+                                                    <option value="8">Semester 8</option>
+                                                </select>
+                                            </span>
+                                        </label>
+                                    </div>
+                                    <div class="col-lg-6 mt-25">
+                                        <label>
+                                            <span class="text-input"><input name="nameofmentor" type="text" value="" placeholder="Name of Mentor / Research Guide*" required="required"></span>
+                                        </label>
+                                    </div>
+                                    <div class="col-lg-6">
+                                        <label>
+                                            Date of birth 
+                                            <span class="text-input"><input name="dateofbirth" type="date" value="" placeholder="Date of Birth" required="required"></span>
+                                        </label>
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="col-lg-6">
+                                        <label>
+                                            
+                                            <span class="text-input"><input name="email" type="email" value="" placeholder="Your Email*" required="required"></span>
+                                        </label>
+                                    </div>
+                                    <div class="col-lg-6">
+                                        <label>
+                                            <span class="text-input"><input name="mobile" type="text" value="" pattern="[6789][0-9]{9}" title="Please enter 10 digit number only." placeholder="Mobile Number*" required="required"></span>
+                                        </label>
+                                    </div>
+                                </div>
+                                <label>
+                                    <span class="text-input"><textarea name="address" rows="5" placeholder="Address for communication" required="required"></textarea></span>
+                                </label>
+                                <button class="submit ttm-btn ttm-btn-size-md ttm-btn-shape-rounded ttm-btn-style-fill ttm-btn-color-dark" type="submit">Submit</button>
+                            </form>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- cta-info-section end -->
+
+</div><!--site-main end-->
+
+<script src="{% static 'js/jquery_3.6.3.min.js' %}"></script>
+<script>
+window.setTimeout(function() {
+    $(".alert").fadeTo(500, 0).slideUp(500, function(){
+        $(this).remove(); 
+    });
+}, 5000);
+</script>
+
+<script>
+    document.getElementById('hpcForm').addEventListener('submit', function(event) {
+    var dropdown1Value = document.getElementById('yearofadmission').value;
+    var dropdown2Value = document.getElementById('yearofcompletion').value;
+    var dropdown3Value = document.getElementById('semester').value;
+    var dropdown4Value = document.getElementById('course').value;
+    if (dropdown1Value === 'Select' || dropdown2Value === 'Select' || dropdown3Value === 'Select' || dropdown4Value==='Select') {
+        alert('Please check the Year of Admission, Year of Completion, Semester, or Course dropdowns and select the value');
+        event.preventDefault(); // Prevent form submission
+    }
+    });
+</script>
+
+
+
+
+
+{% endblock %}

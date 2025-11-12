@@ -1,0 +1,23 @@
+/*
+Template Name: Velzon - Admin & Dashboard Template
+Author: Themesbrand
+Website: https://themesbrand.com/
+Contact: support@themesbrand.com
+File: Custom Css File
+*/
+
+
+.model-border-none{
+    border: none;
+    
+}
+.model-custom-bg {
+    background-color: #225160;
+    
+  }
+.model-custom-bg h5{
+    color: #ffffff;
+}
+.model-close-btn{
+    background-color: #ffffff;
+}

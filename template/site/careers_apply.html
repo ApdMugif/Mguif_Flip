@@ -1,0 +1,346 @@
+{% extends 'index.html' %}
+{% load static %}
+{% block careers %}
+<!-- ============CUSTOM PAGE TITTLE========== -->
+<style>
+    .ttm{
+        background: url(../../static/images/bg-image/inner_banner_career_apply.jpg);
+        width: 100%;
+        background-size: cover;
+        background-position: center;
+        position: relative;
+        z-index: 1
+    }
+    .hpc_page-title-heading h2{
+    display: inline-block;
+    text-transform: capitalize;
+    font-size: 40px;
+    line-height: 1;
+    font-weight: 800;
+    margin-bottom: 0;
+    position: relative;
+    color: #f9f9f9;
+    text-shadow: -1px 0 black, 0 1px black, 1px 0 black, 0 -1px black;
+    text-shadow: 4px 4px 6px black;
+    } 
+
+    #loading {
+            display: none;
+        }
+   
+</style>
+
+
+
+
+
+<!-- ============CUSTOM PAGE TITTLE START========== -->
+<div class="ttm">
+    <div class="ttm-page-title-row-inner">
+        <div class="container">
+            <div class="row d-flex flex-row align-items-center justify-content-between">
+                <div class="hpc_page-title-heading">
+                    <h2 class="title">CAREER</h2>
+                </div>
+                <div class="breadcrumb-wrapper">
+                    <span>
+                        <a title="Homepage" href="{% url 'home' %}">Home</a>
+                    </span>
+                    <span>Career-Apply</span>
+                </div>
+            </div>
+        </div>
+    </div>                    
+</div>
+<!-- ============CUSTOM PAGE TITTLE END========== -->
+
+<!-- ==================================LOADING ANIMATION===================== -->
+
+<!-- ==================================LOADING ANIMATION===================== -->
+
+<div class="site-main">
+    <div class="ttm-row sidebar ttm-sidebar-right clearfix">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-12">
+                    <div class="container mt-5">
+                        <form id="myForm" class="requires-validation" action="{% url 'apply_careers' %}" onsubmit="disableSubmitButton()" method="post" enctype="multipart/form-data" novalidate>
+                        
+                            {% csrf_token %}
+                            <div class="row jumbotron box8">
+                                 <!-- ===========================Message Box In HTML============================= -->
+                                <div class="col-lg-12">
+                                    {% if messages %}
+                                        {% for message in messages %}
+                                        <div class="alert alert-{% if message.tags == 'error' %}danger{% else %}{{ message.tags }}{% endif %} alert-dismissible fade show collapse" role="alert">
+                                            {{ message }}
+                                            <button type="button" class="close" data-dismiss="alert" aria-label="Close">
+                                                <span aria-hidden="true">&times;</span>
+                                            </button>
+                                        </div>
+                                        {% endfor %}
+                                    {% endif %}
+                                </div>
+                                <!-- ========================Message Box End===================================== -->
+                                <div class="col-sm-12 mx-t3 mb-4">
+                                    <h2 class="text-center" style="color: #386a9d;">APPLY NOW</h2>
+                                </div>
+
+                                <div class="col-sm-6 form-group">
+                                    <label for="name-f">First name*</label>
+                                    <input type="text" class="form-control" name="career_applicant_f_Name" id="name-f" placeholder="Enter your first name." required>
+                                    <div class="invalid-feedback">
+                                            Please Provide a valid Name
+                                    </div>
+                                </div>
+                                <div class="col-sm-3 form-group">
+                                    <label for="name-m">Middle name</label>
+                                    <input type="text" class="form-control" name="career_applicant_m_Name" id="name-m" placeholder="Enter your middle name.">
+                                </div>
+                                <div class="col-sm-3 form-group">
+                                    <label for="name-l">Last name*</label>
+                                    <input type="text" class="form-control" name="career_applicant_l_Name" id="name-l" placeholder="Enter your last name." required>
+                                    <div class="invalid-feedback">
+                                        Please Provide a valid Name
+                                    </div>
+                                </div>
+                                <div class="col-sm-6 form-group">
+                                    <label for="email">Email*</label>
+                                    <input type="email" class="form-control" name="career_applicant_email" id="email" placeholder="Enter your email." required>
+                                    <div class="invalid-feedback">
+                                        Please Provide a valid email
+                                    </div>
+                                </div>
+                                <div class="col-sm-2 form-group">
+                                    <label for="cod">Country code</label>
+                                    <select class="form-control browser-default custom-select">
+                                    <option data-countryCode="US" value="1" selected>IND (+91)</option>
+                                    </select>
+                                </div>
+                                <div class="col-sm-4 form-group">
+                                    <label for="tel">Mobile*</label>
+                                    <input type="tel" name="career_applicant_mobile" class="form-control" id="tel" pattern="[6789][0-9]{9}" value="" title="Please enter 10 digit number only." placeholder="Enter your mobile number." required>
+                                    <div class="invalid-feedback">
+                                        Please Provide a valid mobile number
+                                </div>
+                                </div>
+                                <div class="col-sm-6 form-group">
+                                    <label for="Date">Date of birth*</label>
+                                    <input type="Date" name="career_applicant_dob" class="form-control" id="Date" placeholder="" required>
+                                    <div class="invalid-feedback">
+                                        Please Provide a valid date
+                                    </div>
+                                </div>
+                                <div class="col-sm-6 form-group">
+                                    <label for="sex">Gender*</label>
+                                    <select name="career_applicant_gender" id="sex" class="form-control browser-default custom-select" required>
+                                        <option value="" selected disabled>Select</option>
+                                        <option value="Male">Male</option>
+                                        <option value="Female">Female</option>
+                                        <option value="Unspesified">Unspecified</option>
+                                    </select>
+                                    <div class="invalid-feedback">
+                                        Please provide a valid gender
+                                    </div>
+                                </div>
+                                <div class="col-sm-6 form-group">
+                                    <label for="Role">Role*</label>
+                                    <select name="career_applicant_applied_position" id="position" class="form-control browser-default custom-select" required>
+                                        <option value=""selected disabled>Select</option>
+                                        <option value="DEVELOPMENT (Internship)">Development (Internship)</option>
+                                        <option value="TESTER (Internship)">Tester (Internship)</option>
+                                        <option value="UI/UX DESIGNER (Internship)">UI/UX Designer (Internship)</option>
+                                    </select>
+                                    <div class="invalid-feedback">
+                                        Enter a valid position
+                                    </div>
+                                </div>
+                                <div class="col-sm-2 form-group">
+                                    <label for="Experience">Year of experience</label>
+                                    <!-- <select name="career_applicant_experience" id="experience" class="form-control browser-default custom-select" required> -->
+                                    <select name="career_applicant_experience" id="experience" class="form-control browser-default custom-select">
+                                        <option value="" selected disabled>Select</option>
+                                        <option value="0">0</option>
+                                        <option value="0-1 Year">0-1 Year</option>
+                                        <option value="1-2 Year">1-2 Year</option>
+                                        <option value="2-3 Year">2-3 Year</option>
+                                        <option value="3-4 Year">3-4 Year</option>
+                                        <option value="4-5 Year">4-5 Year</option>
+                                        <option value="5-6 Year">5-6 Year</option>
+                                        <option value="6-7 Year">6-7 Year</option>
+                                        <option value="7-8 Year">7-8 Year</option>
+                                        <option value="8-9 Year">8-9 Year</option>
+                                        <option value="9-10 Year">9-10 Year</option>
+                                        <option value="More than 10">More than 10</option>
+                                    </select>
+                                    <div class="invalid-feedback">
+                                        Enter a valid experience
+                                    </div>
+                                </div>
+                                <div class="col-sm-12 form-group" style="padding-right: 0px;">
+                                    <label for="skills">Education / Basic Knowledge you have</label>
+                                    <div class="row col-lg-12" style="padding-right: 0px;">
+                                        <div class="col-sm-4 form-group mt-5" style="background-color: rgb(255, 255, 255);">
+                                            <input type="checkbox" name="career_applicant_skill_1" id="career_applicant_skill_1" value="UG Degree" class="form-check d-inline" style="padding: 5px;">
+                                            <label for="career_applicant_skill_1" class="form-check-label">&nbsp;UG Degree</label>
+                                        </div>
+                                        <div class="col-sm-4 form-group mt-5" style="background-color: rgb(255, 255, 255);">
+                                            <input type="checkbox" name="career_applicant_skill_2" id="career_applicant_skill_2" value="PG Degree" class="form-check d-inline" style="padding: 5px;">
+                                            <label for="career_applicant_skill_2" class="form-check-label">&nbsp;PG Degree</label>
+                                        </div>
+                                        <div class="col-sm-4 form-group mt-5" style="background-color: rgb(255, 255, 255);">
+                                            <input type="checkbox" name="career_applicant_skill_3" id="career_applicant_skill_3" value="Python Django Framework" class="form-check d-inline" style="padding: 5px;">
+                                            <label for="career_applicant_skill_3" class="form-check-label">&nbsp;Python Django Framework</label>
+                                        </div>
+                                        <div class="col-sm-4 form-group mt-5" style="background-color: rgb(255, 255, 255);">
+                                            <input type="checkbox" name="career_applicant_skill_4" id="career_applicant_skill_4" value="MySQL" class="form-check d-inline" style="padding: 5px;">
+                                            <label for="career_applicant_skill_4" class="form-check-label">&nbsp;MySQL</label>
+                                        </div>
+                                        <div class="col-sm-4 form-group mt-5" style="background-color: rgb(255, 255, 255);">
+                                            <input type="checkbox" name="career_applicant_skill_5" id="career_applicant_skill_5" value="Agile Scrum Models" class="form-check d-inline" style="padding: 5px;">
+                                            <label for="career_applicant_skill_5" class="form-check-label">&nbsp;Agile Scrum Models</label>
+                                        </div>
+                                        <div class="col-sm-4 form-group mt-5" style="background-color: rgb(255, 255, 255);">
+                                            <input type="checkbox" name="career_applicant_skill_6" id="career_applicant_skill_6" value="UI/UX Designs" class="form-check d-inline" style="padding: 5px;">
+                                            <label for="career_applicant_skill_6" class="form-check-label">&nbsp;UI/UX Designs</label>
+                                        </div>
+                                        <div class="col-sm-4 form-group mt-5" style="background-color: rgb(255, 255, 255);">
+                                            <input type="checkbox" name="career_applicant_skill_7" id="career_applicant_skill_7" value="VS Code" class="form-check d-inline" style="padding: 5px;">
+                                            <label for="career_applicant_skill_7" class="form-check-label">&nbsp;VS Code</label>
+                                        </div>
+                                        <div class="col-sm-4 form-group mt-5" style="background-color: rgb(255, 255, 255);">
+                                            <input type="checkbox" name="career_applicant_skill_8" id="career_applicant_skill_8" value="Photoshop" class="form-check d-inline" style="padding: 5px;">
+                                            <label for="career_applicant_skill_8" class="form-check-label">&nbsp;Photoshop</label>
+                                        </div>
+                                        <div class="col-sm-4 form-group mt-5" style="background-color: rgb(255, 255, 255);">
+                                            <input type="checkbox" name="career_applicant_skill_9" id="career_applicant_skill_9" value="Figma" class="form-check d-inline" style="padding: 5px;">
+                                            <label for="career_applicant_skill_9" class="form-check-label">&nbsp;Figma</label>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-sm-6 form-group">
+                                    <label for="cv">Curriculum vitae (CV)*</label>
+                                    <input type="file" name="cv_file" class="form-control file-input" style="height: 45px;" id="cv" placeholder="Enter Your Contact Number." required>
+                                    <label for="cv" class="mb-0">File should be '.pdf' format and below 2MB size</label>
+                                    <div class="invalid-feedback">
+                                        Please select a valid .PDF file
+                                    </div>
+                                </div>
+                                <div class="col-sm-6 form-group">
+                                    <label for="cvrltr">Cover letter</label>
+                                    <input type="file" name="cvr_ltr_file" class="form-control file-input" style="height: 45px;" id="cvrltr" placeholder="Enter Your Contact Number.">
+                                    <label for="cvrltr" class="mb-0">File should be '.pdf' format and below 2MB size</label>
+                                </div>
+                                <div class="col-sm-12 form-group mb-0">
+                                    <input type="hidden" name="hidden" id="hiddenField" value="True">
+                                    <button type="submit" id="submitBtn" value="Submit" class="btn btn-primary float-right">Submit</button>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                    <!-- <div class="col-lg-4 widget-area sidebar-right">
+                        <aside class="widget widget-download">
+                            <ul class="download">
+                                <li><i class="fa fa-file-pdf-o"></i><div><h4>Notification</h4><a href="#">Download</a></div></li>
+                                <li><i class="fa fa-hand-o-right"></i><div><h4>Carrer</h4><a href="#">Apply Now</a></div></li>
+                            </ul>
+                        </aside>
+                    </div> -->
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+
+<!-- ============================BUTTON DISABLE FOR 15sec AFTER SUBMIT THE FORM LOADING==================================== -->
+
+<script>
+    function disableSubmitButton() {
+  // Display loading animation
+  document.getElementById('submitBtn').innerHTML = 'Sending<span class="btn-ring"></span>';
+  // Disable the button to prevent multiple submissions
+  document.getElementById('submitBtn').disabled = true;
+
+  // Simulate form submission (replace this with your actual form submission logic)
+  setTimeout(function() {
+    // After submission is complete, hide loading animation
+    document.getElementById('submitBtn').innerHTML = 'Send';
+    // Re-enable the button
+    document.getElementById('submitBtn').disabled = false;
+  }, 15000); // Change 2000 to the time it takes for your form to be submitted
+}
+
+</script>
+
+<!-- ===========================BUTTON DISABLE FOR 15sec AFTER SUBMIT THE FORM LOADING END================================= -->
+
+
+
+<!-- ===============IF Needed================= -->
+<!-- <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.3/jquery.min.js"></script> -->    
+<!-- ===============IF Needed END================= -->
+<script src="{% static 'js/jquery_3.6.3.min.js' %}"></script>
+<script>
+window.setTimeout(function() {
+    $(".alert").fadeTo(500, 0).slideUp(500, function(){
+        $(this).remove(); 
+    });
+}, 10000);
+</script>
+<!-- =====================================VALIDATION BOOTSTRAP================================== -->
+<!-- Include Bootstrap JS and Popper.js -->
+<script src="https://code.jquery.com/jquery-3.2.1.slim.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.12.9/umd/popper.min.js"></script>
+<script src="https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0/js/bootstrap.min.js"></script>
+<script>
+    (function () {
+        'use strict';
+        const forms = document.querySelectorAll('.requires-validation');
+        Array.from(forms).forEach(function (form) {
+            form.addEventListener('submit', function (event) {
+                if (!form.checkValidity()) {
+                    event.preventDefault();
+                    event.stopPropagation();
+                }
+
+                form.classList.add('was-validated');
+            }, false);
+        });
+    })();
+</script>
+<!-- =====================================VALIDATION BOOTSTRAP ENDS================================== -->
+<!-- =====================================FILE SIZE & TYPE CHECKING================================== -->
+<script>
+const fileInputs = document.querySelectorAll('.file-input'); //.file-input is the class name of the file input
+fileInputs.forEach((fileInput) => {
+fileInput.addEventListener('change', () => {
+    const file = fileInput.files[0];
+    const fileSize = file.size;
+    const fileType = file.type;
+
+    const allowedExtensions = ['application/pdf'];
+    // const allowedExtensions = ['image/jpeg', 'image/png', 'application/pdf'];
+    const allowedSize = 2 * 1024 * 1024; // 3 MB
+
+    if (!allowedExtensions.includes(fileType)) {
+    alert('File type not allowed. Only PDF files are allowed.');
+    fileInput.value = ''; // Clear the input field
+    return;
+    }
+
+    if (fileSize > allowedSize) {
+    alert('File size must be less than 2 MB.');
+    fileInput.value = ''; // Clear the input field
+    return;
+    }
+
+    // Do something with the valid file
+});
+});
+</script>
+  <!-- =====================================FILE SIZE & TYPE CHECKING END================================== -->
+
+
+{% endblock %}

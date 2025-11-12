@@ -1,0 +1,27 @@
+# Python cache
+__pycache__/
+*.py[cod]
+*.pyo
+
+# Virtual environment
+myenv/
+
+# Environment variables
+.env
+
+# Logs
+*.log
+
+# Database (optional)
+db.sqlite3
+
+# VS Code or IDE files
+.vscode/
+.idea/
+
+# OS generated files
+.DS_Store
+Thumbs.db
+
+# Media/uploads
+media/
