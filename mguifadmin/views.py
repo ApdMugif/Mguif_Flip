@@ -895,9 +895,11 @@ def pptflip(request):
                     # media_folder = settings.MEDIA_ROOT
                     new_file_name = "Flipped_" + ppt_file.name  # Use a unique name for each flipped image
                     # new_file_path = os.path.join(media_folder, new_file_name)
-                    download_folder = os.path.expanduser('~') + '/Pictures/Fliped Images'  # Get the path to the download folder
+                    # download_folder = os.path.expanduser('~') + '/Pictures/Fliped Images'  # Get the path to the download folder
+                    download_folder = r'E:\Fliped Images'
+
                     print(os.path.expanduser('~'))
-                    print("Total request size:", request.META.get('CONTENT_LENGTH'))
+                    # print("Total request size:", request.META.get('CONTENT_LENGTH'))
 
                     # Check if the folder exists, if not, create it
                     if not os.path.exists(download_folder):
@@ -916,7 +918,7 @@ def pptflip(request):
             return render(request, 'admin/ppt_flip.html',contexts)
 
     except Exception as e:
-        # print(f"Error processing presentation: {e}")  # Log the error for debugging
+        print(f"Error processing presentation: {e}")  # Log the error for debugging
         # return HttpResponse("Failed to process the presentation.")
         messages.error(request,'Exception error contact developer')
         contexts = {'username':user_id}

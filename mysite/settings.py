@@ -30,7 +30,7 @@ DEBUG = True
 # ALLOWED_HOSTS = ['192.168.1.7']
 
 # ALLOWED_HOSTS = ['172.25.10.24']
-ALLOWED_HOSTS = ['172.25.10.24', 'localhost', '127.0.0.1']
+ALLOWED_HOSTS = ['172.25.10.115', 'localhost', '127.0.0.1']
 
 
 # ALLOWED_HOSTS = ['www.mguif.com','mguif.com','65.1.76.188','localhost']
@@ -96,7 +96,7 @@ WSGI_APPLICATION = 'mysite.wsgi.application'
 DATABASES = {
    'default': {
        'ENGINE': 'django.db.backends.mysql',
-       'NAME': 'mguif_main_studioflip',
+       'NAME': 'mainsite_development',
        'USER': 'root',
        'PASSWORD': 'admin',
        'HOST':'localhost',
@@ -239,7 +239,7 @@ DATA_UPLOAD_MAX_NUMBER_FILES = 5000      # Allow up to 5000 files in one request
 
 
 CSRF_TRUSTED_ORIGINS = [
-    'http://172.25.10.24:9000',
-    'http://localhost:9000',
-    'http://127.0.0.1:9000'
+    'http://172.25.10.115:8000',
+    'http://localhost:8000',
+    'http://127.0.0.1:8000'
 ]
